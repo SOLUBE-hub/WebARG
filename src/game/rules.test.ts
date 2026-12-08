@@ -4,6 +4,7 @@ import {
   buildArgShareUrl,
   buildXShareIntentUrl,
   countUnlockedRaw,
+  createInitialProgress,
   evaluateAiRebuttal,
   getSiteUrlHash,
   parseDoseTrigger,
@@ -15,6 +16,12 @@ import {
   verifyContradiction,
   verifyTerminalLogin,
 } from './rules';
+
+test('Initial progress opens directly on the protagonist search start view', () => {
+  const initial = createInitialProgress();
+  assert.equal(initial.currentSite, 'search');
+  assert.equal(initial.searchStarted, false);
+});
 
 test('URL path and domain resolution maps each separate page accurately', () => {
   assert.equal(resolveSiteFromPathOrUrl('/'), 'search');

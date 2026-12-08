@@ -112,12 +112,100 @@
   animation: pageChewTremor 0.22s infinite linear;
 }
 
+@keyframes screenMatchIgnite {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  58% {
+    opacity: 0.94;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes burnCurtainSweep {
+  0% {
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    transform: translate3d(0, -12%, 0);
+  }
+}
+
+@keyframes burnEmberGlow {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.14);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-x, 18px), -260px, 0) scale(0.2);
+  }
+}
+
+@keyframes ashClearFade {
+  0% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-screen-ignite {
+  animation: screenMatchIgnite 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-burn-curtain {
+  animation: burnCurtainSweep 1.65s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.animate-burn-glow {
+  animation: burnEmberGlow 0.24s infinite ease-in-out;
+}
+
+.animate-ember-rise {
+  animation: emberRise var(--ember-dur, 1.3s) ease-out var(--ember-delay, 0s) forwards;
+}
+
+.animate-ash-clear {
+  animation: ashClearFade 0.65s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-flame,
   .animate-match-flash,
   .animate-mouse-gnaw,
   .animate-paper-crumble,
-  .animate-page-tremor {
+  .animate-page-tremor,
+  .animate-screen-ignite,
+  .animate-burn-curtain,
+  .animate-burn-glow,
+  .animate-ember-rise,
+  .animate-ash-clear {
     animation: none;
   }
 }

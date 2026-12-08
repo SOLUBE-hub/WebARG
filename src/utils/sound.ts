@@ -87,6 +87,43 @@ class SoundEngine {
     this.scheduleCrackle(ctx, now + 0.08, 0.26, 8, 0.055, 2900);
   }
 
+  public playScreenBurn(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.005;
+
+    // Sudden ignition rush engulfing paper
+    this.scheduleFilteredNoise(ctx, {
+      startTime: now,
+      duration: 0.45,
+      filterType: 'lowpass',
+      freqStart: 1450,
+      freqEnd: 280,
+      q: 1.2,
+      peakGain: 0.3,
+      attack: 0.025,
+      shape: 'puff',
+    });
+
+    // Sustained roaring fire front
+    this.scheduleFilteredNoise(ctx, {
+      startTime: now + 0.14,
+      duration: 1.55,
+      filterType: 'bandpass',
+      freqStart: 380,
+      freqEnd: 620,
+      q: 0.85,
+      peakGain: 0.15,
+      attack: 0.18,
+      shape: 'sustain',
+    });
+
+    // Curling paper crackles across the screen
+    this.scheduleCrackle(ctx, now + 0.1, 1.5, 42, 0.2, 2600);
+    this.scheduleCrackle(ctx, now + 0.35, 1.2, 26, 0.12, 4100);
+    this.playPitchDrop(ctx, now + 0.12, 110, 38, 1.1, 'sine', 0.085);
+  }
+
   private playRealisticMatch(level: 1 | 2 | 3 | 4, escalated: boolean): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -380,6 +417,13 @@ class SoundEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
     this.playTone(680, 0.045, 'sine', 0.03, ctx.currentTime);
+  }
+
+  public playKeyTap(step = 0): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const freq = 760 + ((step * 67) % 240);
+    this.playWoodTap(ctx, ctx.currentTime + 0.002, freq, 0.028);
   }
 
   public playMouseGnaw(intensity = 1): void {

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { EndingModal } from './components/EndingModal';
 import { FictionNotice } from './components/FictionNotice';
 import { NextCaseBlogTeaser } from './components/NextCaseBlogTeaser';
@@ -39,7 +39,7 @@ import type {
 } from './game/types';
 import { soundEngine } from './utils/sound';
 
-const SAVE_STORAGE_KEY = 'match_webarg_save_v2';
+const SAVE_STORAGE_KEY = 'match_webarg_save_v3';
 
 function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } {
   try {
@@ -119,6 +119,7 @@ function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } 
       progress: {
         ...base,
         currentSite,
+        searchStarted: Boolean(parsed.searchStarted) || currentSite !== 'search',
         blogUnlocked: Boolean(parsed.blogUnlocked),
         terminalLoggedIn: Boolean(parsed.terminalLoggedIn),
         monitorPhase,
@@ -150,16 +151,20 @@ function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } 
 
 export default function App() {
   const [initial] = useState(() => loadSavedProgress());
+  const [hasSave, setHasSave] = useState(initial.hasSave);
   const [progress, setProgress] = useState<GameProgressState>(() => {
     if (typeof window !== 'undefined') {
       const locSite = resolveSiteFromLocation(window.location.hash, window.location.pathname);
       if (locSite) {
-        return { ...initial.progress, currentSite: locSite };
+        return {
+          ...initial.progress,
+          currentSite: locSite,
+          searchStarted: initial.progress.searchStarted || locSite !== 'search',
+        };
       }
     }
     return initial.progress;
   });
-  const [hasSave, setHasSave] = useState<boolean>(initial.hasSave);
 
   const [screenState, setScreenState] = useState<AppScreenState>(() => {
     if (typeof window !== 'undefined') {
@@ -172,9 +177,25 @@ export default function App() {
     return 'title';
   });
 
-  const [muted, setMuted] = useState(false);
+  const [, setMuted] = useState(false);
   const [vaultGateKey, setVaultGateKey] = useState('');
   const [vaultGateError, setVaultGateError] = useState('');
+  const [screenTransition, setScreenTransition] = useState<'none' | 'ignite' | 'ash-clear'>('none');
+  const transitionTimersRef = useRef<number[]>([]);
+  const currentSiteRef = useRef<SiteId>(progress.currentSite);
+
+  useEffect(() => {
+    currentSiteRef.current = progress.currentSite;
+  }, [progress.currentSite]);
+
+  const clearTransitionTimers = useCallback(() => {
+    transitionTimersRef.current.forEach((id) => window.clearTimeout(id));
+    transitionTimersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    return clearTransitionTimers;
+  }, [clearTransitionTimers]);
 
   useEffect(() => {
     document.body.dataset.state = screenState;
@@ -189,21 +210,25 @@ export default function App() {
   }, [screenState, progress.currentSite]);
 
   useEffect(() => {
-    if (screenState === 'title') return;
+    if (screenState === 'title' && !hasSave) return;
     try {
       localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(progress));
       setHasSave(true);
     } catch {
       // Ignore storage quota errors
     }
-  }, [progress, screenState]);
+  }, [progress, screenState, hasSave]);
 
   // Real browser history (back/forward) support across separate site pages
   useEffect(() => {
     const onLocationChange = () => {
       const site = resolveSiteFromLocation(window.location.hash, window.location.pathname);
       if (site) {
-        setProgress((prev) => ({ ...prev, currentSite: site }));
+        setProgress((prev) => ({
+          ...prev,
+          currentSite: site,
+          searchStarted: prev.searchStarted || site !== 'search',
+        }));
         setScreenState((prev) =>
           prev === 'title' || prev === 'gameover' || prev === 'next_teaser' ? 'playing' : prev,
         );
@@ -262,6 +287,15 @@ export default function App() {
       if (!options?.skipClickSound) {
         soundEngine.playClick();
       }
+      const fromIntroToSearch = currentSiteRef.current === 'intro' && site === 'search';
+      if (fromIntroToSearch) {
+        clearTransitionTimers();
+        setScreenTransition('ash-clear');
+        const t = window.setTimeout(() => {
+          setScreenTransition('none');
+        }, 680);
+        transitionTimersRef.current = [t];
+      }
       const nextHash = getSiteUrlHash(site);
       if (typeof window !== 'undefined' && window.location.hash !== nextHash) {
         window.history.pushState({ site }, '', nextHash);
@@ -270,42 +304,90 @@ export default function App() {
       setProgress((prev) => ({
         ...prev,
         currentSite: site,
+        searchStarted: prev.searchStarted || site !== 'search',
       }));
     },
-    [],
+    [clearTransitionTimers],
   );
 
   const handleStartNew = useCallback(() => {
+    clearTransitionTimers();
+    setScreenTransition('none');
     const fresh = createInitialProgress();
     setProgress(fresh);
-    if (typeof window !== 'undefined') {
-      window.history.pushState({ site: 'intro' }, '', getSiteUrlHash('intro'));
+    setHasSave(true);
+    const searchHash = getSiteUrlHash('search');
+    if (typeof window !== 'undefined' && window.location.hash !== searchHash) {
+      window.history.pushState({ site: 'search' }, '', searchHash);
     }
+    window.scrollTo({ top: 0 });
     setScreenState('playing');
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    soundEngine.playMatchBoxSlide();
-  }, []);
+    soundEngine.playClick();
+  }, [clearTransitionTimers]);
 
   const handleContinue = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState(
-        { site: progress.currentSite },
-        '',
-        getSiteUrlHash(progress.currentSite),
-      );
+    clearTransitionTimers();
+    setScreenTransition('none');
+    const targetHash = getSiteUrlHash(progress.currentSite);
+    if (typeof window !== 'undefined' && window.location.hash !== targetHash) {
+      window.history.pushState({ site: progress.currentSite }, '', targetHash);
     }
+    window.scrollTo({ top: 0 });
     setScreenState(progress.ending ? 'gameover' : 'playing');
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    if (progress.currentSite === 'intro') {
-      soundEngine.playMatchBoxSlide();
-    } else {
-      soundEngine.playClick();
+    soundEngine.playClick();
+  }, [clearTransitionTimers, progress.currentSite, progress.ending]);
+
+  const handleReturnTitle = useCallback(() => {
+    clearTransitionTimers();
+    setScreenTransition('none');
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', window.location.pathname + window.location.search);
     }
-  }, [progress.currentSite, progress.ending]);
+    window.scrollTo({ top: 0 });
+    setScreenState('title');
+  }, [clearTransitionTimers]);
+
+  const handleTriggerOpeningSearch = useCallback(() => {
+    clearTransitionTimers();
+    soundEngine.playMatchStrike();
+    setScreenTransition('ignite');
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const switchDelay = prefersReducedMotion ? 160 : 440;
+    const endDelay = prefersReducedMotion ? 480 : 1220;
+
+    const t1 = window.setTimeout(() => {
+      const introHash = getSiteUrlHash('intro');
+      if (typeof window !== 'undefined' && window.location.hash !== introHash) {
+        window.history.pushState({ site: 'intro' }, '', introHash);
+      }
+      window.scrollTo({ top: 0 });
+      setProgress((prev) => ({
+        ...prev,
+        currentSite: 'intro',
+        searchStarted: true,
+      }));
+    }, switchDelay);
+
+    const t2 = window.setTimeout(() => {
+      setScreenTransition('none');
+    }, endDelay);
+
+    transitionTimersRef.current = [t1, t2];
+  }, [clearTransitionTimers]);
+
+  const handleStartSearch = useCallback(() => {
+    setProgress((prev) => (prev.searchStarted ? prev : { ...prev, searchStarted: true }));
+  }, []);
 
   const handleTriggerEnding = useCallback((ending: EndingType) => {
     setProgress((prev) => {
@@ -435,9 +517,34 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      {/* Full-Screen Warm Matchlight Ignition ("画面全体に灯がともる演出") */}
+      {screenTransition === 'ignite' && (
+        <div
+          data-screen-transition="ignite"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50 animate-screen-ignite bg-[radial-gradient(circle_at_50%_46%,rgba(255,251,235,0.98),rgba(251,191,36,0.92)_38%,rgba(217,119,6,0.82)_72%,rgba(120,53,15,0.92)_100%)]"
+        />
+      )}
+
+      {/* Charred Ash Clear Transition after 4th Match Burns Down into Search Results */}
+      {screenTransition === 'ash-clear' && (
+        <div
+          data-screen-transition="ash-clear"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50 animate-ash-clear bg-[#060404]"
+        />
+      )}
+
       {progress.currentSite === 'intro' && <IntroStorySite onNavigate={navigateToSite} />}
 
-      {progress.currentSite === 'search' && <SearchPortal onNavigate={navigateToSite} />}
+      {progress.currentSite === 'search' && (
+        <SearchPortal
+          searchStarted={progress.searchStarted}
+          onTriggerOpeningSearch={handleTriggerOpeningSearch}
+          onStartSearch={handleStartSearch}
+          onNavigate={navigateToSite}
+        />
+      )}
 
       {progress.currentSite === 'pharma' && <PharmaSite onNavigate={navigateToSite} />}
 
@@ -539,12 +646,7 @@ export default function App() {
         <PauseModal
           onResume={() => setScreenState('playing')}
           onRestart={handleStartNew}
-          onReturnTitle={() => {
-            if (typeof window !== 'undefined') {
-              window.history.pushState({}, '', window.location.pathname + window.location.search);
-            }
-            setScreenState('title');
-          }}
+          onReturnTitle={handleReturnTitle}
         />
       )}
 

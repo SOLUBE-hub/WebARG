@@ -48,7 +48,8 @@ export const DOSE_TO_RAW: Record<DoseCode, RawDataKey> = {
 
 export function createInitialProgress(): GameProgressState {
   return {
-    currentSite: 'intro',
+    currentSite: 'search',
+    searchStarted: false,
     blogUnlocked: false,
     terminalLoggedIn: false,
     monitorPhase: 'login',

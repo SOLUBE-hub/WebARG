@@ -91,9 +91,14 @@ export function TitleScreen({
           <p className="font-serif-editorial text-xl sm:text-2xl text-slate-200 mb-4 leading-relaxed">
             ― 果てしない物語の幕切れ ―
           </p>
-          <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-md mb-10">
-            2026年大晦日。ネットの片隅に遺された不審な治験の痕跡から、真実を辿る記録調査が始まる。
-          </p>
+          <div className="space-y-2.5 text-sm sm:text-base text-slate-300/95 leading-relaxed max-w-lg mb-9">
+            <p>
+              学費と年末の家賃・光熱費に追い詰められた、お金に苦心する大学生のあなた。
+            </p>
+            <p className="text-slate-300/85 text-xs sm:text-sm leading-relaxed">
+              友人から「治験のバイトなら短期間で稼げる。しかも最近『星灯製薬』という製薬会社の治験は報酬が異常に高いらしい」と聞き、半信半疑のままブラウザを開いて調べ始める――。
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center gap-4">
             {hasSavedProgress ? (

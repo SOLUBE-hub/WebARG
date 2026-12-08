@@ -1,10 +1,14 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Search } from 'lucide-react';
 import { resolveSiteFromPathOrUrl } from '../../game/rules';
 import type { SiteId } from '../../game/types';
+import { soundEngine } from '../../utils/sound';
 import { FictionNotice } from '../FictionNotice';
 
 interface SearchPortalProps {
+  searchStarted: boolean;
+  onTriggerOpeningSearch: () => void;
+  onStartSearch: () => void;
   onNavigate: (site: SiteId) => void;
 }
 
@@ -16,7 +20,38 @@ interface SearchResultItem {
   targetSite?: SiteId;
   unrelatedNote?: string;
   cachedLeakText?: string;
+  suggestedQuery?: string;
 }
+
+const INTRO_TARGET_QUERY = '星灯製薬 治験';
+const INTRO_TYPING_STEPS = [
+  '星',
+  '星灯',
+  '星灯製',
+  '星灯製薬',
+  '星灯製薬 ',
+  '星灯製薬 治',
+  '星灯製薬 治験',
+];
+
+const GENERAL_TRIAL_RESULTS: SearchResultItem[] = [
+  {
+    id: 'res-general-compare',
+    title: '【2026年最新】関東圏の治験バイトおすすめ比較・報酬相場まとめ',
+    displayUrl: 'https://chiken-hikaku.example.jp/kanto/2026',
+    snippet:
+      '通院タイプ（1〜3万円）から入院タイプ（3泊4日で8〜12万円前後）まで、一般的な健康食品・ジェネリック医薬品モニターの協力費相場と参加条件を解説。',
+    unrelatedNote: '※外部アーカイブページのため現在閲覧できません（410 Gone）',
+  },
+  {
+    id: 'res-rumor-hoshiakari',
+    title: '【噂】星灯製薬の特別治験だけ報酬が桁違い（35万〜50万円）って本当？',
+    displayUrl: 'https://kagami-q.example.jp/question/184509',
+    snippet:
+      '普通の治験は1週間で10万円前後なのに、埼玉にある星灯製薬の第4研究棟とかいう所の治験だけやたら高額らしい。詳細が気になる人は「星灯製薬 治験」で調べてみて。',
+    suggestedQuery: '星灯製薬 治験',
+  },
+];
 
 const PUBLIC_RESULTS: SearchResultItem[] = [
   {
@@ -69,24 +104,109 @@ const PUBLIC_RESULTS: SearchResultItem[] = [
   },
 ];
 
-export function SearchPortal({ onNavigate }: SearchPortalProps) {
-  const [query, setQuery] = useState('星灯製薬 治験');
+export function SearchPortal({
+  searchStarted,
+  onTriggerOpeningSearch,
+  onStartSearch,
+  onNavigate,
+}: SearchPortalProps) {
+  const [query, setQuery] = useState(searchStarted ? INTRO_TARGET_QUERY : '');
+  const [introPhase, setIntroPhase] = useState<'typing' | 'submitting' | 'manual'>('typing');
   const [statusMessage, setStatusMessage] = useState('');
   const [extraResults, setExtraResults] = useState<SearchResultItem[]>([]);
+  const [baseResults, setBaseResults] = useState<SearchResultItem[]>(PUBLIC_RESULTS);
   const [expandedLeakId, setExpandedLeakId] = useState<string | null>(null);
+  const [showIntroMemo, setShowIntroMemo] = useState(false);
 
-  const handleSearch = (e: FormEvent) => {
-    e.preventDefault();
-    const raw = query.trim();
+  const timersRef = useRef<number[]>([]);
+  const onTriggerOpeningSearchRef = useRef(onTriggerOpeningSearch);
+
+  useEffect(() => {
+    onTriggerOpeningSearchRef.current = onTriggerOpeningSearch;
+  }, [onTriggerOpeningSearch]);
+
+  const clearIntroTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    if (searchStarted) {
+      clearIntroTimers();
+      setQuery((prev) => prev || INTRO_TARGET_QUERY);
+      return;
+    }
+
+    clearIntroTimers();
+    setExtraResults([]);
+    setBaseResults(PUBLIC_RESULTS);
+    setStatusMessage('');
+    setExpandedLeakId(null);
+    setShowIntroMemo(false);
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setQuery(INTRO_TARGET_QUERY);
+      setIntroPhase('submitting');
+      const doneTimer = window.setTimeout(() => {
+        onTriggerOpeningSearchRef.current();
+      }, 450);
+      timersRef.current = [doneTimer];
+      return clearIntroTimers;
+    }
+
+    setQuery('');
+    setIntroPhase('typing');
+
+    const stepDelays = [260, 400, 540, 680, 850, 1000, 1150];
+    const scheduled: number[] = [];
+
+    INTRO_TYPING_STEPS.forEach((stepText, idx) => {
+      const id = window.setTimeout(() => {
+        setQuery(stepText);
+        soundEngine.playKeyTap(idx);
+      }, stepDelays[idx]);
+      scheduled.push(id);
+    });
+
+    const submitId = window.setTimeout(() => {
+      setIntroPhase('submitting');
+      onTriggerOpeningSearchRef.current();
+    }, 1450);
+    scheduled.push(submitId);
+
+    timersRef.current = scheduled;
+    return clearIntroTimers;
+  }, [searchStarted]);
+
+  const runSearchQuery = (rawInput: string) => {
+    const raw = rawInput.trim();
     if (!raw) return;
+
+    clearIntroTimers();
 
     // Direct URL or path match navigates straight to that separate page
     const direct = resolveSiteFromPathOrUrl(raw);
     if (direct && direct !== 'search') {
+      soundEngine.playClick();
+      onStartSearch();
       setStatusMessage('');
       onNavigate(direct);
       return;
     }
+
+    // Initial search moment triggers the full-screen matchlight ignition + Match Girl intro
+    if (!searchStarted) {
+      setIntroPhase('submitting');
+      onTriggerOpeningSearchRef.current();
+      return;
+    }
+
+    soundEngine.playClick();
+    onStartSearch();
 
     const lower = raw.toLowerCase();
     const found: SearchResultItem[] = [];
@@ -147,22 +267,156 @@ export function SearchPortal({ onNavigate }: SearchPortalProps) {
 
     if (found.length > 0) {
       setExtraResults(found);
+      setBaseResults(PUBLIC_RESULTS);
       setExpandedLeakId(null);
       setStatusMessage(`「${raw}」に一致するページが見つかりました。`);
       return;
     }
 
-    // Filter public results if searching general keywords
+    if (
+      (lower.includes('治験') || lower.includes('バイト') || lower.includes('稼げる')) &&
+      !lower.includes('星灯') &&
+      !lower.includes('apc') &&
+      !lower.includes('1845')
+    ) {
+      setExtraResults([]);
+      setBaseResults([
+        ...GENERAL_TRIAL_RESULTS,
+        ...PUBLIC_RESULTS.filter((r) => r.id !== 'res-filler-1'),
+      ]);
+      setExpandedLeakId(null);
+      setStatusMessage(`「${raw}」の検索結果を表示しています（約 3,840 件）。`);
+      return;
+    }
+
     setExtraResults([]);
+    setBaseResults(PUBLIC_RESULTS);
     setExpandedLeakId(null);
     setStatusMessage(`「${raw}」の検索結果を表示しています。`);
   };
 
+  const handleSearch = (e: FormEvent) => {
+    e.preventDefault();
+    runSearchQuery(query);
+  };
+
+  const handleSkipIntro = () => {
+    clearIntroTimers();
+    setQuery(INTRO_TARGET_QUERY);
+    setIntroPhase('submitting');
+    onTriggerOpeningSearchRef.current();
+  };
+
+  /* 1. OPENING SEARCH SEQUENCE: Protagonist types "星灯製薬 治験" and submits */
+  if (!searchStarted) {
+    return (
+      <div
+        data-search-intro={introPhase}
+        className="min-h-screen bg-white text-slate-900 flex flex-col"
+      >
+        <header className="border-b border-slate-200 bg-slate-50/70">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <span className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+              KAGAMI SEARCH
+            </span>
+            <span className="text-xs font-mono-tabular text-slate-500 whitespace-nowrap">
+              2026年12月31日 · Esc 一時停止
+            </span>
+          </div>
+        </header>
+
+        <main className="flex-1 max-w-2xl w-full mx-auto px-4 sm:px-6 py-16 flex flex-col justify-center items-center text-center space-y-8">
+          <div className="space-y-3">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              KAGAMI SEARCH
+            </h1>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              {introPhase === 'submitting'
+                ? '「星灯製薬 治験」で検索しています……'
+                : introPhase === 'manual'
+                ? '調べたいキーワードを入力して検索してください。'
+                : '友人から聞いた高額治験の噂を確かめるため、検索欄にキーワードを打ち込む――'}
+            </p>
+          </div>
+
+          <form
+            onSubmit={handleSearch}
+            className="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+          >
+            <label htmlFor="kagami-search-input" className="sr-only">
+              検索キーワードまたはURLを入力
+            </label>
+            <div className="relative flex-1 min-w-0">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="kagami-search-input"
+                type="text"
+                value={query}
+                onFocus={() => {
+                  if (introPhase === 'typing') {
+                    clearIntroTimers();
+                    setIntroPhase('manual');
+                  }
+                }}
+                onChange={(e) => {
+                  clearIntroTimers();
+                  setIntroPhase('manual');
+                  setQuery(e.target.value);
+                }}
+                placeholder="キーワードを入力"
+                className={`w-full pl-10 pr-4 py-3 text-sm sm:text-base bg-white border rounded-full text-slate-900 focus:outline-none transition-colors ${
+                  introPhase === 'typing' || introPhase === 'submitting'
+                    ? 'border-blue-700 ring-2 ring-blue-100'
+                    : 'border-slate-300 focus:border-blue-700'
+                }`}
+              />
+            </div>
+            <button
+              type="submit"
+              className={`px-6 py-3 text-sm font-semibold rounded-full whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+                introPhase === 'submitting'
+                  ? 'bg-blue-700 text-white scale-[0.98]'
+                  : 'bg-slate-900 text-white hover:bg-slate-800'
+              }`}
+            >
+              検索
+            </button>
+          </form>
+
+          <div>
+            <button
+              type="button"
+              onClick={handleSkipIntro}
+              className="text-xs text-slate-500 hover:text-slate-900 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              今すぐ検索を実行
+            </button>
+          </div>
+        </main>
+
+        <footer className="border-t border-slate-200 bg-slate-50/50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-2">
+            <div className="text-xs text-slate-500 flex flex-wrap gap-4">
+              <span>日本 · 東京</span>
+              <span>プライバシー</span>
+              <span>利用規約</span>
+            </div>
+            <FictionNotice tone="light" />
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  /* 2. SEARCH RESULTS VIEW */
   const displayList =
-    extraResults.length > 0 ? [...extraResults, ...PUBLIC_RESULTS] : PUBLIC_RESULTS;
+    extraResults.length > 0 ? [...extraResults, ...baseResults] : baseResults;
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
       {/* Realistic Minimalist Search Header */}
       <header className="border-b border-slate-200 bg-slate-50/70">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -171,6 +425,7 @@ export function SearchPortal({ onNavigate }: SearchPortalProps) {
             onClick={(e) => {
               e.preventDefault();
               setExtraResults([]);
+              setBaseResults(PUBLIC_RESULTS);
               setStatusMessage('');
               setQuery('星灯製薬 治験');
             }}
@@ -204,10 +459,27 @@ export function SearchPortal({ onNavigate }: SearchPortalProps) {
               検索
             </button>
           </form>
+
+          <button
+            type="button"
+            onClick={() => setShowIntroMemo((prev) => !prev)}
+            className="text-xs text-slate-600 hover:text-slate-900 hover:underline whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
+          >
+            {showIntroMemo ? '経緯メモを閉じる' : '経緯メモ'}
+          </button>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {showIntroMemo && (
+          <aside className="max-w-2xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+            <div className="font-semibold text-slate-900">調べ始めた経緯（12月31日）</div>
+            <p>
+              学費と生活費に困っていたところ、友人から「治験バイトは稼げる」「特に星灯製薬の治験は報酬が異常に高いらしい」と聞き、詳細を調べ始めた。
+            </p>
+          </aside>
+        )}
+
         <div className="text-xs text-slate-500 font-mono-tabular">
           {statusMessage || '約 1,420 件の検索結果（0.28 秒）'}
         </div>
@@ -230,6 +502,19 @@ export function SearchPortal({ onNavigate }: SearchPortalProps) {
                   >
                     {item.title}
                   </a>
+                </h2>
+              ) : item.suggestedQuery ? (
+                <h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery(item.suggestedQuery!);
+                      runSearchQuery(item.suggestedQuery!);
+                    }}
+                    className="text-left text-lg font-medium text-blue-800 hover:underline cursor-pointer"
+                  >
+                    {item.title}
+                  </button>
                 </h2>
               ) : item.cachedLeakText ? (
                 <h2>

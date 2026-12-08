@@ -40,6 +40,7 @@ export interface ChatMessage {
 
 export interface GameProgressState {
   currentSite: SiteId;
+  searchStarted: boolean;
   blogUnlocked: boolean;
   terminalLoggedIn: boolean;
   monitorPhase: MonitorPhase;
