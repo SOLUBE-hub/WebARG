@@ -602,7 +602,7 @@ export function MonitorTerminal({
           <section className="border border-slate-800 bg-[#0b121c] p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-white">
-                生データ領域
+                データ領域
               </h2>
               <span className="text-sm font-mono-tabular text-emerald-400 font-bold">
                 {rawCollectedCount} / 4

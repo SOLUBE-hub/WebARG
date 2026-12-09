@@ -74,7 +74,7 @@ export function IntranetVault({
           </h1>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <span className="text-xs font-mono-tabular text-slate-300">
-              生データ：{rawCount} / 4 · パッケージ状態：
+              データ：{rawCount} / 4 · パッケージ状態：
               <strong className={progress.bundleMerged ? 'text-emerald-400' : 'text-amber-300'}>
                 {progress.bundleMerged ? 'TRUTH_BUNDLE_1845 生成済' : '未統合'}
               </strong>
@@ -207,7 +207,7 @@ export function IntranetVault({
                 作成者：HS-004 柊 紗枝（2025年12月30日 最終更新）
               </div>
               <p>
-                監視端末（MP-04）で回収した4つの改ざん前生データ（RAW_DATA_01〜04）をここで統合すれば、完全告発パッケージ『TRUTH_BUNDLE_1845』が完成する。
+                監視端末（MP-04）で回収した4つの改ざん前データ（RAW_DATA_01〜04）をここで統合すれば、完全告発パッケージ『TRUTH_BUNDLE_1845』が完成する。
               </p>
               <p>
                 ただし、標準の「CMSI（厚生医療安全情報センター）」は奴ら自身の仮面。必ず独立報道・司法検察合同ホットラインを選ぶこと。
@@ -239,7 +239,7 @@ export function IntranetVault({
               <span>
                 {progress.bundleMerged
                   ? 'TRUTH_BUNDLE_1845 統合完了'
-                  : `生データを統合 (${rawCount}/4)`}
+                  : `データを統合 (${rawCount}/4)`}
               </span>
             </button>
           </div>

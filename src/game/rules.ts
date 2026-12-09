@@ -299,7 +299,7 @@ export function resolveVaultExecution(
   if (!bundleMerged) {
     return {
       status: 'NOT_MERGED',
-      message: '未統合の生データが存在します。',
+      message: '未統合のデータが存在します。',
     };
   }
 

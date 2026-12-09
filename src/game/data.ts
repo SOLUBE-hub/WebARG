@@ -62,7 +62,7 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
     verifyPrompt: '幻影内の知覚と矛盾する現実の実測値または身体的状態を入力',
     rawId: 'raw1',
     rawTitle: 'RAW_DATA_01.part',
-    rawSummary: '2026-12-16 同意署名なき強制拘束および室温4.2°C隔離時の生体生ログ',
+    rawSummary: '2026-12-16 同意署名なき強制拘束および室温4.2°C隔離時の生体データ',
   },
 
   'ROAST-B2-774': {

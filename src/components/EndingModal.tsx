@@ -94,7 +94,7 @@ export function EndingModal({
         {/* Mastery / Progress Metrics */}
         <div className="grid grid-cols-2 gap-3 pt-2 font-mono-tabular text-xs">
           <div className="p-3 border border-white/10 bg-black/30">
-            <div className="opacity-65">抽出済み生データ</div>
+            <div className="opacity-65">抽出済みデータ</div>
             <div className="text-lg font-bold mt-0.5">{rawCount} / 4</div>
           </div>
           <div className="p-3 border border-white/10 bg-black/30">
