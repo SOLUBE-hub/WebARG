@@ -34,17 +34,24 @@ export const SITE_TITLES: Record<SiteId, string> = {
 
 export const VALID_DOSE_CODES: DoseCode[] = [
   '1845-STOVE-04',
-  'ROAST-B2-774',
-  'TREE-STAR-019',
+  'ROAST-B2-42',
+  'TREE-MP03-019',
   'GRANDMA-SAE-004',
 ];
 
 export const DOSE_TO_RAW: Record<DoseCode, RawDataKey> = {
   '1845-STOVE-04': 'raw1',
-  'ROAST-B2-774': 'raw2',
-  'TREE-STAR-019': 'raw3',
+  'ROAST-B2-42': 'raw2',
+  'TREE-MP03-019': 'raw3',
   'GRANDMA-SAE-004': 'raw4',
 };
+
+export function mapLegacyDoseCode(raw: string): DoseCode | null {
+  if (raw === 'ROAST-B2-774') return 'ROAST-B2-42';
+  if (raw === 'TREE-STAR-019') return 'TREE-MP03-019';
+  if ((VALID_DOSE_CODES as string[]).includes(raw)) return raw as DoseCode;
+  return null;
+}
 
 export function createInitialProgress(): GameProgressState {
   return {
@@ -169,17 +176,15 @@ export function verifyContradiction(dose: DoseCode, input: string): boolean {
 
   switch (dose) {
     case '1845-STOVE-04':
-      return ['4.2', '4.2℃', '4.2°C', '感覚麻痺', '末梢神経遮断', '神経遮断', '低体温'].some((k) =>
+      return ['4.2', '4.2℃', '4.2°C', '感覚麻痺', '末梢神経遮断', '神経遮断', '低体温', '凍傷'].some((k) =>
         upper.includes(k.toUpperCase()),
       );
-    case 'ROAST-B2-774':
+    case 'ROAST-B2-42':
       return ['遺体冷却搬出口', '冷却搬出口', '搬出口', '遺体', 'MP-03', 'MP03'].some((k) =>
         upper.includes(k),
       );
-    case 'TREE-STAR-019':
-      return ['1012', '10/12', '10月12日', 'MP-03', 'MP03', '佐伯'].some((k) =>
-        upper.includes(k),
-      );
+    case 'TREE-MP03-019':
+      return ['1012', '10/12', '10月12日', '10月12'].some((k) => upper.includes(k));
     case 'GRANDMA-SAE-004':
       return false;
   }

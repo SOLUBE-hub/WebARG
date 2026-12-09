@@ -55,16 +55,19 @@ test('Act 1 blog lock and Act 2 terminal login validate exact credentials', () =
   assert.equal(verifyTerminalLogin('MP-03', 'PHOSPHOR'), false);
 });
 
-test('Act 2 dose triggers and reality contradiction checks unlock raw data parts', () => {
+test('Act 2 dose triggers and reality contradiction checks unlock data parts', () => {
   assert.equal(parseDoseTrigger('1845-stove-04'), '1845-STOVE-04');
   assert.equal(parseDoseTrigger('１８４５ーｓｔｏｖｅー０４'), '1845-STOVE-04');
+  assert.equal(parseDoseTrigger('ROAST-B2-42'), 'ROAST-B2-42');
+  assert.equal(parseDoseTrigger('TREE-MP03-019'), 'TREE-MP03-019');
   assert.equal(parseDoseTrigger('INVALID'), null);
 
   assert.equal(verifyContradiction('1845-STOVE-04', '4.2'), true);
   assert.equal(verifyContradiction('1845-STOVE-04', '４．２℃'), true);
-  assert.equal(verifyContradiction('ROAST-B2-774', '遺体冷却搬出口'), true);
-  assert.equal(verifyContradiction('TREE-STAR-019', '1012'), true);
-  assert.equal(verifyContradiction('TREE-STAR-019', '１０／１２'), true);
+  assert.equal(verifyContradiction('ROAST-B2-42', '遺体冷却搬出口'), true);
+  assert.equal(verifyContradiction('TREE-MP03-019', '1012'), true);
+  assert.equal(verifyContradiction('TREE-MP03-019', '１０／１２'), true);
+  assert.equal(verifyContradiction('TREE-MP03-019', 'MP-03'), false);
 });
 
 test('Act 2 Dose-04 AI Grandma 3-phase rebuttal breaks AI and reveals Act 3 backdoor', () => {

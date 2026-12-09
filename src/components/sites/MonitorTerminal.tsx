@@ -395,8 +395,13 @@ export function MonitorTerminal({
 
             {activeDoseContent.num === 4 && (
               <div className="border border-amber-700/80 bg-[#160b04] p-5 space-y-4 font-sans">
-                <div className="text-xs font-mono-tabular text-amber-300">
-                  SYNTHETIC AUDIO ENGINE · SAE_v4.2
+                <div className="space-y-1">
+                  <div className="text-xs font-mono-tabular text-amber-300">
+                    SYNTHETIC AUDIO ENGINE · SAE_v4.2
+                  </div>
+                  <p className="text-xs text-amber-200/80">
+                    日記・童話・星灯製薬の情報から見抜いた「3つの真実」を反論として入力し、合成AIの矛盾を突け。
+                  </p>
                 </div>
 
                 <div className="max-h-72 overflow-y-auto space-y-3 p-3 bg-[#0f0702] border border-amber-900/60">
@@ -490,13 +495,13 @@ export function MonitorTerminal({
     },
     {
       key: 'raw2',
-      title: DOSE_CONTENT['ROAST-B2-774'].rawTitle,
-      summary: DOSE_CONTENT['ROAST-B2-774'].rawSummary,
+      title: DOSE_CONTENT['ROAST-B2-42'].rawTitle,
+      summary: DOSE_CONTENT['ROAST-B2-42'].rawSummary,
     },
     {
       key: 'raw3',
-      title: DOSE_CONTENT['TREE-STAR-019'].rawTitle,
-      summary: DOSE_CONTENT['TREE-STAR-019'].rawSummary,
+      title: DOSE_CONTENT['TREE-MP03-019'].rawTitle,
+      summary: DOSE_CONTENT['TREE-MP03-019'].rawSummary,
     },
     {
       key: 'raw4',
@@ -668,36 +673,58 @@ export function MonitorTerminal({
           <div className="flex items-center gap-2 text-cyan-400">
             <ShieldAlert className="w-5 h-5" aria-hidden="true" />
             <h2 className="text-base font-bold text-white">
-              臨床試験レポート（電子カルテ）
+              幻影記録 × 臨床試験レポート（矛盾照合コンソール）
             </h2>
           </div>
 
           {!realityDoseContent ? (
             <p className="text-sm font-mono-tabular text-slate-500">
-              [NO ACTIVE REPORT] トリガー実行後に記録が更新されます。
+              [NO ACTIVE REPORT] 初期トリガーを入力して「点火」すると、幻影の知覚記録と現実カルテの対比が表示されます。
             </p>
           ) : (
             <div className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-3 p-4 bg-[#060a10] border border-slate-800 text-xs font-mono-tabular">
-                <div>
-                  <span className="text-slate-400">実施日時：</span>
-                  {realityDoseContent.realityMeta.datetime}
+              {/* Side-by-side Illusion Recall vs Cold Clinical Reality */}
+              <div className="grid lg:grid-cols-2 gap-4">
+                <div className="p-4 bg-[#190e06]/80 border border-amber-800/70 space-y-3">
+                  <div className="text-xs font-mono-tabular text-amber-400">
+                    幻影の記憶ログ（第{realityDoseContent.num}の炎：主観）
+                  </div>
+                  <p className="text-sm text-amber-100 leading-relaxed font-serif-editorial">
+                    {realityDoseContent.illusionClaim}
+                  </p>
+                  {realityDoseContent.illusionDiagram && (
+                    <pre className="p-3 bg-[#120903] border border-amber-900/60 text-xs font-mono-tabular text-amber-200 whitespace-pre-wrap leading-relaxed">
+                      {realityDoseContent.illusionDiagram}
+                    </pre>
+                  )}
                 </div>
-                <div>
-                  <span className="text-slate-400">担当医師：</span>
-                  {realityDoseContent.realityMeta.doctor}
-                </div>
-                <div>
-                  <span className="text-slate-400">収容区画：</span>
-                  {realityDoseContent.realityMeta.location}
-                </div>
-                <div>
-                  <span className="text-slate-400">生体実測：</span>
-                  {realityDoseContent.realityMeta.vitals}
-                </div>
-                <div className="sm:col-span-2">
-                  <span className="text-slate-400">処置薬剤：</span>
-                  {realityDoseContent.realityMeta.drug}
+
+                <div className="p-4 bg-[#060a10] border border-cyan-900/70 space-y-3">
+                  <div className="text-xs font-mono-tabular text-cyan-400">
+                    電子カルテ実測（現実）
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-2 text-xs font-mono-tabular">
+                    <div>
+                      <span className="text-slate-400">実施日時：</span>
+                      {realityDoseContent.realityMeta.datetime}
+                    </div>
+                    <div>
+                      <span className="text-slate-400">担当医師：</span>
+                      {realityDoseContent.realityMeta.doctor}
+                    </div>
+                    <div>
+                      <span className="text-slate-400">収容区画：</span>
+                      {realityDoseContent.realityMeta.location}
+                    </div>
+                    <div>
+                      <span className="text-slate-400">生体実測：</span>
+                      {realityDoseContent.realityMeta.vitals}
+                    </div>
+                    <div className="sm:col-span-2">
+                      <span className="text-slate-400">処置薬剤：</span>
+                      {realityDoseContent.realityMeta.drug}
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -716,15 +743,27 @@ export function MonitorTerminal({
               {realityDoseContent.num < 4 && (
                 <div className="pt-4 border-t border-slate-800 space-y-3">
                   {progress.rawUnlocked[realityDoseContent.rawId] ? (
-                    <div className="p-4 border border-emerald-700/70 bg-emerald-950/30 space-y-1">
-                      <p className="text-xs sm:text-sm font-mono-tabular font-semibold text-emerald-300">
-                        {verifyFeedback?.ok
-                          ? verifyFeedback.text
-                          : `${realityDoseContent.rawTitle} を抽出しました。`}
-                      </p>
-                      <p className="text-xs text-emerald-200/85">
-                        {realityDoseContent.rawSummary}
-                      </p>
+                    <div className="p-4 border border-emerald-700/70 bg-emerald-950/30 space-y-3">
+                      <div className="space-y-1">
+                        <p className="text-xs sm:text-sm font-mono-tabular font-semibold text-emerald-300">
+                          {verifyFeedback?.ok
+                            ? verifyFeedback.text
+                            : `${realityDoseContent.rawTitle} を抽出しました。`}
+                        </p>
+                        <p className="text-xs text-emerald-200/85">
+                          {realityDoseContent.rawSummary}
+                        </p>
+                      </div>
+                      {realityDoseContent.nextDirective && (
+                        <div className="pt-3 border-t border-emerald-800/70 space-y-1.5 text-xs">
+                          <p className="text-amber-200 leading-relaxed">
+                            {realityDoseContent.nextDirective.summary}
+                          </p>
+                          <p className="font-mono-tabular text-cyan-300 font-semibold">
+                            {realityDoseContent.nextDirective.format}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <form onSubmit={handleVerifyContradiction} className="space-y-3">

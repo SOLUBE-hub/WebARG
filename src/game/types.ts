@@ -15,8 +15,8 @@ export type MonitorPhase = 'login' | 'reality' | 'illusion' | 'blackout';
 
 export type DoseCode =
   | '1845-STOVE-04'
-  | 'ROAST-B2-774'
-  | 'TREE-STAR-019'
+  | 'ROAST-B2-42'
+  | 'TREE-MP03-019'
   | 'GRANDMA-SAE-004';
 
 export type RawDataKey = 'raw1' | 'raw2' | 'raw3' | 'raw4';

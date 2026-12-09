@@ -221,7 +221,8 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
               </p>
               <div className="bg-slate-100 border border-slate-200 p-4 text-xs text-slate-600 font-mono-tabular space-y-1">
                 <div>遠隔モニタリング接続規定：被験者識別コード（MP-01〜MP-99）および規定トリガー入力が必要</div>
-                <div>トリガー書式：[開発コード数字4桁]-[連想対象英大文字5文字]-[被験者番号2桁]</div>
+                <div>初期起動トリガー書式：[開発コード数字4桁]-[連想対象英大文字5文字]-[被験者番号2桁]</div>
+                <div>※第2投与以降は電子カルテ上の臨床移行規則に従い、幻影対象と現実観測値から生成される</div>
               </div>
             </div>
           </section>

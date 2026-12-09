@@ -22,10 +22,10 @@ import {
   countUnlockedRaw,
   createInitialProgress,
   getSiteUrlHash,
+  mapLegacyDoseCode,
   resolveSiteFromLocation,
   SITE_PATHS,
   SITE_TITLES,
-  VALID_DOSE_CODES,
   verifyBackdoorKey,
 } from './game/rules';
 import type {
@@ -81,21 +81,17 @@ function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } 
         : base.monitorPhase;
 
     const activeDose: DoseCode | null =
-      typeof parsed.activeDose === 'string' &&
-      (VALID_DOSE_CODES as string[]).includes(parsed.activeDose)
-        ? (parsed.activeDose as DoseCode)
-        : null;
+      typeof parsed.activeDose === 'string' ? mapLegacyDoseCode(parsed.activeDose) : null;
 
     const lastRealityDose: DoseCode | null =
-      typeof parsed.lastRealityDose === 'string' &&
-      (VALID_DOSE_CODES as string[]).includes(parsed.lastRealityDose)
-        ? (parsed.lastRealityDose as DoseCode)
+      typeof parsed.lastRealityDose === 'string'
+        ? mapLegacyDoseCode(parsed.lastRealityDose)
         : null;
 
     const unlockedTriggers = Array.isArray(parsed.unlockedTriggers)
-      ? parsed.unlockedTriggers.filter((c): c is DoseCode =>
-          (VALID_DOSE_CODES as string[]).includes(c),
-        )
+      ? parsed.unlockedTriggers
+          .map((c) => (typeof c === 'string' ? mapLegacyDoseCode(c) : null))
+          .filter((c): c is DoseCode => c !== null)
       : [];
 
     const rawUnlocked = {
