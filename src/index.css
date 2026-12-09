@@ -195,6 +195,88 @@
   animation: ashClearFade 0.65s ease-out forwards;
 }
 
+@keyframes hackScreenShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-4px, 2px, 0);
+  }
+  30% {
+    transform: translate3d(4px, -3px, 0);
+  }
+  45% {
+    transform: translate3d(-3px, -2px, 0);
+  }
+  65% {
+    transform: translate3d(3px, 2px, 0);
+  }
+  80% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+}
+
+@keyframes hackGlitchBand {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 0.85;
+    transform: translate3d(-6px, 0, 0);
+  }
+  40% {
+    opacity: 0.25;
+    transform: translate3d(6px, 0, 0);
+  }
+  60% {
+    opacity: 0.9;
+    transform: translate3d(-3px, 0, 0);
+  }
+  80% {
+    opacity: 0.15;
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+@keyframes radarRingSweep {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes radarRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-hack-shake {
+  animation: hackScreenShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+}
+
+.animate-hack-glitch {
+  animation: hackGlitchBand 0.38s steps(2, end) infinite;
+}
+
+.animate-radar-pulse {
+  animation: radarRingSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-radar-sweep {
+  animation: radarRotate 2.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-flame,
   .animate-match-flash,
@@ -205,7 +287,11 @@
   .animate-burn-curtain,
   .animate-burn-glow,
   .animate-ember-rise,
-  .animate-ash-clear {
+  .animate-ash-clear,
+  .animate-hack-shake,
+  .animate-hack-glitch,
+  .animate-radar-pulse,
+  .animate-radar-sweep {
     animation: none;
   }
 }

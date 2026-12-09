@@ -9,7 +9,13 @@ export type SiteId =
   | 'monitor'
   | 'vault';
 
-export type AppScreenState = 'title' | 'playing' | 'paused' | 'next_teaser' | 'gameover';
+export type AppScreenState =
+  | 'title'
+  | 'playing'
+  | 'paused'
+  | 'next_teaser'
+  | 'bad_sequence'
+  | 'gameover';
 
 export type MonitorPhase = 'login' | 'reality' | 'illusion' | 'blackout';
 

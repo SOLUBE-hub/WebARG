@@ -467,6 +467,52 @@ class SoundEngine {
     });
   }
 
+  public playHackIntrusion(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.005;
+
+    // Sudden digital breach static burst
+    this.scheduleFilteredNoise(ctx, {
+      startTime: now,
+      duration: 0.28,
+      filterType: 'bandpass',
+      freqStart: 3600,
+      freqEnd: 920,
+      q: 2.4,
+      peakGain: 0.24,
+      attack: 0.004,
+      shape: 'scrape',
+    });
+
+    // Harsh two-tone intrusion klaxon + heavy sub drop
+    this.playTone(940, 0.09, 'sawtooth', 0.075, now);
+    this.playTone(620, 0.14, 'square', 0.065, now + 0.08);
+    this.playPitchDrop(ctx, now + 0.02, 130, 38, 0.65, 'sawtooth', 0.11);
+  }
+
+  public playTracePing(step = 0): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.003;
+    const baseFreq = 680 + step * 145;
+    this.playTone(baseFreq, 0.07, 'sine', 0.055, now);
+    this.playTone(baseFreq * 1.5, 0.05, 'triangle', 0.03, now + 0.035);
+  }
+
+  public playTargetLocked(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.005;
+
+    // Urgent target-lock double chirp
+    this.playTone(1320, 0.08, 'square', 0.06, now);
+    this.playTone(1760, 0.16, 'square', 0.065, now + 0.095);
+
+    // Cold system power-cut / relay lock thud
+    this.playPitchDrop(ctx, now + 0.28, 160, 32, 0.55, 'sine', 0.14);
+  }
+
   private playTone(
     freq: number,
     duration: number,

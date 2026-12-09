@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { BadEndTracebackSequence } from './components/BadEndTracebackSequence';
 import { EndingModal } from './components/EndingModal';
 import { FictionNotice } from './components/FictionNotice';
 import { NextCaseBlogTeaser } from './components/NextCaseBlogTeaser';
@@ -226,7 +227,12 @@ export default function App() {
           searchStarted: prev.searchStarted || site !== 'search',
         }));
         setScreenState((prev) =>
-          prev === 'title' || prev === 'gameover' || prev === 'next_teaser' ? 'playing' : prev,
+          prev === 'title' ||
+          prev === 'gameover' ||
+          prev === 'next_teaser' ||
+          prev === 'bad_sequence'
+            ? 'playing'
+            : prev,
         );
       } else if (!window.location.hash) {
         setScreenState('title');
@@ -403,7 +409,9 @@ export default function App() {
       };
     });
     window.scrollTo({ top: 0 });
-    setScreenState(ending === 'CONTINUE' ? 'next_teaser' : 'gameover');
+    setScreenState(
+      ending === 'CONTINUE' ? 'next_teaser' : ending === 'BAD' ? 'bad_sequence' : 'gameover',
+    );
   }, []);
 
   const handleContinueFromEnding = useCallback(() => {
@@ -504,6 +512,17 @@ export default function App() {
     return (
       <NextCaseBlogTeaser
         onProceedToClear={() => {
+          window.scrollTo({ top: 0 });
+          setScreenState('gameover');
+        }}
+      />
+    );
+  }
+
+  if (screenState === 'bad_sequence') {
+    return (
+      <BadEndTracebackSequence
+        onProceedToEnding={() => {
           window.scrollTo({ top: 0 });
           setScreenState('gameover');
         }}
