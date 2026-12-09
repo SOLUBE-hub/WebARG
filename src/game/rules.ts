@@ -438,7 +438,7 @@ export function buildSharePostText(params: {
       : params.ending === 'NORMAL'
       ? 'NORMAL END：夜明けの告発（一件落着）'
       : 'BAD END：侵入特定・連行';
-  const baseText = `WebARG『M.A.T.C.H. — 果てしない物語の幕切れ —』をプレイしました（${endingLabel} / 抽出データ ${params.rawCount}/4・点火 ${params.strikeCount}回）。\n#MATCH_ARG #WebARG`;
+  const baseText = `WebARG『M.A.T.C.H. — 凍夜に灯る四本目の燐寸 —』をプレイしました（${endingLabel} / 抽出データ ${params.rawCount}/4・点火 ${params.strikeCount}回）。\n#MATCH_ARG #WebARG`;
   return params.argUrl ? `${baseText}\n${params.argUrl}` : baseText;
 }
 

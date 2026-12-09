@@ -216,7 +216,7 @@ export function ShareAndFeedbackArticle({
           </div>
           <h3 className="text-base sm:text-lg font-bold flex items-center gap-2">
             <MessageSquareText className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>『果てしない物語の幕切れ』をお読みいただいた皆様へ</span>
+            <span>『凍夜に灯る四本目の燐寸』をお読みいただいた皆様へ</span>
           </h3>
           <p className={`text-xs sm:text-sm leading-relaxed ${mutedCls}`}>
             本作『M.A.T.C.H.』を最後までプレイしていただきありがとうございました。本作は「童話×企業の隠蔽工作」を描くシリーズの一編です。今後の謎解きや演出改善のため、ぜひ以下のアンケートより率直なフィードバックをお寄せください。

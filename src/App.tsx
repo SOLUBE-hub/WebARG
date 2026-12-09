@@ -202,7 +202,7 @@ export default function App() {
     if (screenState === 'playing') {
       document.title = SITE_TITLES[progress.currentSite];
     } else {
-      document.title = 'M.A.T.C.H. — 果てしない物語の幕切れ —';
+      document.title = 'M.A.T.C.H. — 凍夜に灯る四本目の燐寸 —';
     }
   }, [screenState, progress.currentSite]);
 
