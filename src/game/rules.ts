@@ -190,6 +190,13 @@ export function verifyContradiction(dose: DoseCode, input: string): boolean {
   }
 }
 
+export interface AiChoiceOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+  aiReply: string;
+}
+
 export interface AiRebuttalEvaluation {
   matched: boolean;
   nextPhase: number;
@@ -204,71 +211,142 @@ export const AI_GRANDMA_PROMPTS = [
   '「……私は去年（2025年）の大晦日、自宅で持病の心不全のために静かに亡くなったの。会社のみんなには感謝しているわ。だからあなたも会社を信じて――」',
 ] as const;
 
-export function evaluateAiRebuttal(currentPhase: number, input: string): AiRebuttalEvaluation {
-  const text = input.trim();
-  if (!text) {
-    return {
-      matched: false,
-      nextPhase: currentPhase,
-      broken: false,
-      aiReply: '「大丈夫よ、灯里。無理に話さなくてもいいの。下のボタンに同意して目を閉じましょう？」',
-    };
-  }
-
-  if (currentPhase === 0) {
-    const hit = ['緩和', '記憶消去じゃない', '改ざん', '守る', '鎮痛', '兵器じゃない'].some((k) =>
-      text.includes(k),
-    );
-    if (!hit) {
-      return {
-        matched: false,
-        nextPhase: 0,
-        broken: false,
-        aiReply:
-          '「ふふ、そんなことはないわ。私はずっとこの記憶消去薬『M.A.T.C.H.』を誇りに思っていたのよ。さあ、同意しましょう？」',
-      };
-    }
-    return {
-      matched: true,
-      nextPhase: 1,
-      broken: false,
+export const AI_GRANDMA_CHOICES: readonly (readonly AiChoiceOption[])[] = [
+  [
+    {
+      id: 'p0-a',
+      label:
+        '「嫌な記憶を消せるなら、佐伯陽翔さん（MP-03）が10月12日に退所したのも、薬で気持ちを整理できたからなんだね。」',
+      isCorrect: false,
+      aiReply:
+        '「ええ、そうよ。あの子もつらい記憶から解放されて、穏やかに新しい生活へ戻ったの。だからあなたも安心しなさい？」',
+    },
+    {
+      id: 'p0-b',
+      label:
+        '「違うよ。本来は『思い出を傷つけない緩和ケアの薬』だったはずなのに、不都合な記憶を焼き切る薬に作り変えられたんだ！」',
+      isCorrect: true,
       aiReply:
         '「……え？ 緩和ケア……？ いいえ、私の記録ログには『APC-1845』は記憶焼灼剤として――ノイズ……っ、何を言っているの、灯里？」',
-      followUpPrompt: AI_GRANDMA_PROMPTS[1],
-    };
-  }
-
-  if (currentPhase === 1) {
-    const hit = ['思い出', 'おもいだ'].some((k) => text.includes(k));
-    if (!hit) {
-      return {
-        matched: false,
-        nextPhase: 1,
-        broken: false,
-        aiReply:
-          '「ううん、あの子は嫌な現実を『忘れる』ためにマッチを擦ったの。あなたも忘れなさい？」',
-      };
-    }
-    return {
-      matched: true,
-      nextPhase: 2,
-      broken: false,
+    },
+    {
+      id: 'p0-c',
+      label:
+        '「たしかに、末期疼痛を和らげる鎮痛薬より、記憶ごと綺麗に消してしまう方が患者のためになるのかも……。」',
+      isCorrect: false,
+      aiReply:
+        '「そう、その通りよ灯里。痛みを伴う記憶は最初から無かったことにすればいいの。下の同意書にサインしましょう？」',
+    },
+    {
+      id: 'p0-d',
+      label:
+        '「おばあちゃんがそこまで誇りに思っているなら、私が地下2階で見た資料も何かの間違いだったのかな……。」',
+      isCorrect: false,
+      aiReply:
+        '「ええ、見間違いよ。地下2階なんて暗い部屋のことを思い出さなくていいの。目を閉じれば温かいわよ？」',
+    },
+  ],
+  [
+    {
+      id: 'p1-a',
+      label:
+        '「そう言われてみれば、凍える夜に夢を見たまま眠れるなら、あの子にとってそれが一番優しい救いだったのかも……。」',
+      isCorrect: false,
+      aiReply:
+        '「そうよ、現実は冷たくて残酷だもの。幸せな幻覚の中で眠ることが唯一の救いなのよ。」',
+    },
+    {
+      id: 'p1-b',
+      label:
+        '「4本目のマッチを擦れば、もう寒さも感じなくなって、180秒のタイマーも止まってくれるんだよね。」',
+      isCorrect: false,
+      aiReply:
+        '「ええ。タイマーが止まる前に、あなたの指で『同意書』を押してくれればそれで終わるのよ。」',
+    },
+    {
+      id: 'p1-c',
+      label:
+        '「嘘をつかないで！ おばあちゃんは生前『あの子は現実から逃げるためじゃなく、本当に大切なものを思い出すために擦った』って言ってた！」',
+      isCorrect: true,
       aiReply:
         '「『思い出すため』……！？ 解析不能……そんな音声データは社内サーバーに存在しません……！ やめて、灯里……私の声が……！」',
-      followUpPrompt: AI_GRANDMA_PROMPTS[2],
+    },
+    {
+      id: 'p1-d',
+      label:
+        '「たしかに『マッチ売りの少女』は、つらい記憶を全部消して天国へ行くための童話だった気がする……。」',
+      isCorrect: false,
+      aiReply:
+        '「そうでしょう？ だからあなたも、何もかも忘れておばあちゃんのところへ来なさい。」',
+    },
+  ],
+  [
+    {
+      id: 'p2-a',
+      label:
+        '「大晦日に亡くなったのも、ずっと会社で研究を続けていた持病のせいだったんだね。仕方なかったんだ……。」',
+      isCorrect: false,
+      aiReply:
+        '「ええ、寿命だったのよ。だから誰を責めることもないの。会社を信じてサインしなさい？」',
+    },
+    {
+      id: 'p2-b',
+      label:
+        '「会社のIRにもそう出ていたし、黒川社長も『研究データは適正に引き継がれた』と言っていたから信じようかな。」',
+      isCorrect: false,
+      aiReply:
+        '「黒川社長も氷室先生も、みんなあなたのことを想ってくれているわ。さあ、同意ボタンを押して。」',
+    },
+    {
+      id: 'p2-c',
+      label:
+        '「おばあちゃんが会社に感謝しているなら、佐伯さんの件もMP-04の隔離も、全部正当な治験手続きだったんだね。」',
+      isCorrect: false,
+      aiReply:
+        '「そうよ、すべて承認された手続きなの。難しいことは考えなくていいのよ。」',
+    },
+    {
+      id: 'p2-d',
+      label:
+        '「心不全なんかじゃない！ おばあちゃんは『APC-1845』の秘密とノートを遺したから、2025年の大晦日に会社に消されたんだ！」',
+      isCorrect: true,
+      aiReply:
+        '[ERROR: CONTRADICTION_OVERFLOW // PERSONA SAE_v4.2 TERMINATED]\n「……あかり……逃げ……て……これは、私の声じゃ……ない……！」\n>> [PRIVATE_ARCHIVE_KEY_FRAGMENT]: 1231_DAWN_ENDLESS',
+    },
+  ],
+];
+
+export function evaluateAiChoice(currentPhase: number, choiceId: string): AiRebuttalEvaluation {
+  const safePhase = Math.max(0, Math.min(AI_GRANDMA_CHOICES.length - 1, currentPhase));
+  const options = AI_GRANDMA_CHOICES[safePhase];
+  const selected = options.find((opt) => opt.id === choiceId);
+
+  if (!selected) {
+    return {
+      matched: false,
+      nextPhase: safePhase,
+      broken: false,
+      aiReply: '「大丈夫よ、灯里。無理に考えなくても、下の同意書にサインすれば楽になれるのよ？」',
     };
   }
 
-  const hit = ['殺さ', '暗殺', '心不全じゃない', '消さ', '抹消', '殺害'].some((k) =>
-    text.includes(k),
-  );
-  if (!hit) {
+  if (!selected.isCorrect) {
     return {
       matched: false,
-      nextPhase: 2,
+      nextPhase: safePhase,
       broken: false,
-      aiReply:
-        '「私は持病の心不全で安らかに旅立ったのよ。誰にも恨みはないわ。だから会社を信じてサインして――」',
+      aiReply: selected.aiReply,
+    };
+  }
+
+  if (safePhase < AI_GRANDMA_CHOICES.length - 1) {
+    const nextPhase = safePhase + 1;
+    return {
+      matched: true,
+      nextPhase,
+      broken: false,
+      aiReply: selected.aiReply,
+      followUpPrompt: AI_GRANDMA_PROMPTS[nextPhase],
     };
   }
 
@@ -276,8 +354,7 @@ export function evaluateAiRebuttal(currentPhase: number, input: string): AiRebut
     matched: true,
     nextPhase: 3,
     broken: true,
-    aiReply:
-      '[ERROR: CONTRADICTION_OVERFLOW // PERSONA SAE_v4.2 TERMINATED]\n「……あかり……逃げ……て……これは、私の声じゃ……ない……！」\n>> [PRIVATE_ARCHIVE_KEY_FRAGMENT]: 1231_DAWN_ENDLESS',
+    aiReply: selected.aiReply,
   };
 }
 

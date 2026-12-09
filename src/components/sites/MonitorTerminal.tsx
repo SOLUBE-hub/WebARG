@@ -3,14 +3,16 @@ import { Flame, KeyRound, ShieldAlert } from 'lucide-react';
 import { DOSE_CONTENT } from '../../game/data';
 import { FictionNotice } from '../FictionNotice';
 import {
+  AI_GRANDMA_CHOICES,
   AI_GRANDMA_PROMPTS,
   countUnlockedRaw,
   DOSE_TO_RAW,
-  evaluateAiRebuttal,
+  evaluateAiChoice,
   parseDoseTrigger,
   verifyBackdoorKey,
   verifyContradiction,
   verifyTerminalLogin,
+  type AiChoiceOption,
 } from '../../game/rules';
 import type {
   ChatMessage,
@@ -68,7 +70,6 @@ export function MonitorTerminal({
   const onSetMonitorPhaseRef = useRef(onSetMonitorPhase);
   onSetMonitorPhaseRef.current = onSetMonitorPhase;
 
-  const [chatInput, setChatInput] = useState('');
   const chatEndRef = useRef<HTMLDivElement | null>(null);
 
   const activeDoseContent = progress.activeDose ? DOSE_CONTENT[progress.activeDose] : null;
@@ -171,11 +172,8 @@ export function MonitorTerminal({
     }
   };
 
-  const handleAiSend = (e: FormEvent) => {
-    e.preventDefault();
-    if (progress.aiBroken || !chatInput.trim()) return;
-    const userText = chatInput.trim();
-    setChatInput('');
+  const handleAiChoice = (choice: AiChoiceOption) => {
+    if (progress.aiBroken) return;
 
     const existingChat: ChatMessage[] =
       progress.aiChat.length > 0
@@ -185,10 +183,10 @@ export function MonitorTerminal({
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       sender: 'user',
-      text: userText,
+      text: choice.label,
     };
 
-    const result = evaluateAiRebuttal(progress.aiPhase, userText);
+    const result = evaluateAiChoice(progress.aiPhase, choice.id);
     const nextMessages: ChatMessage[] = [
       ...existingChat,
       userMsg,
@@ -400,7 +398,7 @@ export function MonitorTerminal({
                     SYNTHETIC AUDIO ENGINE · SAE_v4.2
                   </div>
                   <p className="text-xs text-amber-200/80">
-                    日記・童話・星灯製薬の情報から見抜いた「3つの真実」を反論として入力し、合成AIの矛盾を突け。
+                    日記・童話・星灯製薬の情報から見抜いた「3つの真実」を選択し、合成AIの矛盾を突け。
                   </p>
                 </div>
 
@@ -430,25 +428,30 @@ export function MonitorTerminal({
                 </div>
 
                 {!progress.aiBroken ? (
-                  <form onSubmit={handleAiSend} className="flex flex-col sm:flex-row gap-2">
-                    <label htmlFor="ai-rebuttal-input" className="sr-only">
-                      応答を入力
-                    </label>
-                    <input
-                      id="ai-rebuttal-input"
-                      type="text"
-                      value={chatInput}
-                      onChange={(e) => setChatInput(e.target.value)}
-                      placeholder="応答を入力..."
-                      className="flex-1 min-w-0 px-3 py-2 text-sm bg-[#0b0502] border border-amber-800 text-amber-50 focus:outline-none focus:border-amber-400"
-                    />
-                    <button
-                      type="submit"
-                      className="px-4 py-2 text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 cursor-pointer whitespace-nowrap"
-                    >
-                      送信
-                    </button>
-                  </form>
+                  <fieldset className="space-y-2">
+                    <legend className="text-xs font-mono-tabular text-amber-300/90 mb-2">
+                      反論を選択（第{Math.min(3, progress.aiPhase + 1)}段階 / 3）
+                    </legend>
+                    <div className="space-y-2">
+                      {(
+                        AI_GRANDMA_CHOICES[
+                          Math.max(0, Math.min(AI_GRANDMA_CHOICES.length - 1, progress.aiPhase))
+                        ] ?? []
+                      ).map((choice, idx) => (
+                        <button
+                          key={choice.id}
+                          type="button"
+                          onClick={() => handleAiChoice(choice)}
+                          className="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed border border-amber-800/80 bg-[#0d0602] text-amber-50 hover:border-amber-400 hover:bg-amber-950/50 transition-colors cursor-pointer flex items-start gap-2.5"
+                        >
+                          <span className="font-mono-tabular text-amber-400 font-bold shrink-0">
+                            {idx + 1}.
+                          </span>
+                          <span>{choice.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
                 ) : (
                   <div className="p-3 bg-emerald-950/50 border border-emerald-600 text-emerald-200 text-xs font-mono-tabular">
                     [RAW_DATA_04.part EXTRACTED]

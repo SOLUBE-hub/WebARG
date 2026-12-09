@@ -5,7 +5,7 @@ import {
   buildXShareIntentUrl,
   countUnlockedRaw,
   createInitialProgress,
-  evaluateAiRebuttal,
+  evaluateAiChoice,
   getSiteUrlHash,
   parseDoseTrigger,
   resolveSiteFromLocation,
@@ -70,12 +70,20 @@ test('Act 2 dose triggers and reality contradiction checks unlock data parts', (
   assert.equal(verifyContradiction('TREE-MP03-019', 'MP-03'), false);
 });
 
-test('Act 2 Dose-04 AI Grandma 3-phase rebuttal breaks AI and reveals Act 3 backdoor', () => {
-  const p0 = evaluateAiRebuttal(0, '本来は緩和ケア薬');
+test('Act 2 Dose-04 AI Grandma 3-phase choice rebuttal breaks AI and reveals Act 3 backdoor', () => {
+  const wrong0 = evaluateAiChoice(0, 'p0-a');
+  assert.equal(wrong0.matched, false);
+  assert.equal(wrong0.nextPhase, 0);
+
+  const p0 = evaluateAiChoice(0, 'p0-b');
   assert.equal(p0.matched, true);
-  const p1 = evaluateAiRebuttal(p0.nextPhase, '思い出すため');
+  assert.equal(p0.nextPhase, 1);
+
+  const p1 = evaluateAiChoice(p0.nextPhase, 'p1-c');
   assert.equal(p1.matched, true);
-  const p2 = evaluateAiRebuttal(p1.nextPhase, '会社に殺された');
+  assert.equal(p1.nextPhase, 2);
+
+  const p2 = evaluateAiChoice(p1.nextPhase, 'p2-d');
   assert.equal(p2.broken, true);
   assert.equal(verifyBackdoorKey('1231_DAWN_ENDLESS'), true);
 });
