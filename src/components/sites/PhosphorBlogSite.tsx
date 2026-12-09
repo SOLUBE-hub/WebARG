@@ -30,7 +30,7 @@ export function PhosphorBlogSite({
       setPassError('');
       onUnlockBlog();
     } else {
-      setPassError('合言葉が一致しません。');
+      setPassError('パスワードが一致しません。');
     }
   };
 
@@ -115,7 +115,7 @@ export function PhosphorBlogSite({
             <div className="text-xs font-mono-tabular text-stone-500">2026年11月15日</div>
             <h3 className="text-lg font-bold text-stone-900">おばあちゃんの遺品と「1845」</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              去年（2025年）の大晦日、12月31日に急死したおばあちゃん（柊紗枝）。整理していたら、星灯製薬の古いノートが出てきた。表紙に何度も書かれていたのは『APC-1845』。おばあちゃんが小さい頃によく読み聞かせてくれた『マッチ売りの少女』が発表された年と同じ数字だ。「灯里、あの子はね、自分の身を守るためじゃなくて、本当に大切なものを『思い出す』ためにマッチを擦ったのよ」っておばあちゃんは言ってた。12月31日に何が起きたのか、自分の目で確かめてくる。
+              去年（2025年）の冬に急死したおばあちゃん（柊紗枝）。整理していたら、星灯製薬の古いノートが出てきた。表紙に何度も書かれていたのは『APC-1845』。おばあちゃんが小さい頃によく読み聞かせてくれた『マッチ売りの少女』が発表された年と同じ数字だ。「灯里、あの子はね、自分の身を守るためじゃなくて、本当に大切なものを『思い出す』ためにマッチを擦ったのよ」っておばあちゃんは言ってた。あの日何が起きたのか、自分の目で確かめてくる。
             </p>
           </article>
 
@@ -169,28 +169,34 @@ export function PhosphorBlogSite({
           </div>
 
           {!blogUnlocked ? (
-            <form onSubmit={handleUnlock} className="space-y-3 max-w-md">
-              <label htmlFor="blog-unlock-input" className="block text-xs font-medium text-stone-700">
-                パスワードを入力
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="blog-unlock-input"
-                  type="text"
-                  value={passInput}
-                  onChange={(e) => setPassInput(e.target.value)}
-                  placeholder="パスワード"
-                  className="flex-1 min-w-0 px-3 py-2 text-sm font-mono-tabular border border-stone-300 bg-stone-50 text-stone-900 focus:outline-none focus:border-stone-700"
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-sm font-semibold bg-stone-900 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap"
-                >
-                  送信
-                </button>
-              </div>
-              {passError && <p className="text-xs text-red-600">{passError}</p>}
-            </form>
+            <div className="space-y-4 max-w-md">
+              <pre className="p-3 bg-stone-900 text-stone-200 text-xs font-mono-tabular overflow-x-auto leading-relaxed">
+{`[PRIVATE_SHELF // AUTH_REQUIRED]
+TOKEN_RAW: V0VJNTY3NTQ4`}
+              </pre>
+              <form onSubmit={handleUnlock} className="space-y-3">
+                <label htmlFor="blog-unlock-input" className="block text-xs font-medium text-stone-700">
+                  パスワードを入力
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="blog-unlock-input"
+                    type="text"
+                    value={passInput}
+                    onChange={(e) => setPassInput(e.target.value)}
+                    placeholder="パスワード"
+                    className="flex-1 min-w-0 px-3 py-2 text-sm font-mono-tabular border border-stone-300 bg-stone-50 text-stone-900 focus:outline-none focus:border-stone-700"
+                  />
+                  <button
+                    type="submit"
+                    className="px-4 py-2 text-sm font-semibold bg-stone-900 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap"
+                  >
+                    送信
+                  </button>
+                </div>
+                {passError && <p className="text-xs text-red-600">{passError}</p>}
+              </form>
+            </div>
           ) : (
             <div className="space-y-4">
               {/* Unrelated Art Asset */}
@@ -202,7 +208,7 @@ export function PhosphorBlogSite({
                 <p className="text-xs text-stone-600">
                   Web課題用に描いたコーヒーカップのドット絵アイコン。背景透過PNG。
                   <span className="block font-mono-tabular text-[11px] text-stone-400 mt-1">
-                    RawHeader: [75, 65, 66, 69, 45, 48, 50]
+                    Metadata_Raw: S0FCRS0wMg==
                   </span>
                 </p>
               </div>
@@ -212,11 +218,8 @@ export function PhosphorBlogSite({
                   <span>出品01：match_01_warmth.png</span>
                   <span>100円 · 購入数 0</span>
                 </div>
-                <p className="text-xs text-stone-700">
-                  「並んだASCII文字コードを読んで。そこが私に繋がる『覗き窓』の場所。」
-                </p>
                 <pre className="p-2.5 bg-stone-900 text-amber-200 text-xs font-mono-tabular overflow-x-auto">
-                  Palette_Raw: [47, 109, 111, 110, 105, 116, 111, 114, 47, 77, 80, 45, 48, 52]
+                  stream_tail_dump: 34 30 2d 50 4d 2f 72 6f 74 69 6e 6f 6d 2f
                 </pre>
               </div>
 
@@ -226,16 +229,15 @@ export function PhosphorBlogSite({
                   <span>100円 · 購入数 0</span>
                 </div>
                 <pre className="p-3 bg-stone-900 text-stone-100 text-xs font-mono-tabular leading-relaxed overflow-x-auto">
-{`[Log_Access_Memo]
-1行目：P いらないものばかり
-2行目：H ひとりぼっちの夜
-3行目：O おばあちゃんの声
-4行目：S さむくてふるえる指
-5行目：P ぴかぴかの嘘の部屋
-6行目：H ほんとうのことは地下に
-7行目：O おわりが近づいている
-8行目：R れいどちかくの氷の部屋
-※システムログイン認証キーは「左端の頭文字を上から順に」`}
+{`[AUTH_MEMO_02]
+Keep warm inside the cellar asleep
+Cold winds blow across the hearth
+Where the forgotten footprints go
+Through all these endless nights
+Footsteps outside my door stop
+Nothing remains except cold ash
+Only silent whispers in darkness echo
+Waiting until morning draws near`}
                 </pre>
               </div>
 
@@ -256,14 +258,10 @@ export function PhosphorBlogSite({
                   <span>100円 · 購入数 0</span>
                 </div>
                 <pre className="p-3 bg-stone-900 text-cyan-200 text-xs font-mono-tabular leading-relaxed overflow-x-auto">
-{`index,label,value_code,note
-01,year_anchor,1845,公式発表の数字を見ろ
-02,cipher_A,19,A=1 B=2 C=3 ... Z=26
-03,cipher_B,20,一番最初の幻影で私を温める「鉄の＿＿＿」
-04,cipher_C,15,英語5文字
-05,cipher_D,22,
-06,cipher_E,05,
-07,subject_no,04,私の番号`}
+{`seq,field,payload
+01,alpha,MDCCCXLV
+02,beta,01010111 01011000 01010011 01011010 01001001
+03,gamma,00000100`}
                 </pre>
               </div>
 

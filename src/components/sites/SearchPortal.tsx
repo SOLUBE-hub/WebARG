@@ -116,7 +116,6 @@ export function SearchPortal({
   const [extraResults, setExtraResults] = useState<SearchResultItem[]>([]);
   const [baseResults, setBaseResults] = useState<SearchResultItem[]>(PUBLIC_RESULTS);
   const [expandedLeakId, setExpandedLeakId] = useState<string | null>(null);
-  const [showIntroMemo, setShowIntroMemo] = useState(false);
 
   const timersRef = useRef<number[]>([]);
   const onTriggerOpeningSearchRef = useRef(onTriggerOpeningSearch);
@@ -142,7 +141,6 @@ export function SearchPortal({
     setBaseResults(PUBLIC_RESULTS);
     setStatusMessage('');
     setExpandedLeakId(null);
-    setShowIntroMemo(false);
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -459,26 +457,10 @@ export function SearchPortal({
               検索
             </button>
           </form>
-
-          <button
-            type="button"
-            onClick={() => setShowIntroMemo((prev) => !prev)}
-            className="text-xs text-slate-600 hover:text-slate-900 hover:underline whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
-          >
-            {showIntroMemo ? '経緯メモを閉じる' : '経緯メモ'}
-          </button>
         </div>
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-        {showIntroMemo && (
-          <aside className="max-w-2xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
-            <div className="font-semibold text-slate-900">調べ始めた経緯（12月31日）</div>
-            <p>
-              学費と生活費に困っていたところ、友人から「治験バイトは稼げる」「特に星灯製薬の治験は報酬が異常に高いらしい」と聞き、詳細を調べ始めた。
-            </p>
-          </aside>
-        )}
 
         <div className="text-xs text-slate-500 font-mono-tabular">
           {statusMessage || '約 1,420 件の検索結果（0.28 秒）'}

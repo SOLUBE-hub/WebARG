@@ -147,7 +147,7 @@ export function resolveSiteFromLocation(hash: string, pathname: string): SiteId 
 }
 
 export function verifyBlogLock(passcode: string): boolean {
-  return normalizeCode(passcode) === '123104';
+  return normalizeCode(passcode) === 'SAE123104';
 }
 
 export function verifyTerminalLogin(subjectId: string, passphrase: string): boolean {

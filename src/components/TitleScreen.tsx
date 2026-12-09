@@ -58,47 +58,20 @@ export function TitleScreen({
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 py-16 flex flex-col justify-between min-h-screen">
         <div className="pt-4">
           <p className="text-xs font-mono-tabular tracking-widest text-amber-300/80">
-            2026.12.31 · CASE 07
+            2026.12.31
           </p>
         </div>
 
         <div className="max-w-xl my-auto py-12">
-          <div className="flex items-center gap-4 mb-6">
-            <svg
-              viewBox="0 0 48 48"
-              className="w-12 h-12 shrink-0"
-              aria-hidden="true"
-            >
-              <rect x="22" y="20" width="4" height="24" rx="1" fill="#d6b48c" />
-              <ellipse cx="24" cy="18" rx="4" ry="5" fill="#991b1b" />
-              <path
-                d="M24 3 C29 9 30 15 24 20 C18 15 19 9 24 3 Z"
-                fill="#f59e0b"
-              />
-              <path
-                d="M24 8 C26.5 11.5 27 15 24 18 C21 15 21.5 11.5 24 8 Z"
-                fill="#fef08a"
-              />
-            </svg>
-            <h1
-              className="font-serif-editorial text-4xl sm:text-6xl font-bold tracking-wider text-amber-50"
-              style={{ textWrap: 'balance' }}
-            >
-              M.A.T.C.H.
-            </h1>
-          </div>
-
-          <p className="font-serif-editorial text-xl sm:text-2xl text-slate-200 mb-4 leading-relaxed">
-            ― 果てしない物語の幕切れ ―
+          <h1
+            className="font-serif-editorial text-xl sm:text-3xl font-bold text-amber-50 leading-relaxed mb-5"
+            style={{ textWrap: 'balance' }}
+          >
+            学費と年末の家賃・光熱費に追い詰められた、お金に苦心する大学生のあなた。
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300/90 leading-loose max-w-lg mb-9">
+            友人から「治験のバイトなら短期間で稼げる。しかも最近『星灯製薬』という製薬会社の治験は報酬が異常に高いらしい」と聞き、半信半疑のままブラウザを開いて調べ始める――。
           </p>
-          <div className="space-y-2.5 text-sm sm:text-base text-slate-300/95 leading-relaxed max-w-lg mb-9">
-            <p>
-              学費と年末の家賃・光熱費に追い詰められた、お金に苦心する大学生のあなた。
-            </p>
-            <p className="text-slate-300/85 text-xs sm:text-sm leading-relaxed">
-              友人から「治験のバイトなら短期間で稼げる。しかも最近『星灯製薬』という製薬会社の治験は報酬が異常に高いらしい」と聞き、半信半疑のままブラウザを開いて調べ始める――。
-            </p>
-          </div>
 
           <div className="flex flex-wrap items-center gap-4">
             {hasSavedProgress ? (

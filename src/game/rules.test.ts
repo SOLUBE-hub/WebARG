@@ -45,9 +45,10 @@ test('URL path and domain resolution maps each separate page accurately', () => 
 });
 
 test('Act 1 blog lock and Act 2 terminal login validate exact credentials', () => {
-  assert.equal(verifyBlogLock('123104'), true);
-  assert.equal(verifyBlogLock('１２３１０４'), true);
-  assert.equal(verifyBlogLock('123103'), false);
+  assert.equal(verifyBlogLock('SAE123104'), true);
+  assert.equal(verifyBlogLock('ｓａｅ１２３１０４'), true);
+  assert.equal(verifyBlogLock('123104'), false);
+  assert.equal(verifyBlogLock('WEI567548'), false);
 
   assert.equal(verifyTerminalLogin('MP-04', 'PHOSPHOR'), true);
   assert.equal(verifyTerminalLogin('ＭＰー０４', 'ｐｈｏｓｐｈｏｒ'), true);
