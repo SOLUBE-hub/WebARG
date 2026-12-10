@@ -6,6 +6,7 @@ import {
   countUnlockedRaw,
   createInitialProgress,
   evaluateAiChoice,
+  evaluateSearchQuery,
   getSiteUrlHash,
   parseDoseTrigger,
   resolveSiteFromLocation,
@@ -32,6 +33,10 @@ test('URL path and domain resolution maps each separate page accurately', () => 
   assert.equal(resolveSiteFromPathOrUrl('https://cmsi-gov-check.org/approved/apc1845'), 'cmsi');
   assert.equal(resolveSiteFromPathOrUrl('/akarin-blog'), 'akarin');
   assert.equal(resolveSiteFromPathOrUrl('/yodaka-bbs'), 'yodaka');
+  assert.equal(resolveSiteFromPathOrUrl('/saeki-note'), 'saeki');
+  assert.equal(resolveSiteFromPathOrUrl('/sae-archive'), 'sae');
+  assert.equal(resolveSiteFromPathOrUrl('/lab-rumor'), 'rumor');
+  assert.equal(resolveSiteFromPathOrUrl('/akari-portfolio'), 'portfolio');
   assert.equal(resolveSiteFromPathOrUrl('/phosphor-girl'), 'phosphor');
   assert.equal(resolveSiteFromPathOrUrl('https://phosphor-girl.me/matches'), 'phosphor');
   assert.equal(resolveSiteFromPathOrUrl('/monitor/MP-04'), 'monitor');
@@ -42,6 +47,31 @@ test('URL path and domain resolution maps each separate page accurately', () => 
   assert.equal(resolveSiteFromLocation('#/monitor/MP-04', '/my-repo/'), 'monitor');
   assert.equal(resolveSiteFromLocation('', '/my-repo/'), null);
   assert.equal(resolveSiteFromLocation('', '/phosphor-girl'), 'phosphor');
+});
+
+test('Act 1 keyword search surfaces intermediate sites and requires assembled fragments to open Phosphor blog', () => {
+  const saekiRes = evaluateSearchQuery('佐伯陽翔');
+  assert.ok(saekiRes.extraResults.some((r) => r.targetSite === 'saeki'));
+
+  const saeRes = evaluateSearchQuery('柊紗枝');
+  assert.ok(saeRes.extraResults.some((r) => r.targetSite === 'sae'));
+
+  const rumorRes = evaluateSearchQuery('STUDIO_B2');
+  assert.ok(rumorRes.extraResults.some((r) => r.targetSite === 'rumor'));
+
+  const folioRes = evaluateSearchQuery('柊灯里');
+  assert.ok(folioRes.extraResults.some((r) => r.targetSite === 'portfolio'));
+  assert.equal(folioRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
+
+  const partialRes = evaluateSearchQuery('phosphor');
+  assert.equal(partialRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
+  assert.ok(partialRes.extraResults.some((r) => r.id === 'found-phosphor-partial'));
+
+  const combinedRes = evaluateSearchQuery('phosphor matches');
+  assert.ok(combinedRes.extraResults.some((r) => r.targetSite === 'phosphor'));
+
+  const titleRes = evaluateSearchQuery('燐寸箱の隅っこ');
+  assert.ok(titleRes.extraResults.some((r) => r.targetSite === 'phosphor'));
 });
 
 test('Act 1 blog lock and Act 2 terminal login validate exact credentials', () => {

@@ -15,6 +15,10 @@ export const SITE_PATHS: Record<SiteId, string> = {
   cmsi: '/cmsi',
   akarin: '/akarin-blog',
   yodaka: '/yodaka-bbs',
+  saeki: '/saeki-note',
+  sae: '/sae-archive',
+  rumor: '/lab-rumor',
+  portfolio: '/akari-portfolio',
   phosphor: '/phosphor-girl',
   monitor: '/monitor/MP-04',
   vault: '/hoshiakari/core-vault',
@@ -27,6 +31,10 @@ export const SITE_TITLES: Record<SiteId, string> = {
   cmsi: '厚生医療安全情報センター（CMSI）',
   akarin: 'あかりん＠ゆるふわ治験ライフ',
   yodaka: '夜鷹ちゃんねる - 治験・裏バイト板',
+  saeki: '消えた弟 MP-03 佐伯陽翔の捜索記録',
+  sae: '関東神経薬理学会 追悼・研究記録アーカイブ：柊 紗枝',
+  rumor: '関東都市・廃施設調査ログ | 第4研究棟・STUDIO_B2',
+  portfolio: '東都造形美術大学 課題ポートフォリオ：柊 灯里',
   phosphor: '燐寸箱の隅っこ',
   monitor: 'REMOTE MEMORY MONITOR [MP-04]',
   vault: 'CORE INTRANET VAULT',
@@ -114,8 +122,20 @@ export function resolveSiteFromPathOrUrl(raw: string): SiteId | null {
   ) {
     return 'monitor';
   }
-  if (cleaned.includes('phosphor-girl') || cleaned === 'phosphor') {
+  if (cleaned.includes('phosphor-girl.me/matches') || cleaned.includes('/phosphor-girl')) {
     return 'phosphor';
+  }
+  if (cleaned.includes('ren-saeki-search') || cleaned.startsWith('/saeki-note')) {
+    return 'saeki';
+  }
+  if (cleaned.includes('neuro-archive') || cleaned.startsWith('/sae-archive')) {
+    return 'sae';
+  }
+  if (cleaned.includes('kanto-urban-log') || cleaned.startsWith('/lab-rumor')) {
+    return 'rumor';
+  }
+  if (cleaned.includes('toto-art-folio') || cleaned.startsWith('/akari-portfolio')) {
+    return 'portfolio';
   }
   if (cleaned.includes('yodaka-bbs') || cleaned === '/yodaka') {
     return 'yodaka';
@@ -459,3 +479,224 @@ export function buildXShareIntentUrl(params: {
   });
   return `https://twitter.com/intent/tweet?${searchParams.toString()}`;
 }
+
+export interface SearchResultEntry {
+  id: string;
+  title: string;
+  displayUrl: string;
+  snippet: string;
+  targetSite?: SiteId;
+  unrelatedNote?: string;
+  cachedLeakText?: string;
+  suggestedQuery?: string;
+}
+
+export interface SearchEvaluation {
+  directSite: SiteId | null;
+  extraResults: SearchResultEntry[];
+  useGeneralTrialResults: boolean;
+  statusMessage: string;
+}
+
+export function evaluateSearchQuery(rawInput: string): SearchEvaluation {
+  const raw = rawInput.trim();
+  const direct = resolveSiteFromPathOrUrl(raw);
+  if (direct && direct !== 'search') {
+    return {
+      directSite: direct,
+      extraResults: [],
+      useGeneralTrialResults: false,
+      statusMessage: '',
+    };
+  }
+
+  const lower = raw.normalize('NFKC').toLowerCase();
+  const compact = lower.replace(/[\s　]+/g, '');
+  const found: SearchResultEntry[] = [];
+
+  const hasPhosphor = lower.includes('phosphor');
+  const hasMatches = lower.includes('matches');
+  const hasFullTitle = compact.includes('燐寸箱の隅っこ');
+
+  // Reconstructed target query unlocks "燐寸箱の隅っこ"
+  if (
+    hasFullTitle ||
+    (hasPhosphor && hasMatches) ||
+    compact.includes('phosphor-girl.me/matches') ||
+    compact.includes('phosphor-girl/matches')
+  ) {
+    found.push({
+      id: 'found-phosphor',
+      title: '燐寸箱の隅っこ - phosphor_girl',
+      displayUrl: 'https://phosphor-girl.me/matches',
+      snippet:
+        '誰も買わない古いデータと、おばあちゃんの思い出を置いています。2026年12月15日 地下2階で見たもの…',
+      targetSite: 'phosphor',
+    });
+  } else if (hasPhosphor || compact.includes('燐寸箱') || compact.includes('girl.me')) {
+    found.push({
+      id: 'found-phosphor-partial',
+      title: 'phosphor-girl.me [ルートページ非公開 / パス未指定]',
+      displayUrl: 'https://phosphor-girl.me/',
+      snippet:
+        'このドメインのトップページは検索インデックスから除外されています。アクセスするにはサブディレクトリ（/〇〇〇〇〇〇〇）を含めて検索するか、完全なサイト名を指定してください。',
+      unrelatedNote: '※断片キーワードを結合して再検索してください（例：ドメイン + パス名）',
+    });
+  }
+
+  // Intermediate Site 1: Ren Saeki's Missing Person Search Note
+  if (
+    lower.includes('佐伯陽翔') ||
+    compact.includes('佐伯陽翔') ||
+    compact.includes('佐伯蓮') ||
+    lower.includes('mp-03') ||
+    lower.includes('mp03') ||
+    lower.includes('matchbox')
+  ) {
+    found.push({
+      id: 'found-saeki',
+      title: '消えた弟 MP-03 佐伯陽翔の捜索記録 | 兄・佐伯蓮の調査ノート',
+      displayUrl: 'https://ren-saeki-search.jp/mp03',
+      snippet:
+        '10月12日03:10に星灯製薬第4研究棟地下で途絶えた弟のGPSログと、匿名情報提供者から届いた避難先ドメインの断片記録を公開中。',
+      targetSite: 'saeki',
+    });
+  }
+
+  // Intermediate Site 2: Kanto Neuropharmacology Memorial Archive (Sae Hiiragi)
+  if (
+    lower.includes('柊紗枝') ||
+    compact.includes('柊紗枝') ||
+    lower.includes('hs-004') ||
+    lower.includes('hs004') ||
+    lower.includes('氷室') ||
+    lower.includes('hs-019') ||
+    lower.includes('apc-1845') ||
+    lower.includes('1845') ||
+    lower.includes('神経薬理')
+  ) {
+    found.push({
+      id: 'found-sae',
+      title: '関東神経薬理学会 追悼・研究記録アーカイブ：柊 紗枝（HS-004）',
+      displayUrl: 'https://neuro-archive.org/hs-004',
+      snippet:
+        '2025年12月31日に急逝した元主任研究員・柊紗枝氏のAPC-1845初期設計要旨、および遺族による追悼コメントアーカイブ。',
+      targetSite: 'sae',
+    });
+  }
+
+  // Intermediate Site 3: Urban Exploration & STUDIO_B2 Investigation Log
+  if (
+    lower.includes('studio_b2') ||
+    lower.includes('studiob2') ||
+    lower.includes('スタジオb2') ||
+    lower.includes('img_20260614') ||
+    lower.includes('第4研究棟') ||
+    lower.includes('第四研究棟') ||
+    lower.includes('埼玉中央研究所')
+  ) {
+    found.push({
+      id: 'found-rumor',
+      title: '【現地調査】埼玉・第4研究棟と「STUDIO_B2」偽装スタジオの正体 | 関東廃施設ログ',
+      displayUrl: 'https://kanto-urban-log.jp/saitama-b2',
+      snippet:
+        '治験体験ブログに掲載された「ホテル並みの個室」写真の撮影元を検証。川口市内の貸しスタジオSTUDIO_B2と、実在する地下4.2°C区画の違和感に迫る。',
+      targetSite: 'rumor',
+    });
+  }
+
+  // Intermediate Site 4: Akari Hiiragi's Art University Portfolio
+  if (
+    lower.includes('柊灯里') ||
+    compact.includes('柊灯里') ||
+    lower.includes('東都造形') ||
+    lower.includes('売れないマッチ') ||
+    lower.includes('cafe_cup')
+  ) {
+    found.push({
+      id: 'found-portfolio',
+      title: '東都造形美術大学 課題ポートフォリオ：柊 灯里（Hiiragi Akari）',
+      displayUrl: 'https://toto-art-folio.jp/hiiragi-akari',
+      snippet:
+        'デザイン学科3年・柊灯里の課題制作アーカイブ（16pxドットアイコン・紙質スキャン素材）と、2026年11月16日付の個人避難ページに関する覚書。',
+      targetSite: 'portfolio',
+    });
+  }
+
+  // Act 2: Remote Monitor Terminal
+  if (lower.includes('mp-04') || lower.includes('monitor')) {
+    found.push({
+      id: 'found-monitor',
+      title: 'HOSHI-AKARI INTRANET // REMOTE MONITOR [MP-04]',
+      displayUrl: 'https://intranet.hoshiakari-pharma.jp/monitor/MP-04',
+      snippet: '第4研究棟 地下2階（B2）遠隔生体・記憶モニタリング端末ログイン画面。',
+      targetSite: 'monitor',
+    });
+  }
+
+  // Act 3: Core Intranet Vault
+  if (lower.includes('vault') || lower.includes('core-vault')) {
+    found.push({
+      id: 'found-vault',
+      title: 'CORE INTRANET VAULT - HOSHIAKARI PHARMACEUTICAL',
+      displayUrl: 'https://core.hoshiakari-pharma.jp/core-vault',
+      snippet: 'Restricted Access (Root Authentication Required).',
+      targetSite: 'vault',
+    });
+  }
+
+  // Continue Route Hidden Cache
+  if (
+    lower.includes('kabe-02') ||
+    lower.includes('kabe02') ||
+    lower.includes('wall-02') ||
+    lower.includes('wall02') ||
+    lower.includes('壁の隙間')
+  ) {
+    found.push({
+      id: 'found-kabe-cache',
+      title: '[抹消漏れキャッシュ] 社外リレー端末メモ // REF: KABE-02',
+      displayUrl: 'https://relay-cache.local/hoshiakari/kabe-02',
+      snippet:
+        '2025-12-30 退避コピー（作成：HS-004 柊紗枝）：通常の幕引きコードで星灯製薬は潰せる。でも、社外リレーの先に残された「次の記録」までは開かない。',
+      cachedLeakText: `[CACHE ARCHIVE · 2025-12-30 · HS-004 柊 紗枝 退避メモ]
+黒川たちの『M.A.T.C.H.』を暴いて通常コード（CURTAIN-CALL-1845）を実行すれば、星灯製薬の事件そのものは「一件落着」になる。
+――でも最近、会社の通信記録の奥に「別の誰か」が同じような手口で次の対象を探している痕跡を見つけた。星灯製薬の裏にまだ誰かがいるのかまでは掴めなかったけれど、送信先のひとつに記録されていた暗号キーの規則をここに残しておく。
+
+■ 深層ログ開示オーバーライドコード書式：
+通常コードの先頭「CURTAIN」を「BEYOND」に変え、末尾の年号の代わりに「壁（英語4文字）」と「番号2桁（02）」を繋ぐこと。
+（書式：[BEYOND]-[壁の英語4文字]-[数字2桁]）`,
+    });
+  }
+
+  if (found.length > 0) {
+    return {
+      directSite: null,
+      extraResults: found,
+      useGeneralTrialResults: false,
+      statusMessage: `「${raw}」に一致するアーカイブ・関連ページが見つかりました。`,
+    };
+  }
+
+  if (
+    (lower.includes('治験') || lower.includes('バイト') || lower.includes('稼げる')) &&
+    !lower.includes('星灯') &&
+    !lower.includes('apc') &&
+    !lower.includes('1845')
+  ) {
+    return {
+      directSite: null,
+      extraResults: [],
+      useGeneralTrialResults: true,
+      statusMessage: `「${raw}」の検索結果を表示しています（約 3,840 件）。`,
+    };
+  }
+
+  return {
+    directSite: null,
+    extraResults: [],
+    useGeneralTrialResults: false,
+    statusMessage: `「${raw}」の検索結果を表示しています。`,
+  };
+}
+

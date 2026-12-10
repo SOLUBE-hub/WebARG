@@ -5,6 +5,10 @@ export type SiteId =
   | 'cmsi'
   | 'akarin'
   | 'yodaka'
+  | 'saeki'
+  | 'sae'
+  | 'rumor'
+  | 'portfolio'
   | 'phosphor'
   | 'monitor'
   | 'vault';

@@ -107,7 +107,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
 
               {/* Genuine white-on-white SEO spam selectable by mouse/Ctrl+A */}
               <p className="text-xs text-white select-all leading-tight" aria-label="隠しテキスト">
-                星灯製薬 治験 危険 / 柊灯里 失踪 / 柊灯里 ブログ / APC-1845 事故 / マッチ売りの少女 実験 / 佐伯陽翔 死亡 / あかり 助け / 検索除外対策用テキスト
+                星灯製薬 治験 危険 / 柊灯里 失踪 / STUDIO_B2 偽装 / APC-1845 事故 / マッチ売りの少女 実験 / 佐伯陽翔 死亡 / 検索除外対策用テキスト
               </p>
 
               <div className="border-t border-stone-200 pt-5 space-y-3 text-xs sm:text-sm">
@@ -117,7 +117,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
                   <p className="text-stone-600 mt-0.5">すごく良さそうですね！私も応募してみようかな！</p>
                 </div>
                 <div className="p-3 bg-stone-100 border border-stone-300 text-stone-500 font-mono-tabular text-xs">
-                  [2026/12/14 03:12 投稿者: phosphor_girl のコメント「嘘をつかないで。あそこはホテルなんかじゃない。地下に――」は規約違反のため非表示にされました]
+                  [2026/12/14 03:12 投稿者: 東都造形・匿名 のコメント「その写真、第4研究棟じゃなくてSTUDIO_B2の撮影セットですよね。本物の柊灯里さんは――」は規約違反のため非表示にされました]
                 </div>
               </div>
             </article>

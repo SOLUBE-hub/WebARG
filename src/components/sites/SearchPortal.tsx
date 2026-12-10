@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Search } from 'lucide-react';
-import { resolveSiteFromPathOrUrl } from '../../game/rules';
+import { evaluateSearchQuery, type SearchResultEntry } from '../../game/rules';
 import type { SiteId } from '../../game/types';
 import { soundEngine } from '../../utils/sound';
 import { FictionNotice } from '../FictionNotice';
@@ -10,17 +10,6 @@ interface SearchPortalProps {
   onTriggerOpeningSearch: () => void;
   onStartSearch: () => void;
   onNavigate: (site: SiteId) => void;
-}
-
-interface SearchResultItem {
-  id: string;
-  title: string;
-  displayUrl: string;
-  snippet: string;
-  targetSite?: SiteId;
-  unrelatedNote?: string;
-  cachedLeakText?: string;
-  suggestedQuery?: string;
 }
 
 const INTRO_TARGET_QUERY = '星灯製薬 治験';
@@ -34,7 +23,7 @@ const INTRO_TYPING_STEPS = [
   '星灯製薬 治験',
 ];
 
-const GENERAL_TRIAL_RESULTS: SearchResultItem[] = [
+const GENERAL_TRIAL_RESULTS: SearchResultEntry[] = [
   {
     id: 'res-general-compare',
     title: '【2026年最新】関東圏の治験バイトおすすめ比較・報酬相場まとめ',
@@ -53,7 +42,7 @@ const GENERAL_TRIAL_RESULTS: SearchResultItem[] = [
   },
 ];
 
-const PUBLIC_RESULTS: SearchResultItem[] = [
+const PUBLIC_RESULTS: SearchResultEntry[] = [
   {
     id: 'res-pharma',
     title: '星灯製薬株式会社 | 公式サイト - 緩和医療と未来の創薬',
@@ -113,8 +102,8 @@ export function SearchPortal({
   const [query, setQuery] = useState(searchStarted ? INTRO_TARGET_QUERY : '');
   const [introPhase, setIntroPhase] = useState<'typing' | 'submitting' | 'manual'>('typing');
   const [statusMessage, setStatusMessage] = useState('');
-  const [extraResults, setExtraResults] = useState<SearchResultItem[]>([]);
-  const [baseResults, setBaseResults] = useState<SearchResultItem[]>(PUBLIC_RESULTS);
+  const [extraResults, setExtraResults] = useState<SearchResultEntry[]>([]);
+  const [baseResults, setBaseResults] = useState<SearchResultEntry[]>(PUBLIC_RESULTS);
   const [expandedLeakId, setExpandedLeakId] = useState<string | null>(null);
 
   const timersRef = useRef<number[]>([]);
@@ -186,13 +175,14 @@ export function SearchPortal({
 
     clearIntroTimers();
 
+    const evaluation = evaluateSearchQuery(raw);
+
     // Direct URL or path match navigates straight to that separate page
-    const direct = resolveSiteFromPathOrUrl(raw);
-    if (direct && direct !== 'search') {
+    if (evaluation.directSite && evaluation.directSite !== 'search') {
       soundEngine.playClick();
       onStartSearch();
       setStatusMessage('');
-      onNavigate(direct);
+      onNavigate(evaluation.directSite);
       return;
     }
 
@@ -206,91 +196,17 @@ export function SearchPortal({
     soundEngine.playClick();
     onStartSearch();
 
-    const lower = raw.toLowerCase();
-    const found: SearchResultItem[] = [];
-
-    if (lower.includes('phosphor') || lower.includes('燐寸箱') || lower.includes('柊灯里')) {
-      found.push({
-        id: 'found-phosphor',
-        title: '燐寸箱の隅っこ - phosphor_girl',
-        displayUrl: 'https://phosphor-girl.me/matches',
-        snippet:
-          '誰も買わない古いデータと、おばあちゃんの思い出を置いています。2026年12月15日 地下2階で見たもの…',
-        targetSite: 'phosphor',
-      });
-    }
-
-    if (lower.includes('mp-04') || lower.includes('monitor')) {
-      found.push({
-        id: 'found-monitor',
-        title: 'HOSHI-AKARI INTRANET // REMOTE MONITOR [MP-04]',
-        displayUrl: 'https://intranet.hoshiakari-pharma.jp/monitor/MP-04',
-        snippet: '第4研究棟 地下2階（B2）遠隔生体・記憶モニタリング端末ログイン画面。',
-        targetSite: 'monitor',
-      });
-    }
-
-    if (lower.includes('vault') || lower.includes('core-vault')) {
-      found.push({
-        id: 'found-vault',
-        title: 'CORE INTRANET VAULT - HOSHIAKARI PHARMACEUTICAL',
-        displayUrl: 'https://core.hoshiakari-pharma.jp/core-vault',
-        snippet: 'Restricted Access (Root Authentication Required).',
-        targetSite: 'vault',
-      });
-    }
-
-    if (
-      lower.includes('kabe-02') ||
-      lower.includes('kabe02') ||
-      lower.includes('wall-02') ||
-      lower.includes('wall02') ||
-      lower.includes('壁の隙間')
-    ) {
-      found.push({
-        id: 'found-kabe-cache',
-        title: '[抹消漏れキャッシュ] 社外リレー端末メモ // REF: KABE-02',
-        displayUrl: 'https://relay-cache.local/hoshiakari/kabe-02',
-        snippet:
-          '2025-12-30 退避コピー（作成：HS-004 柊紗枝）：通常の幕引きコードで星灯製薬は潰せる。でも、社外リレーの先に残された「次の記録」までは開かない。',
-        cachedLeakText: `[CACHE ARCHIVE · 2025-12-30 · HS-004 柊 紗枝 退避メモ]
-黒川たちの『M.A.T.C.H.』を暴いて通常コード（CURTAIN-CALL-1845）を実行すれば、星灯製薬の事件そのものは「一件落着」になる。
-――でも最近、会社の通信記録の奥に「別の誰か」が同じような手口で次の対象を探している痕跡を見つけた。星灯製薬の裏にまだ誰かがいるのかまでは掴めなかったけれど、送信先のひとつに記録されていた暗号キーの規則をここに残しておく。
-
-■ 深層ログ開示オーバーライドコード書式：
-通常コードの先頭「CURTAIN」を「BEYOND」に変え、末尾の年号の代わりに「壁（英語4文字）」と「番号2桁（02）」を繋ぐこと。
-（書式：[BEYOND]-[壁の英語4文字]-[数字2桁]）`,
-      });
-    }
-
-    if (found.length > 0) {
-      setExtraResults(found);
-      setBaseResults(PUBLIC_RESULTS);
-      setExpandedLeakId(null);
-      setStatusMessage(`「${raw}」に一致するページが見つかりました。`);
-      return;
-    }
-
-    if (
-      (lower.includes('治験') || lower.includes('バイト') || lower.includes('稼げる')) &&
-      !lower.includes('星灯') &&
-      !lower.includes('apc') &&
-      !lower.includes('1845')
-    ) {
-      setExtraResults([]);
-      setBaseResults([
-        ...GENERAL_TRIAL_RESULTS,
-        ...PUBLIC_RESULTS.filter((r) => r.id !== 'res-filler-1'),
-      ]);
-      setExpandedLeakId(null);
-      setStatusMessage(`「${raw}」の検索結果を表示しています（約 3,840 件）。`);
-      return;
-    }
-
-    setExtraResults([]);
-    setBaseResults(PUBLIC_RESULTS);
+    setExtraResults(evaluation.extraResults);
+    setBaseResults(
+      evaluation.useGeneralTrialResults
+        ? [
+            ...GENERAL_TRIAL_RESULTS,
+            ...PUBLIC_RESULTS.filter((r) => r.id !== 'res-filler-1'),
+          ]
+        : PUBLIC_RESULTS,
+    );
     setExpandedLeakId(null);
-    setStatusMessage(`「${raw}」の検索結果を表示しています。`);
+    setStatusMessage(evaluation.statusMessage);
   };
 
   const handleSearch = (e: FormEvent) => {

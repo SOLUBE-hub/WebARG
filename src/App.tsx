@@ -11,12 +11,16 @@ import { NextCaseBlogTeaser } from './components/NextCaseBlogTeaser';
 import { PauseModal } from './components/PauseModal';
 import { TitleScreen } from './components/TitleScreen';
 import { AkarinBlogSite } from './components/sites/AkarinBlogSite';
+import { AkariPortfolioSite } from './components/sites/AkariPortfolioSite';
 import { CmsiSite } from './components/sites/CmsiSite';
 import { IntranetVault } from './components/sites/IntranetVault';
 import { IntroStorySite } from './components/sites/IntroStorySite';
+import { LabRumorSite } from './components/sites/LabRumorSite';
 import { MonitorTerminal } from './components/sites/MonitorTerminal';
 import { PharmaSite } from './components/sites/PharmaSite';
 import { PhosphorBlogSite } from './components/sites/PhosphorBlogSite';
+import { SaeArchiveSite } from './components/sites/SaeArchiveSite';
+import { SaekiSearchSite } from './components/sites/SaekiSearchSite';
 import { SearchPortal } from './components/sites/SearchPortal';
 import { YodakaBbsSite } from './components/sites/YodakaBbsSite';
 import {
@@ -568,6 +572,14 @@ export default function App() {
       {progress.currentSite === 'akarin' && <AkarinBlogSite onNavigate={navigateToSite} />}
 
       {progress.currentSite === 'yodaka' && <YodakaBbsSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'saeki' && <SaekiSearchSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'sae' && <SaeArchiveSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'rumor' && <LabRumorSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'portfolio' && <AkariPortfolioSite onNavigate={navigateToSite} />}
 
       {progress.currentSite === 'phosphor' && (
         <PhosphorBlogSite
