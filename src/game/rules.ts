@@ -19,6 +19,11 @@ export const SITE_PATHS: Record<SiteId, string> = {
   sae: '/sae-archive',
   rumor: '/lab-rumor',
   portfolio: '/akari-portfolio',
+  kurokawa: '/kurokawa-interview',
+  himuro: '/himuro-paper',
+  kawaguchi: '/studio-b2',
+  aftercare: '/chiken-voice',
+  andersen: '/andersen-1845',
   phosphor: '/phosphor-girl',
   monitor: '/monitor/MP-04',
   vault: '/hoshiakari/core-vault',
@@ -35,6 +40,11 @@ export const SITE_TITLES: Record<SiteId, string> = {
   sae: '関東神経薬理学会 追悼・研究記録アーカイブ：柊 紗枝',
   rumor: '関東都市・廃施設調査ログ | 第4研究棟・STUDIO_B2',
   portfolio: '東都造形美術大学 課題ポートフォリオ：柊 灯里',
+  kurokawa: '東経ビジネスレビュー：星灯製薬・黒川朔太郎社長インタビュー',
+  himuro: '聖和医科大学 学術研究リポジトリ：氷室怜司 論文要旨',
+  kawaguchi: '川口撮影所 STUDIO_B2 | レンタル撮影スタジオ案内',
+  aftercare: 'KAGAMI Q&A アーカイブ：治験MP-01・MP-02参加後の相談',
+  andersen: '近代童話・民俗学アーカイブ：1845年『マッチ売りの少女』覚書',
   phosphor: '燐寸箱の隅っこ',
   monitor: 'REMOTE MEMORY MONITOR [MP-04]',
   vault: 'CORE INTRANET VAULT',
@@ -66,6 +76,8 @@ export function createInitialProgress(): GameProgressState {
     currentSite: 'search',
     searchStarted: false,
     blogUnlocked: false,
+    shelfMethodSolved: false,
+    shelfMathSolved: false,
     terminalLoggedIn: false,
     monitorPhase: 'login',
     activeDose: null,
@@ -137,6 +149,21 @@ export function resolveSiteFromPathOrUrl(raw: string): SiteId | null {
   if (cleaned.includes('toto-art-folio') || cleaned.startsWith('/akari-portfolio')) {
     return 'portfolio';
   }
+  if (cleaned.includes('tokei-biz') || cleaned.startsWith('/kurokawa-interview')) {
+    return 'kurokawa';
+  }
+  if (cleaned.includes('seiwa-med-repo') || cleaned.startsWith('/himuro-paper')) {
+    return 'himuro';
+  }
+  if (cleaned.includes('studio-b2-kawaguchi') || cleaned.startsWith('/studio-b2')) {
+    return 'kawaguchi';
+  }
+  if (cleaned.includes('mp01-aftercare') || cleaned.startsWith('/chiken-voice')) {
+    return 'aftercare';
+  }
+  if (cleaned.includes('folklore-db') || cleaned.startsWith('/andersen-1845')) {
+    return 'andersen';
+  }
   if (cleaned.includes('yodaka-bbs') || cleaned === '/yodaka') {
     return 'yodaka';
   }
@@ -175,6 +202,15 @@ export function resolveSiteFromLocation(hash: string, pathname: string): SiteId 
 
 export function verifyBlogLock(passcode: string): boolean {
   return normalizeCode(passcode) === 'SAE123104';
+}
+
+export function verifyShelfMethodPuzzle(answer: string): boolean {
+  return normalizeCode(answer) === 'GLOW';
+}
+
+export function verifyShelfMathPuzzle(answer: string): boolean {
+  const normalized = normalizeCode(answer).replace(/^K=/, '');
+  return normalized === '4';
 }
 
 export function verifyTerminalLogin(subjectId: string, passphrase: string): boolean {
@@ -536,11 +572,11 @@ export function evaluateSearchQuery(rawInput: string): SearchEvaluation {
   } else if (hasPhosphor || compact.includes('燐寸箱') || compact.includes('girl.me')) {
     found.push({
       id: 'found-phosphor-partial',
-      title: 'phosphor-girl.me [ルートページ非公開 / パス未指定]',
+      title: 'phosphor-girl.me [403 Forbidden]',
       displayUrl: 'https://phosphor-girl.me/',
       snippet:
-        'このドメインのトップページは検索インデックスから除外されています。アクセスするにはサブディレクトリ（/〇〇〇〇〇〇〇）を含めて検索するか、完全なサイト名を指定してください。',
-      unrelatedNote: '※断片キーワードを結合して再検索してください（例：ドメイン + パス名）',
+        'Directory listing disabled. The requested root index is restricted or requires a full path.',
+      unrelatedNote: 'HTTP 403 · 直接ディレクトリの指定が必要です',
     });
   }
 
@@ -558,7 +594,7 @@ export function evaluateSearchQuery(rawInput: string): SearchEvaluation {
       title: '消えた弟 MP-03 佐伯陽翔の捜索記録 | 兄・佐伯蓮の調査ノート',
       displayUrl: 'https://ren-saeki-search.jp/mp03',
       snippet:
-        '10月12日03:10に星灯製薬第4研究棟地下で途絶えた弟のGPSログと、匿名情報提供者から届いた避難先ドメインの断片記録を公開中。',
+        '10月12日03:10に星灯製薬第4研究棟で途絶えた弟のGPSログと、匿名協力者から届いた断片メモを公開中。',
       targetSite: 'saeki',
     });
   }
@@ -572,7 +608,7 @@ export function evaluateSearchQuery(rawInput: string): SearchEvaluation {
     lower.includes('氷室') ||
     lower.includes('hs-019') ||
     lower.includes('apc-1845') ||
-    lower.includes('1845') ||
+    lower === '1845' ||
     lower.includes('神経薬理')
   ) {
     found.push({
@@ -618,8 +654,106 @@ export function evaluateSearchQuery(rawInput: string): SearchEvaluation {
       title: '東都造形美術大学 課題ポートフォリオ：柊 灯里（Hiiragi Akari）',
       displayUrl: 'https://toto-art-folio.jp/hiiragi-akari',
       snippet:
-        'デザイン学科3年・柊灯里の課題制作アーカイブ（16pxドットアイコン・紙質スキャン素材）と、2026年11月16日付の個人避難ページに関する覚書。',
+        'デザイン学科3年・柊灯里の課題制作アーカイブ（16pxドットアイコン・紙質スキャン素材）と、2026年11月16日付の覚書。',
       targetSite: 'portfolio',
+    });
+  }
+
+  // Lore Site 1: CEO Sakutaro Kurokawa Business Interview
+  if (
+    lower.includes('黒川') ||
+    compact.includes('黒川朔太郎') ||
+    lower.includes('hs-001') ||
+    lower.includes('hs001') ||
+    lower.includes('東品川') ||
+    lower.includes('東経ビジネス')
+  ) {
+    found.push({
+      id: 'found-kurokawa',
+      title: '「痛みの記憶を終わらせる」――星灯製薬・黒川朔太郎社長インタビュー | 東経ビジネスレビュー',
+      displayUrl: 'https://tokei-biz.example.jp/articles/hoshiakari-kurokawa',
+      snippet:
+        '2025年10月掲載。市販外用剤から新薬APC-1845へ社運を賭けた二代目社長・黒川朔太郎氏（HS-001）が語る開発転換と秘密研究棟の内幕。',
+      targetSite: 'kurokawa',
+    });
+  }
+
+  // Lore Site 2: Dr. Reiji Himuro Academic Paper & Ethics Suspension
+  if (
+    lower.includes('氷室') ||
+    compact.includes('氷室怜司') ||
+    lower.includes('hs-019') ||
+    lower.includes('hs019') ||
+    lower.includes('40hz') ||
+    lower.includes('聖和医大') ||
+    lower.includes('温感幻影')
+  ) {
+    found.push({
+      id: 'found-himuro',
+      title: '40Hz光駆動刺激と末梢温度受容体遮断による擬似温感幻覚の誘発 | 聖和医科大学リポジトリ',
+      displayUrl: 'https://seiwa-med-repo.jp/neuro/himuro-reiji',
+      snippet:
+        '筆頭著者：氷室怜司（当時・神経生理学講座准教授）。2024年8月に学内倫理審査委員会から研究助成停止・中止勧告を受けた論文アーカイブ。',
+      targetSite: 'himuro',
+    });
+  }
+
+  // Lore Site 3: Kawaguchi Rental Studio STUDIO_B2 Official Site
+  if (
+    lower.includes('川口') ||
+    lower.includes('レンタルスタジオ') ||
+    lower.includes('貸しスタジオ') ||
+    lower.includes('撮影スタジオ') ||
+    lower.includes('studio_b2') ||
+    lower.includes('studiob2')
+  ) {
+    found.push({
+      id: 'found-kawaguchi',
+      title: '川口撮影所 STUDIO_B2 | Room B2 ホテル・医療施設イメージセット案内',
+      displayUrl: 'https://studio-b2-kawaguchi.jp/rooms/medical-hotel',
+      snippet:
+        '埼玉県川口市の商業撮影用レンタルスタジオ。室温24.0℃快適空調、医療小物無料貸出。法人タイアップ・求人バナー撮影実績多数。',
+      targetSite: 'kawaguchi',
+    });
+  }
+
+  // Lore Site 4: Past Trial Subjects MP-01 / MP-02 Aftermath Q&A
+  if (
+    lower.includes('mp-01') ||
+    lower.includes('mp01') ||
+    lower.includes('mp-02') ||
+    lower.includes('mp02') ||
+    lower.includes('特別審査第2班') ||
+    lower.includes('ホシアカリ') ||
+    lower.includes('記憶の空白') ||
+    lower.includes('指先')
+  ) {
+    found.push({
+      id: 'found-aftercare',
+      title: '先月参加した高額治験（特別審査第2班）の後遺症なのか、指先の感覚と記憶がおかしい - KAGAMI Q&A',
+      displayUrl: 'https://kagami-q.example.jp/archive/mp01-aftercare',
+      snippet:
+        '匿名（元MP-02）：退所後に40万円は振り込まれたが、3日間の記憶が空白で両手の指先だけ冷たく感覚が鈍い。同じMP-01枠の人も消えた。',
+      targetSite: 'aftercare',
+    });
+  }
+
+  // Lore Site 5: 1845 Little Match Girl Literary & White Phosphorus Archive
+  if (
+    lower.includes('アンデルセン') ||
+    lower.includes('1845年') ||
+    lower.includes('マッチ売りの少女') ||
+    lower.includes('白リン') ||
+    lower.includes('黄燐') ||
+    lower.includes('4本目')
+  ) {
+    found.push({
+      id: 'found-andersen',
+      title: '1845年『マッチ売りの少女』における白燐マッチの毒性および「4本の幻影」に関する覚書',
+      displayUrl: 'https://folklore-db.example.jp/articles/andersen-1845',
+      snippet:
+        '19世紀の白燐マッチがもたらした発光と中毒症状、そして大晦日の夜に少女が4本目の後に一束のマッチをすべて擦った民俗学的意味を解説。',
+      targetSite: 'andersen',
     });
   }
 

@@ -9,6 +9,11 @@ export type SiteId =
   | 'sae'
   | 'rumor'
   | 'portfolio'
+  | 'kurokawa'
+  | 'himuro'
+  | 'kawaguchi'
+  | 'aftercare'
+  | 'andersen'
   | 'phosphor'
   | 'monitor'
   | 'vault';
@@ -52,6 +57,8 @@ export interface GameProgressState {
   currentSite: SiteId;
   searchStarted: boolean;
   blogUnlocked: boolean;
+  shelfMethodSolved: boolean;
+  shelfMathSolved: boolean;
   terminalLoggedIn: boolean;
   monitorPhase: MonitorPhase;
   activeDose: DoseCode | null;

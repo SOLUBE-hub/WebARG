@@ -109,28 +109,22 @@ export function SaekiSearchSite({ onNavigate }: SaekiSearchSiteProps) {
           <div className="flex items-center gap-2 text-amber-400">
             <Radio className="w-4 h-4 shrink-0" aria-hidden="true" />
             <h2 className="text-base font-bold text-amber-100">
-              匿名協力者からの情報提供ログ（2026/12/24 受信）
+              匿名協力者からの受信メモ（2026/12/24）
             </h2>
           </div>
 
           <p className="text-sm text-stone-300 leading-relaxed">
-            第4研究棟の清掃委託業者を名乗る人物から、MP-04の彼女が潜入前に作業用端末へメモしていた避難ページの断片情報が届いた。星灯製薬の監視クローラーが彼女のページを自動削除するのを防ぐため、彼女はドメインやブログ名を意図的にバラバラに分散させていたらしい。
+            第4研究棟の委託業者を名乗る人物から、MP-04の彼女が潜入前に端末へ控えていた断片文字列が送られてきた。意味が掴みきれないまま保存しておく。
           </p>
 
           <pre className="p-4 bg-black/60 border border-amber-900/70 text-xs font-mono-tabular text-amber-200 overflow-x-auto leading-relaxed">
-{`[RECOVERED_NOTE_FRAGMENT_01]
-・彼女が選んだ秘密ドメインの前半（8文字）は、マッチの側面に塗られる発光物質「白リン」の英語名：
-  ⇒ phosphor
-
-・秘密ブログのタイトル前半2文字は、昔ながらのマッチを漢字で表した二字熟語：
-  ⇒ 燐寸
-
-※残りのドメイン後半とディレクトリ（/xxxxxxx）は、彼女の大学側の記録や、
-　元研究員「柊紗枝」名義の学会アーカイブ側に別れて残されている可能性が高い。`}
+{`[RECOVERED_EXTRACT // MP-04]
+domain_head : phosphor-
+shelf_word  : 燐寸……`}
           </pre>
 
           <p className="text-xs text-stone-400 leading-relaxed">
-            ※俺自身は会社側からアクセス遮断されたため、これ以上の追跡ができていない。もしこのページを見つけた人がいたら、偽ブログに貼られた撮影場所（<span className="font-mono-tabular text-stone-200">STUDIO_B2</span>）の正体や、元研究員・<strong>柊紗枝</strong>の記録も調べてくれ。
+            ※俺の接続環境からもこれ以上向こうの関連記録へ辿れなくなりつつある。彼女が何か別の場所へ逃がしていたのなら、まだ見つかるはずだ。
           </p>
         </section>
       </main>

@@ -77,16 +77,10 @@ export function AkariPortfolioSite({ onNavigate }: AkariPortfolioSiteProps) {
           </h2>
           <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
             <p>
-              明日からしばらく連絡が取りづらい場所へ確認に行きます。この大学ページは本名と紐づいていてすぐ消される恐れがあるので、本当に大切な記録は別の個人サイトへ移しました。
+              明日からしばらく連絡が取りづらい場所へ確認に行きます。この大学ページは本名と紐づいていてすぐ削除要請が出る恐れがあるので、大切な記録は以前から素材の置き場にしている別の個人サイト（<span className="font-mono-tabular">...-girl.me</span> / 「……箱の隅っこ」）の方へ移しました。
             </p>
-            <p>
-              サイト名は、祖母（<strong>柊 紗枝</strong>）が好きだった童話にちなんだ<strong>「〇〇箱の隅っこ」</strong>（最初の2文字は「マッチ」を表す漢字2文字）。ドメインの形式は、前半8文字の後ろにハイフンで <strong>「少女（英語4文字）」</strong> を繋いだ形にしています：
-            </p>
-            <div className="p-3 bg-stone-900 text-amber-200 font-mono-tabular text-xs">
-              ドメイン形式： [元素8文字]-girl.me/[ディレクトリ]
-            </div>
-            <p className="text-xs text-stone-600">
-              ※直リンクを貼ると企業側の自動巡回に引っかかるためURL全体は伏せています。佐伯さん（<strong>MP-03</strong>）の捜索ノート側と、おばあちゃん（<strong>HS-004</strong>）の学会アーカイブ側にある断片を繋げて、KAGAMI検索から辿り着いてください。
+            <p className="text-xs text-stone-500">
+              祖母（柊 紗枝）が好きだった童話にちなんだ場所です。しばらく連絡がつかなくなったら、そちらを確認してください。
             </p>
           </div>
         </section>

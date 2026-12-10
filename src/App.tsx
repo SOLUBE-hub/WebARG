@@ -12,9 +12,13 @@ import { PauseModal } from './components/PauseModal';
 import { TitleScreen } from './components/TitleScreen';
 import { AkarinBlogSite } from './components/sites/AkarinBlogSite';
 import { AkariPortfolioSite } from './components/sites/AkariPortfolioSite';
+import { AftercareQaSite } from './components/sites/AftercareQaSite';
+import { AndersenArchiveSite } from './components/sites/AndersenArchiveSite';
 import { CmsiSite } from './components/sites/CmsiSite';
+import { HimuroPaperSite } from './components/sites/HimuroPaperSite';
 import { IntranetVault } from './components/sites/IntranetVault';
 import { IntroStorySite } from './components/sites/IntroStorySite';
+import { KurokawaInterviewSite } from './components/sites/KurokawaInterviewSite';
 import { LabRumorSite } from './components/sites/LabRumorSite';
 import { MonitorTerminal } from './components/sites/MonitorTerminal';
 import { PharmaSite } from './components/sites/PharmaSite';
@@ -22,6 +26,7 @@ import { PhosphorBlogSite } from './components/sites/PhosphorBlogSite';
 import { SaeArchiveSite } from './components/sites/SaeArchiveSite';
 import { SaekiSearchSite } from './components/sites/SaekiSearchSite';
 import { SearchPortal } from './components/sites/SearchPortal';
+import { StudioB2Site } from './components/sites/StudioB2Site';
 import { YodakaBbsSite } from './components/sites/YodakaBbsSite';
 import {
   countUnlockedRaw,
@@ -122,6 +127,8 @@ function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } 
         currentSite,
         searchStarted: Boolean(parsed.searchStarted) || currentSite !== 'search',
         blogUnlocked: Boolean(parsed.blogUnlocked),
+        shelfMethodSolved: Boolean(parsed.shelfMethodSolved),
+        shelfMathSolved: Boolean(parsed.shelfMathSolved),
         terminalLoggedIn: Boolean(parsed.terminalLoggedIn),
         monitorPhase,
         activeDose,
@@ -499,7 +506,22 @@ export default function App() {
 
   const handleUnlockBlog = useCallback(() => {
     soundEngine.playSuccess();
-    setProgress((prev) => ({ ...prev, blogUnlocked: true }));
+    setProgress((prev) => ({
+      ...prev,
+      blogUnlocked: true,
+      shelfMethodSolved: true,
+      shelfMathSolved: true,
+    }));
+  }, []);
+
+  const handleSolveShelfMethod = useCallback(() => {
+    soundEngine.playSuccess();
+    setProgress((prev) => ({ ...prev, shelfMethodSolved: true }));
+  }, []);
+
+  const handleSolveShelfMath = useCallback(() => {
+    soundEngine.playSuccess();
+    setProgress((prev) => ({ ...prev, shelfMathSolved: true }));
   }, []);
 
   if (screenState === 'title') {
@@ -581,11 +603,25 @@ export default function App() {
 
       {progress.currentSite === 'portfolio' && <AkariPortfolioSite onNavigate={navigateToSite} />}
 
+      {progress.currentSite === 'kurokawa' && <KurokawaInterviewSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'himuro' && <HimuroPaperSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'kawaguchi' && <StudioB2Site onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'aftercare' && <AftercareQaSite onNavigate={navigateToSite} />}
+
+      {progress.currentSite === 'andersen' && <AndersenArchiveSite onNavigate={navigateToSite} />}
+
       {progress.currentSite === 'phosphor' && (
         <PhosphorBlogSite
           blogUnlocked={progress.blogUnlocked}
+          shelfMethodSolved={progress.shelfMethodSolved}
+          shelfMathSolved={progress.shelfMathSolved}
           clearedEnding={progress.clearedEnding}
           strikeCount={progress.strikeCount}
+          onSolveShelfMethod={handleSolveShelfMethod}
+          onSolveShelfMath={handleSolveShelfMath}
           onUnlockBlog={handleUnlockBlog}
           onNavigate={navigateToSite}
         />

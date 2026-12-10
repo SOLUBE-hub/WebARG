@@ -15,6 +15,8 @@ import {
   verifyBackdoorKey,
   verifyBlogLock,
   verifyContradiction,
+  verifyShelfMathPuzzle,
+  verifyShelfMethodPuzzle,
   verifyTerminalLogin,
 } from './rules';
 
@@ -37,6 +39,11 @@ test('URL path and domain resolution maps each separate page accurately', () => 
   assert.equal(resolveSiteFromPathOrUrl('/sae-archive'), 'sae');
   assert.equal(resolveSiteFromPathOrUrl('/lab-rumor'), 'rumor');
   assert.equal(resolveSiteFromPathOrUrl('/akari-portfolio'), 'portfolio');
+  assert.equal(resolveSiteFromPathOrUrl('/kurokawa-interview'), 'kurokawa');
+  assert.equal(resolveSiteFromPathOrUrl('/himuro-paper'), 'himuro');
+  assert.equal(resolveSiteFromPathOrUrl('/studio-b2'), 'kawaguchi');
+  assert.equal(resolveSiteFromPathOrUrl('/chiken-voice'), 'aftercare');
+  assert.equal(resolveSiteFromPathOrUrl('/andersen-1845'), 'andersen');
   assert.equal(resolveSiteFromPathOrUrl('/phosphor-girl'), 'phosphor');
   assert.equal(resolveSiteFromPathOrUrl('https://phosphor-girl.me/matches'), 'phosphor');
   assert.equal(resolveSiteFromPathOrUrl('/monitor/MP-04'), 'monitor');
@@ -49,7 +56,7 @@ test('URL path and domain resolution maps each separate page accurately', () => 
   assert.equal(resolveSiteFromLocation('', '/phosphor-girl'), 'phosphor');
 });
 
-test('Act 1 keyword search surfaces intermediate sites and requires assembled fragments to open Phosphor blog', () => {
+test('Act 1 keyword search surfaces intermediate and lore sites cleanly', () => {
   const saekiRes = evaluateSearchQuery('佐伯陽翔');
   assert.ok(saekiRes.extraResults.some((r) => r.targetSite === 'saeki'));
 
@@ -58,10 +65,25 @@ test('Act 1 keyword search surfaces intermediate sites and requires assembled fr
 
   const rumorRes = evaluateSearchQuery('STUDIO_B2');
   assert.ok(rumorRes.extraResults.some((r) => r.targetSite === 'rumor'));
+  assert.ok(rumorRes.extraResults.some((r) => r.targetSite === 'kawaguchi'));
 
   const folioRes = evaluateSearchQuery('柊灯里');
   assert.ok(folioRes.extraResults.some((r) => r.targetSite === 'portfolio'));
   assert.equal(folioRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
+
+  // Lore sites
+  assert.ok(evaluateSearchQuery('黒川朔太郎').extraResults.some((r) => r.targetSite === 'kurokawa'));
+  assert.ok(evaluateSearchQuery('HS-001').extraResults.some((r) => r.targetSite === 'kurokawa'));
+  assert.ok(evaluateSearchQuery('氷室怜司').extraResults.some((r) => r.targetSite === 'himuro'));
+  assert.ok(evaluateSearchQuery('40Hz').extraResults.some((r) => r.targetSite === 'himuro'));
+  assert.ok(evaluateSearchQuery('川口').extraResults.some((r) => r.targetSite === 'kawaguchi'));
+  assert.ok(evaluateSearchQuery('MP-02').extraResults.some((r) => r.targetSite === 'aftercare'));
+  assert.ok(evaluateSearchQuery('アンデルセン').extraResults.some((r) => r.targetSite === 'andersen'));
+  assert.ok(evaluateSearchQuery('白リン').extraResults.some((r) => r.targetSite === 'andersen'));
+
+  // Default opening query should not clutter with lore extras
+  const defaultQueryRes = evaluateSearchQuery('星灯製薬 治験');
+  assert.equal(defaultQueryRes.extraResults.length, 0);
 
   const partialRes = evaluateSearchQuery('phosphor');
   assert.equal(partialRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
@@ -74,7 +96,16 @@ test('Act 1 keyword search surfaces intermediate sites and requires assembled fr
   assert.ok(titleRes.extraResults.some((r) => r.targetSite === 'phosphor'));
 });
 
-test('Act 1 blog lock and Act 2 terminal login validate exact credentials', () => {
+test('Act 1 blog lock, shelf pre-puzzles, and Act 2 terminal login validate exact credentials', () => {
+  assert.equal(verifyShelfMethodPuzzle('GLOW'), true);
+  assert.equal(verifyShelfMethodPuzzle('ｇｌｏｗ'), true);
+  assert.equal(verifyShelfMethodPuzzle('OWLG'), false);
+
+  assert.equal(verifyShelfMathPuzzle('4'), true);
+  assert.equal(verifyShelfMathPuzzle('４'), true);
+  assert.equal(verifyShelfMathPuzzle('k = 4'), true);
+  assert.equal(verifyShelfMathPuzzle('6'), false);
+
   assert.equal(verifyBlogLock('SAE123104'), true);
   assert.equal(verifyBlogLock('ｓａｅ１２３１０４'), true);
   assert.equal(verifyBlogLock('123104'), false);

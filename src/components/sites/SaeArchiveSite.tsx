@@ -108,16 +108,10 @@ export function SaeArchiveSite({ onNavigate }: SaeArchiveSiteProps) {
               投稿者：孫（東都造形美術大学 3年・柊 灯里）
             </div>
             <p>
-              おばあちゃんのノートを読み終えました。会社がおばあちゃんの大切な『APC-1845』をどんな恐ろしいものに変えてしまったのか、必ず自分の目で確かめてきます。
+              おばあちゃんのノート、すべて読み終えました。会社が『APC-1845』に何をしているのか、この目で確かめてきます。
             </p>
             <p>
-              私が集めた記録やメモは、おばあちゃんと読んだあの童話にちなんだURLの引き出し――英語で「マッチ（複数形）」を意味する7文字のパス：
-            </p>
-            <div className="p-3 bg-slate-900 text-sky-200 font-mono-tabular text-xs">
-              ディレクトリパス： /matches
-            </div>
-            <p className="text-xs text-slate-600">
-              の先にまとめて置いておきます。ドメインの本体は私の大学の記録や、同じように家族を探している佐伯さん側のメモを辿れば繋がるはずです。
+              お正月にまた一緒に読もうと約束していた童話の続きは、私の場所の <span className="font-mono-tabular font-semibold text-slate-900">/matches</span> にそっとしまってあります。
             </p>
           </div>
         </section>

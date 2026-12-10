@@ -1,28 +1,67 @@
 import { useState, type FormEvent } from 'react';
 import { Lock, Unlock } from 'lucide-react';
 import { ENDING_TEXTS } from '../../game/data';
-import { verifyBlogLock } from '../../game/rules';
+import {
+  verifyBlogLock,
+  verifyShelfMathPuzzle,
+  verifyShelfMethodPuzzle,
+} from '../../game/rules';
 import type { SiteId } from '../../game/types';
+import { soundEngine } from '../../utils/sound';
 import { ShareAndFeedbackArticle } from '../ShareAndFeedbackArticle';
 import { FictionNotice } from '../FictionNotice';
 
 interface PhosphorBlogSiteProps {
   blogUnlocked: boolean;
+  shelfMethodSolved: boolean;
+  shelfMathSolved: boolean;
   clearedEnding: 'NORMAL' | 'CONTINUE' | null;
   strikeCount: number;
+  onSolveShelfMethod: () => void;
+  onSolveShelfMath: () => void;
   onUnlockBlog: () => void;
   onNavigate: (site: SiteId) => void;
 }
 
 export function PhosphorBlogSite({
   blogUnlocked,
+  shelfMethodSolved,
+  shelfMathSolved,
   clearedEnding,
   strikeCount,
+  onSolveShelfMethod,
+  onSolveShelfMath,
   onUnlockBlog,
   onNavigate,
 }: PhosphorBlogSiteProps) {
   const [passInput, setPassInput] = useState('');
   const [passError, setPassError] = useState('');
+  const [methodInput, setMethodInput] = useState('');
+  const [methodError, setMethodError] = useState('');
+  const [mathInput, setMathInput] = useState('');
+  const [mathError, setMathError] = useState('');
+
+  const handleMethodSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (verifyShelfMethodPuzzle(methodInput)) {
+      setMethodError('');
+      onSolveShelfMethod();
+    } else {
+      soundEngine.playError();
+      setMethodError('照合キーが一致しません。');
+    }
+  };
+
+  const handleMathSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (verifyShelfMathPuzzle(mathInput)) {
+      setMathError('');
+      onSolveShelfMath();
+    } else {
+      soundEngine.playError();
+      setMathError('計算結果が一致しません。');
+    }
+  };
 
   const handleUnlock = (e: FormEvent) => {
     e.preventDefault();
@@ -30,6 +69,7 @@ export function PhosphorBlogSite({
       setPassError('');
       onUnlockBlog();
     } else {
+      soundEngine.playError();
       setPassError('パスワードが一致しません。');
     }
   };
@@ -169,14 +209,175 @@ export function PhosphorBlogSite({
           </div>
 
           {!blogUnlocked ? (
-            <div className="space-y-4 max-w-md">
-              <pre className="p-3 bg-stone-900 text-stone-200 text-xs font-mono-tabular overflow-x-auto leading-relaxed">
-{`[PRIVATE_SHELF // AUTH_REQUIRED]
-TOKEN_RAW: V0VJNTY3NTQ4`}
-              </pre>
-              <form onSubmit={handleUnlock} className="space-y-3">
+            <div className="space-y-6">
+              <div className="p-4 bg-stone-900 text-stone-200 text-xs font-mono-tabular overflow-x-auto leading-relaxed">
+                <div>非公開認証トークン</div>
+                <div className="text-sm font-bold text-amber-200 mt-1">TOKEN_RAW: V0VJNTY3NTQ4</div>
+              </div>
+
+              {/* Puzzle 1: Hard logic + matrix cipher revealing decoding method (Base64) */}
+              <div className="border border-stone-200 bg-stone-50 p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                  <h3 className="text-sm font-bold text-stone-900">
+                    謎 I：復号手段の特定
+                  </h3>
+                  <span className="text-xs font-mono-tabular text-stone-500">
+                    {shelfMethodSolved ? '解除済み' : '未解除'}
+                  </span>
+                </div>
+
+                <div className="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  <p>
+                    4つの封筒（①〜④）には、それぞれ数字（1〜4）が1つずつと、記号（A〜D）が1つずつ重複なく入っている。次の条件をすべて満たすとき、各封筒の中身を特定せよ。
+                  </p>
+                  <ol className="list-decimal list-inside space-y-1 text-xs text-stone-700">
+                    <li>封筒①の数字と封筒③の数字の和は 5 である。</li>
+                    <li>封筒①の数字は封筒③の数字より大きい。</li>
+                    <li>封筒④の数字は最も小さい。</li>
+                    <li>記号 C が入った封筒の数字は、記号 A が入った封筒の数字よりちょうど 2 大きい。</li>
+                    <li>記号 A と記号 B はいずれも封筒①には入っておらず、また記号 A は封筒④にも入っていない。</li>
+                  </ol>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full max-w-xs text-center border-collapse text-xs font-mono-tabular bg-white border border-stone-300">
+                    <thead>
+                      <tr className="bg-stone-100 border-b border-stone-300 text-stone-600">
+                        <th className="py-1.5 px-3 border-r border-stone-300">数字＼記号</th>
+                        <th className="py-1.5 px-3">A</th>
+                        <th className="py-1.5 px-3">B</th>
+                        <th className="py-1.5 px-3">C</th>
+                        <th className="py-1.5 px-3">D</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-200 text-stone-900 font-semibold">
+                      <tr>
+                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">1</th>
+                        <td className="py-1.5 px-3">R</td>
+                        <td className="py-1.5 px-3">E</td>
+                        <td className="py-1.5 px-3">M</td>
+                        <td className="py-1.5 px-3">P</td>
+                      </tr>
+                      <tr>
+                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">2</th>
+                        <td className="py-1.5 px-3">K</td>
+                        <td className="py-1.5 px-3">N</td>
+                        <td className="py-1.5 px-3">H</td>
+                        <td className="py-1.5 px-3">F</td>
+                      </tr>
+                      <tr>
+                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">3</th>
+                        <td className="py-1.5 px-3">V</td>
+                        <td className="py-1.5 px-3">L</td>
+                        <td className="py-1.5 px-3">T</td>
+                        <td className="py-1.5 px-3">K</td>
+                      </tr>
+                      <tr>
+                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">4</th>
+                        <td className="py-1.5 px-3">Q</td>
+                        <td className="py-1.5 px-3">S</td>
+                        <td className="py-1.5 px-3">T</td>
+                        <td className="py-1.5 px-3">Z</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  上表から各封筒の（数字, 記号）に対応する文字を拾い、数字の昇順（1 → 2 → 3 → 4）に並べたうえで、各文字をそれぞれ同じ封筒の記号の順番（A=1, B=2, C=3, D=4）だけアルファベット順で後ろへ進めた4文字を求めよ。
+                </p>
+
+                {shelfMethodSolved ? (
+                  <div className="p-3 bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 leading-relaxed">
+                    <span className="font-bold">復号手段：</span>
+                    TOKEN_RAW の文字列は <span className="font-mono-tabular font-bold">Base64</span> でデコードすること。
+                  </div>
+                ) : (
+                  <form onSubmit={handleMethodSubmit} className="space-y-2 max-w-sm">
+                    <label htmlFor="shelf-method-input" className="block text-xs font-medium text-stone-700">
+                      導き出した4文字を入力
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="shelf-method-input"
+                        type="text"
+                        value={methodInput}
+                        onChange={(e) => setMethodInput(e.target.value)}
+                        placeholder="英大文字4文字"
+                        className="flex-1 min-w-0 px-3 py-1.5 text-sm font-mono-tabular border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-stone-700"
+                      />
+                      <button
+                        type="submit"
+                        className="px-4 py-1.5 text-xs font-semibold bg-stone-800 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        照合
+                      </button>
+                    </div>
+                    {methodError && <p className="text-xs text-red-600">{methodError}</p>}
+                  </form>
+                )}
+              </div>
+
+              {/* Puzzle 2: Math problem revealing Caesar reverse shift & shift amount = 4 */}
+              <div className="border border-stone-200 bg-stone-50 p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                  <h3 className="text-sm font-bold text-stone-900">
+                    謎 II：文字変換規則とシフト数の特定
+                  </h3>
+                  <span className="text-xs font-mono-tabular text-stone-500">
+                    {shelfMathSolved ? '解除済み' : '未解除'}
+                  </span>
+                </div>
+
+                <div className="p-4 bg-white border border-stone-200 text-xs sm:text-sm text-stone-800 leading-relaxed space-y-1.5">
+                  <p>
+                    等比数列 &#123;a<sub>n</sub>&#125;（公比 r &gt; 0）において、次の2式が成り立つとき、初項 a<sub>1</sub> と公比 r の和 k = a<sub>1</sub> + r の値を求めよ。
+                  </p>
+                  <p className="font-mono-tabular text-stone-900 pt-1">
+                    a<sub>1</sub> + a<sub>2</sub> = 6 ,&nbsp;&nbsp; a<sub>3</sub> + a<sub>4</sub> = 24
+                  </p>
+                </div>
+
+                {shelfMathSolved ? (
+                  <div className="p-3 bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 leading-relaxed space-y-1">
+                    <div>
+                      <span className="font-bold">変換規則：</span>
+                      デコード後の文字列に対し「<span className="font-bold">シーザー暗号の逆変換</span>」を適用すること。
+                    </div>
+                    <div>
+                      <span className="font-bold">シフト数：</span>
+                      数学問題の解 <span className="font-mono-tabular font-bold">k = 4</span>（英字 A〜Z・数字 0〜9 ともに左へ 4 戻す）
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleMathSubmit} className="space-y-2 max-w-sm">
+                    <label htmlFor="shelf-math-input" className="block text-xs font-medium text-stone-700">
+                      数学問題の解 k を入力
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="shelf-math-input"
+                        type="text"
+                        value={mathInput}
+                        onChange={(e) => setMathInput(e.target.value)}
+                        placeholder="数値"
+                        className="flex-1 min-w-0 px-3 py-1.5 text-sm font-mono-tabular border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-stone-700"
+                      />
+                      <button
+                        type="submit"
+                        className="px-4 py-1.5 text-xs font-semibold bg-stone-800 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        解答
+                      </button>
+                    </div>
+                    {mathError && <p className="text-xs text-red-600">{mathError}</p>}
+                  </form>
+                )}
+              </div>
+
+              <form onSubmit={handleUnlock} className="space-y-3 max-w-md pt-2 border-t border-stone-200">
                 <label htmlFor="blog-unlock-input" className="block text-xs font-medium text-stone-700">
-                  パスワードを入力
+                  変換後のパスワードを入力
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -189,7 +390,7 @@ TOKEN_RAW: V0VJNTY3NTQ4`}
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm font-semibold bg-stone-900 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2 text-sm font-semibold bg-stone-900 text-white hover:bg-stone-700 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     送信
                   </button>
