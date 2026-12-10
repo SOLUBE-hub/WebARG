@@ -98,7 +98,7 @@ export function SaekiSearchSite({ onNavigate }: SaekiSearchSiteProps) {
             <li className="border-l-2 border-stone-600 pl-4">
               <div className="text-xs font-mono-tabular text-stone-400">2026/11/16 〜 12/22</div>
               <p>
-                夜鷹ちゃんねるで出会った「次の被験者枠（MP-04）」の彼女と連絡を取り合っていた。彼女は去年亡くなった元研究員・<strong>柊 紗枝（HS-004）</strong>の孫で、第4研究棟に潜入して陽翔の記録を探すと約束してくれたが、12月22日を最後に連絡が途絶えた。
+                匿名掲示板の書き込みを見て個別に連絡をくれた「次の被験者枠（MP-04）」の彼女と連絡を取り合っていた。彼女は去年亡くなった元研究員・<strong>柊 紗枝（HS-004）</strong>の孫で、第4研究棟に潜入して陽翔の記録を探すと約束してくれたが、12月22日を最後に連絡が途絶えた。
               </p>
             </li>
           </ol>

@@ -88,7 +88,7 @@ const PUBLIC_RESULTS: SearchResultEntry[] = [
     title: '【高額・闇】星灯製薬 第4研究棟『APC-1845』って実際どうなの？ Part.4',
     displayUrl: 'https://yodaka-bbs.net/thread/1845',
     snippet:
-      '20: Matchbox_03 2026/12/23(水) 01:12:40 >>19 おい、さっき一瞬だけ書き込まれたの見たやついるか！？ キャッシュから復元できた部分だけ貼る。',
+      '09: Matchbox_03 2026/10/18(日) 03:45:11 騙されるな。工作員が沸いてる。俺の弟（佐伯 陽翔、登録番号 MP-03）が10月10日から星灯製薬の第4研究棟に入ったきり帰ってこない。',
     targetSite: 'yodaka',
   },
 ];
