@@ -26,18 +26,18 @@ const INTRO_TYPING_STEPS = [
 const GENERAL_TRIAL_RESULTS: SearchResultEntry[] = [
   {
     id: 'res-general-compare',
-    title: '【2026年最新】関東圏の治験バイトおすすめ比較・報酬相場まとめ',
+    title: '【2026年最新】関東圏の臨床試験・治験モニター比較まとめ',
     displayUrl: 'https://chiken-hikaku.example.jp/kanto/2026',
     snippet:
-      '通院タイプ（1〜3万円）から入院タイプ（3泊4日で8〜12万円前後）まで、一般的な健康食品・ジェネリック医薬品モニターの協力費相場と参加条件を解説。',
+      '通院型から大学病院との共同研究プログラムまで、2026年度の参加条件やフォローアップ体制の概要を解説。',
     unrelatedNote: '※外部アーカイブページのため現在閲覧できません（410 Gone）',
   },
   {
     id: 'res-rumor-hoshiakari',
-    title: '【噂】星灯製薬の特別治験だけ報酬が桁違い（35万〜50万円）って本当？',
+    title: '星灯製薬×聖和医大の共同研究「M.A.T.C.H.」ってどういう治験？',
     displayUrl: 'https://kagami-q.example.jp/question/184509',
     snippet:
-      '普通の治験は1週間で10万円前後なのに、埼玉にある星灯製薬の第4研究棟とかいう所の治験だけやたら高額らしい。詳細が気になる人は「星灯製薬 治験」で調べてみて。',
+      '薬物療法と心理療法を組み合わせた記憶・心的外傷ケアの試験らしい。38名規模で実施中とのこと。詳しくは「星灯製薬 治験」で検索。',
     suggestedQuery: '星灯製薬 治験',
   },
 ];
@@ -45,50 +45,50 @@ const GENERAL_TRIAL_RESULTS: SearchResultEntry[] = [
 const PUBLIC_RESULTS: SearchResultEntry[] = [
   {
     id: 'res-pharma',
-    title: '星灯製薬株式会社 | 公式サイト - 緩和医療と未来の創薬',
+    title: '星灯製薬株式会社 | 科学の光で、明日の暮らしに灯りを。',
     displayUrl: 'https://hoshiakari-pharma.jp/',
     snippet:
-      '難治性疼痛および緩和ケア領域に特化した創薬ベンチャー。新薬APC-1845の開発状況、IR情報、2027年度新卒採用情報を掲載しています。',
+      '医療用医薬品の研究開発・製造を手掛ける星灯製薬の公式サイト。聖和医科大学との共同研究「M.A.T.C.H.」（APC-1845）、IR・お知らせ、採用情報を掲載。',
     targetSite: 'pharma',
   },
   {
     id: 'res-cmsi',
-    title: '令和8年度 承認治験機関一覧 - 厚生医療安全情報センター（CMSI）',
+    title: '令和8年度 承認臨床試験一覧 - 厚生医療安全情報センター（CMSI）',
     displayUrl: 'https://cmsi-gov-check.org/approved/apc1845',
     snippet:
-      '公的第三者審査データベース。星灯製薬株式会社（APC-1845）、青葉ヘルスケア、大東京製薬など指定臨床試験の安全性報告書を公開中。',
+      '公的医療安全情報データベース。星灯製薬株式会社（APC-1845 / M.A.T.C.H. 登録被験者38名）を含む安全性報告および医療機関向け通知を公開。',
     targetSite: 'cmsi',
   },
   {
     id: 'res-filler-1',
-    title: '【2026年最新】関東圏の治験バイトおすすめ比較・報酬相場まとめ',
+    title: '【2026年最新】関東圏の臨床試験・治験モニター比較まとめ',
     displayUrl: 'https://chiken-hikaku.example.jp/kanto/2026',
     snippet:
-      '通院タイプから入院タイプまで、ジェネリック医薬品や健康食品モニターの協力費相場・参加条件（BMI・喫煙歴）をわかりやすく解説。',
+      '通院タイプから入院タイプまで、ジェネリック医薬品や医療機器モニターの参加条件（BMI・既往歴）を解説。',
     unrelatedNote: '※外部アーカイブページのため現在閲覧できません（410 Gone）',
   },
   {
     id: 'res-akarin',
-    title: 'あかりん＠ゆるふわ治験ライフ | 【神バイト】泊まるだけで35万円!?',
+    title: 'あかりん＠ゆるふわ治験ライフ | 星灯製薬のメンタルケア治験モニターに行ってきた♡',
     displayUrl: 'https://akarin-chiken.blog.jp/',
     snippet:
-      '前から噂になってた星灯製薬さんの特別治験モニター（APC-1845）行ってきた♡ お部屋はホテルみたいで快適すぎた話！',
+      '話題になってた星灯製薬さんの特別プログラム（APC-1845）に参加してきた話♡ お部屋も綺麗で本当に心まで軽くなったよ〜！',
     targetSite: 'akarin',
   },
   {
     id: 'res-filler-2',
-    title: '星灯製薬株式会社の評判・口コミ・年収（転職会議アーカイブ）',
+    title: '星灯製薬株式会社の企業研究・社員クチコミ（転職会議アーカイブ）',
     displayUrl: 'https://tenshoku-kuchikomi.example.jp/company/88412',
     snippet:
-      '品川区東品川の本社は比較的穏やかな社風。ただし第4研究棟の配属スタッフは守秘義務契約が厳しく、社内でも立ち入りが制限されているとの声も。',
+      '品川本社は堅実で誠実な社風。2024年12月発足のM.A.T.C.H.プロジェクトは将来的な事業化が期待されており、終盤評価に向けて社内の注目度が高い。',
     unrelatedNote: '※会員登録が必要なスレッドです（閲覧権限なし）',
   },
   {
     id: 'res-yodaka',
-    title: '【高額・闇】星灯製薬 第4研究棟『APC-1845』って実際どうなの？ Part.4',
+    title: '星灯製薬×聖和医大『M.A.T.C.H. / APC-1845』の治験スレッド Part.4',
     displayUrl: 'https://yodaka-bbs.net/thread/1845',
     snippet:
-      '09: Matchbox_03 2026/10/18(日) 03:45:11 騙されるな。工作員が沸いてる。俺の弟（佐伯 陽翔、登録番号 MP-03）が10月10日から星灯製薬の第4研究棟に入ったきり帰ってこない。',
+      '11: Matchbox_03 2026/05/18(月) 02:14:09 1月にM.A.T.C.H.へ参加した弟（佐伯陽翔・MP-03）が4月に治験環境から自発的に逃亡したらしい。残されたメモの意味を探している。',
     targetSite: 'yodaka',
   },
 ];
@@ -177,7 +177,6 @@ export function SearchPortal({
 
     const evaluation = evaluateSearchQuery(raw);
 
-    // Direct URL or path match navigates straight to that separate page
     if (evaluation.directSite && evaluation.directSite !== 'search') {
       soundEngine.playClick();
       onStartSearch();
@@ -186,7 +185,6 @@ export function SearchPortal({
       return;
     }
 
-    // Initial search moment triggers the full-screen matchlight ignition + Match Girl intro
     if (!searchStarted) {
       setIntroPhase('submitting');
       onTriggerOpeningSearchRef.current();
@@ -221,7 +219,7 @@ export function SearchPortal({
     onTriggerOpeningSearchRef.current();
   };
 
-  /* 1. OPENING SEARCH SEQUENCE: Protagonist types "星灯製薬 治験" and submits */
+  /* 1. OPENING SEARCH SEQUENCE */
   if (!searchStarted) {
     return (
       <div
@@ -234,7 +232,7 @@ export function SearchPortal({
               KAGAMI SEARCH
             </span>
             <span className="text-xs font-mono-tabular text-slate-500 whitespace-nowrap">
-              2026年12月31日 · Esc 一時停止
+              2026年12月 · Esc 一時停止
             </span>
           </div>
         </header>
@@ -249,7 +247,7 @@ export function SearchPortal({
                 ? '「星灯製薬 治験」で検索しています……'
                 : introPhase === 'manual'
                 ? '調べたいキーワードを入力して検索してください。'
-                : '友人から聞いた高額治験の噂を確かめるため、検索欄にキーワードを打ち込む――'}
+                : '失踪した人物の手がかりと研究プロジェクトの実態を確かめるため、検索欄に言葉を打ち込む――'}
             </p>
           </div>
 
@@ -331,7 +329,6 @@ export function SearchPortal({
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
-      {/* Realistic Minimalist Search Header */}
       <header className="border-b border-slate-200 bg-slate-50/70">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
           <a
@@ -377,7 +374,6 @@ export function SearchPortal({
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-
         <div className="text-xs text-slate-500 font-mono-tabular">
           {statusMessage || '約 1,420 件の検索結果（0.28 秒）'}
         </div>
@@ -442,7 +438,6 @@ export function SearchPortal({
           ))}
         </div>
 
-        {/* Unrelated Footer Noise */}
         <footer className="border-t border-slate-200 pt-6 mt-12 space-y-2">
           <div className="text-xs text-slate-500 flex flex-wrap gap-4">
             <span>日本 · 東京</span>

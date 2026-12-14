@@ -10,11 +10,8 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
     ['CMSI-2026-01-1402', '大東京製薬株式会社', 'DT-302（高血圧治療配合錠）', '一般審査第2班', '継続中'],
     ['CMSI-2026-01-1812', '青葉ヘルスケア株式会社', 'AB-118（睡眠障害改善剤）', '一般審査第1班', '承認・継続中'],
     ['CMSI-2026-02-0911', 'さくら医療機器株式会社', 'SK-90（植込み型血糖測定器）', '医療機器審査班', '承認済'],
-    ['CMSI-2026-03-1697', '日東バイオファーマ株式会社', 'NB-214（末梢血流改善剤）', '一般審査第3班', '承認・継続中'],
     ['CMSI-2026-04-2204', '富士見バイオテック株式会社', 'FB-114（抗アレルギー内服液）', '一般審査第1班', '第III相移行'],
-    ['CMSI-2026-05-1812', '新川栄養製剤研究所', 'SN-402（経腸栄養補給製剤）', '栄養製剤審査班', '承認・継続中'],
-    ['CMSI-2026-06-3109', '関西臨床検査センター', 'KC-08（早期腎機能スクリーニング）', '一般審査第4班', '承認済'],
-    ['CMSI-2026-07-1845', '星灯製薬株式会社', 'APC-1845（緩和ケア『M.A.T.C.H.』）', '特別審査第2班', '優良認定'],
+    ['CMSI-2026-07-1845', '星灯製薬 × 聖和医科大学', 'APC-1845（M.A.T.C.H. 心理療法併用）', '特別審査第2班', '終盤評価中'],
     ['CMSI-2026-08-4412', '東邦メディカル株式会社', 'TM-77（眼科用洗浄保存液）', '一般審査第2班', '承認済'],
   ];
 
@@ -32,36 +29,32 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
       </header>
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-8 space-y-8">
-        {/* Mundane Public Health Notices */}
+        {/* Public Safety Notices & Guidelines */}
         <section className="bg-white border border-slate-300 p-6 space-y-3">
-          <h2 className="text-base font-bold text-slate-900">新着行政通知・医薬品安全情報</h2>
+          <h2 className="text-base font-bold text-slate-900">医療機関向け通知・医薬品安全性情報</h2>
           <ul className="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700">
             <li className="py-2 flex flex-wrap justify-between gap-2">
-              <span>年末年始における後発医薬品（ジェネリック）の供給状況と在庫照会について</span>
-              <span className="font-mono-tabular text-slate-500">2026/12/25</span>
+              <span>心理療法併用型臨床試験における「記憶再構成」の倫理評価基準に関する指針（通知第84号）</span>
+              <span className="font-mono-tabular text-slate-500">2026/10/12</span>
             </li>
             <li className="py-2 flex flex-wrap justify-between gap-2">
-              <span>令和8年度冬季 インフルエンザ予防接種副反応疑い報告集計（11月分）</span>
-              <span className="font-mono-tabular text-slate-500">2026/12/18</span>
+              <span>治験参加者の自発的同意撤回および長期経過観察データの整合性監査について</span>
+              <span className="font-mono-tabular text-slate-500">2026/09/20</span>
             </li>
             <li className="py-2 flex flex-wrap justify-between gap-2">
-              <span>医療用麻薬の院内適正管理マニュアル改訂に関する通知（医政発1024第3号）</span>
-              <span className="font-mono-tabular text-slate-500">2026/11/30</span>
-            </li>
-            <li className="py-2 flex flex-wrap justify-between gap-2">
-              <span>医療従事者向け安全管理e-ラーニング冬季講習の受講期限延長について</span>
-              <span className="font-mono-tabular text-slate-500">2026/11/10</span>
+              <span>令和8年度冬季 インフルエンザ予防接種副反応疑い報告集計</span>
+              <span className="font-mono-tabular text-slate-500">2026/12/15</span>
             </li>
           </ul>
         </section>
 
-        {/* Full Registry Table */}
+        {/* Registry Table */}
         <section className="bg-white border border-slate-300 p-6">
           <h2 className="text-lg font-bold text-slate-900 mb-2">
-            令和8年度 承認治験・特別臨床試験 実施機関一覧
+            公開臨床試験データ・承認実施機関一覧
           </h2>
           <p className="text-xs text-slate-600 mb-4">
-            当センター審査データベースに登録された公開対象案件（抜粋）です。
+            当センター安全性情報データベースに登録された公開対象案件（抜粋）です。
           </p>
 
           <div className="overflow-x-auto">
@@ -69,9 +62,9 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
               <thead>
                 <tr className="border-b-2 border-slate-300 bg-slate-100 text-slate-700">
                   <th className="py-2.5 px-3">承認番号</th>
-                  <th className="py-2.5 px-3">実施法人</th>
-                  <th className="py-2.5 px-3">治験コード / 名称</th>
-                  <th className="py-2.5 px-3">審査担当部門</th>
+                  <th className="py-2.5 px-3">実施主体</th>
+                  <th className="py-2.5 px-3">治験名称</th>
+                  <th className="py-2.5 px-3">審査担当</th>
                   <th className="py-2.5 px-3">ステータス</th>
                 </tr>
               </thead>
@@ -93,40 +86,42 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
           </div>
         </section>
 
-        {/* Raw Statistics without Hint Box */}
+        {/* Independent Public Oversight Statistics (38 Participants) */}
         <section className="bg-white border border-slate-300 p-6 space-y-5">
           <h2 className="text-lg font-bold text-slate-900">
-            個別安全性報告書：星灯製薬『APC-1845』第II相臨床試験
+            公開安全評価サマリー：M.A.T.C.H.（APC-1845 併用療法）
           </h2>
 
-          <div className="grid sm:grid-cols-5 gap-3 text-center font-mono-tabular">
+          <div className="grid sm:grid-cols-4 gap-3 text-center font-mono-tabular">
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">登録被験者総数</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">4名</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">MP-01〜04</div>
+              <div className="text-xs text-slate-500 font-sans">治験参加者総数</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1">38名</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">MP-01〜MP-38</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">試験完了（退所）</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">2名</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">MP-01, MP-02</div>
-            </div>
-            <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">試験継続中</div>
+              <div className="text-xs text-slate-500 font-sans">自発的離脱・辞退</div>
               <div className="text-2xl font-bold text-slate-900 mt-1">1名</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">MP-04</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">MP-03（2026年4月）</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">重篤有害事象</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">0名</div>
+              <div className="text-xs text-slate-500 font-sans">重点経過観察症例</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1">MP-04 他</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">3月復学・7月以降再確認中</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">途中脱落・不能</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">0名</div>
+              <div className="text-xs text-slate-500 font-sans">症例内訳公開</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1">精査中</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">2026年9月報告保留</div>
             </div>
           </div>
 
-          <div className="text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-4">
-            <strong>CMSI公式見解：</strong> 一部匿名掲示板等において「被験者の失踪」「低温室への監禁」等の悪質なデマが流布されておりますが、当センターの厳正な監査により安全性に一切の問題はないことが確認されています。
+          <div className="text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-2">
+            <p>
+              <strong>CMSI審査メモ（独立視点）：</strong> APC-1845は単体で記憶を改変する薬剤ではなく、心理的介入の補助薬として届け出られています。38名の参加者は同一の治療経過をたどったわけではなく、詳細な症例内訳（薬剤群・比較対象群等）は2026年末の最終評価後に確定提出される予定です。
+            </p>
+            <p className="text-xs text-slate-600">
+              ただし、2026年9月の定期資料確認において「日常生活へ復帰し成功症例とされた被験者（MP-04を含む）の主観記憶と客観記録との整合性」および「4月に自発的に治療環境を離れたMP-03の経緯」について、当センターからも追加説明を求めています。
+            </p>
           </div>
         </section>
       </main>
@@ -134,9 +129,7 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
       <footer className="border-t border-slate-300 bg-white">
         <div className="max-w-5xl mx-auto px-6 py-4 space-y-2">
           <div className="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-3">
-            <span>
-              運営：一般財団法人 厚生医療安全情報センター 情報管理部
-            </span>
+            <span>運営：厚生医療安全情報センター（CMSI）安全性情報部</span>
             <div className="flex items-center gap-4">
               <a
                 href="#/hoshiakari"

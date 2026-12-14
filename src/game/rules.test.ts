@@ -8,6 +8,7 @@ import {
   evaluateAiChoice,
   evaluateSearchQuery,
   getSiteUrlHash,
+  mapLegacyDoseCode,
   parseDoseTrigger,
   resolveSiteFromLocation,
   resolveSiteFromPathOrUrl,
@@ -56,7 +57,7 @@ test('URL path and domain resolution maps each separate page accurately', () => 
   assert.equal(resolveSiteFromLocation('', '/phosphor-girl'), 'phosphor');
 });
 
-test('Act 1 keyword search surfaces intermediate and lore sites cleanly', () => {
+test('Act 1 keyword search surfaces Ver.1.2 intermediate, lore, and TRUE record sites cleanly', () => {
   const saekiRes = evaluateSearchQuery('佐伯陽翔');
   assert.ok(saekiRes.extraResults.some((r) => r.targetSite === 'saeki'));
 
@@ -71,13 +72,15 @@ test('Act 1 keyword search surfaces intermediate and lore sites cleanly', () => 
   assert.ok(folioRes.extraResults.some((r) => r.targetSite === 'portfolio'));
   assert.equal(folioRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
 
-  // Lore sites
+  // Lore & mandatory Ver.1.2 research sites
   assert.ok(evaluateSearchQuery('黒川朔太郎').extraResults.some((r) => r.targetSite === 'kurokawa'));
   assert.ok(evaluateSearchQuery('HS-001').extraResults.some((r) => r.targetSite === 'kurokawa'));
   assert.ok(evaluateSearchQuery('氷室怜司').extraResults.some((r) => r.targetSite === 'himuro'));
+  assert.ok(evaluateSearchQuery('聖和医科大学').extraResults.some((r) => r.targetSite === 'himuro'));
   assert.ok(evaluateSearchQuery('40Hz').extraResults.some((r) => r.targetSite === 'himuro'));
   assert.ok(evaluateSearchQuery('川口').extraResults.some((r) => r.targetSite === 'kawaguchi'));
   assert.ok(evaluateSearchQuery('MP-02').extraResults.some((r) => r.targetSite === 'aftercare'));
+  assert.ok(evaluateSearchQuery('38名').extraResults.some((r) => r.targetSite === 'aftercare'));
   assert.ok(evaluateSearchQuery('アンデルセン').extraResults.some((r) => r.targetSite === 'andersen'));
   assert.ok(evaluateSearchQuery('白リン').extraResults.some((r) => r.targetSite === 'andersen'));
 
@@ -85,21 +88,41 @@ test('Act 1 keyword search surfaces intermediate and lore sites cleanly', () => 
   const defaultQueryRes = evaluateSearchQuery('星灯製薬 治験');
   assert.equal(defaultQueryRes.extraResults.length, 0);
 
+  // Phosphor domain + path gating
   const partialRes = evaluateSearchQuery('phosphor');
   assert.equal(partialRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
   assert.ok(partialRes.extraResults.some((r) => r.id === 'found-phosphor-partial'));
 
-  const combinedRes = evaluateSearchQuery('phosphor matches');
-  assert.ok(combinedRes.extraResults.some((r) => r.targetSite === 'phosphor'));
+  const noDomainRes = evaluateSearchQuery('phosphor matches');
+  assert.equal(noDomainRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
 
   const titleRes = evaluateSearchQuery('燐寸箱の隅っこ');
-  assert.ok(titleRes.extraResults.some((r) => r.targetSite === 'phosphor'));
+  assert.equal(titleRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
+
+  const domainOnlyRes = evaluateSearchQuery('phosphor-girl.me');
+  assert.equal(domainOnlyRes.extraResults.some((r) => r.targetSite === 'phosphor'), false);
+  assert.ok(domainOnlyRes.extraResults.some((r) => r.id === 'found-phosphor-partial'));
+
+  const fullUrlRes = evaluateSearchQuery('phosphor-girl.me/matches');
+  assert.equal(fullUrlRes.directSite, 'phosphor');
+
+  const domainAndPathRes = evaluateSearchQuery('phosphor-girl.me matches');
+  assert.ok(domainAndPathRes.extraResults.some((r) => r.targetSite === 'phosphor'));
+
+  // True End unindexed personal record search
+  const personalByRef = evaluateSearchQuery('SAE-MATCH-04');
+  const saePersonalHit = personalByRef.extraResults.find((r) => r.id === 'found-sae-personal-record');
+  assert.ok(saePersonalHit);
+  assert.ok((saePersonalHit?.cachedLeakText ?? '').includes('THE-FOURTH-MATCH'));
+
+  const personalByWord = evaluateSearchQuery('個人記録');
+  assert.ok(personalByWord.extraResults.some((r) => r.id === 'found-sae-personal-record'));
 });
 
 test('Act 1 blog lock, shelf pre-puzzles, and Act 2 terminal login validate exact credentials', () => {
-  assert.equal(verifyShelfMethodPuzzle('GLOW'), true);
-  assert.equal(verifyShelfMethodPuzzle('ｇｌｏｗ'), true);
-  assert.equal(verifyShelfMethodPuzzle('OWLG'), false);
+  assert.equal(verifyShelfMethodPuzzle('BADGE'), true);
+  assert.equal(verifyShelfMethodPuzzle('ｂａｄｇｅ'), true);
+  assert.equal(verifyShelfMethodPuzzle('GLOW'), false);
 
   assert.equal(verifyShelfMathPuzzle('4'), true);
   assert.equal(verifyShelfMathPuzzle('４'), true);
@@ -116,22 +139,30 @@ test('Act 1 blog lock, shelf pre-puzzles, and Act 2 terminal login validate exac
   assert.equal(verifyTerminalLogin('MP-03', 'PHOSPHOR'), false);
 });
 
-test('Act 2 dose triggers and reality contradiction checks unlock data parts', () => {
+test('Act 2 dose triggers, legacy mapping, and reality contradiction checks unlock data parts', () => {
   assert.equal(parseDoseTrigger('1845-stove-04'), '1845-STOVE-04');
   assert.equal(parseDoseTrigger('１８４５ーｓｔｏｖｅー０４'), '1845-STOVE-04');
-  assert.equal(parseDoseTrigger('ROAST-B2-42'), 'ROAST-B2-42');
+  assert.equal(parseDoseTrigger('ROAST-MP03-02'), 'ROAST-MP03-02');
   assert.equal(parseDoseTrigger('TREE-MP03-019'), 'TREE-MP03-019');
+  assert.equal(parseDoseTrigger('GRANDMA-SAE-004'), 'GRANDMA-SAE-004');
   assert.equal(parseDoseTrigger('INVALID'), null);
 
-  assert.equal(verifyContradiction('1845-STOVE-04', '4.2'), true);
-  assert.equal(verifyContradiction('1845-STOVE-04', '４．２℃'), true);
-  assert.equal(verifyContradiction('ROAST-B2-42', '遺体冷却搬出口'), true);
-  assert.equal(verifyContradiction('TREE-MP03-019', '1012'), true);
-  assert.equal(verifyContradiction('TREE-MP03-019', '１０／１２'), true);
+  assert.equal(mapLegacyDoseCode('ROAST-B2-42'), 'ROAST-MP03-02');
+  assert.equal(mapLegacyDoseCode('TREE-STAR-019'), 'TREE-MP03-019');
+
+  assert.equal(verifyContradiction('1845-STOVE-04', '11.5'), true);
+  assert.equal(verifyContradiction('1845-STOVE-04', '１１．５℃'), true);
+  assert.equal(verifyContradiction('1845-STOVE-04', '暖房故障'), true);
+
+  assert.equal(verifyContradiction('ROAST-MP03-02', '流動食'), true);
+  assert.equal(verifyContradiction('ROAST-MP03-02', 'MP-03'), true);
+
+  assert.equal(verifyContradiction('TREE-MP03-019', '2025年10月'), true);
+  assert.equal(verifyContradiction('TREE-MP03-019', '10月'), true);
   assert.equal(verifyContradiction('TREE-MP03-019', 'MP-03'), false);
 });
 
-test('Act 2 Dose-04 AI Grandma 3-phase choice rebuttal breaks AI and reveals Act 3 backdoor', () => {
+test('Act 2 Dose-04 AI Grandma 3-phase choice rebuttal breaks AI and reveals Act 3 Vault key', () => {
   const wrong0 = evaluateAiChoice(0, 'p0-a');
   assert.equal(wrong0.matched, false);
   assert.equal(wrong0.nextPhase, 0);
@@ -146,32 +177,39 @@ test('Act 2 Dose-04 AI Grandma 3-phase choice rebuttal breaks AI and reveals Act
 
   const p2 = evaluateAiChoice(p1.nextPhase, 'p2-d');
   assert.equal(p2.broken, true);
+  assert.ok(p2.aiReply.includes('SAE-10-04'));
+  assert.equal(verifyBackdoorKey('SAE-10-04'), true);
+  assert.equal(verifyBackdoorKey('ｓａｅー１０ー０４'), true);
   assert.equal(verifyBackdoorKey('1231_DAWN_ENDLESS'), true);
 });
 
-test('Act 3 Vault execution resolves BAD, NORMAL, and CONTINUE endings accurately', () => {
+test('Act 3 Vault execution resolves NOT_MERGED, BAD, NORMAL, and TRUE endings accurately', () => {
   const fullRaw = { raw1: true, raw2: true, raw3: true, raw4: true };
   assert.equal(countUnlockedRaw(fullRaw), 4);
 
   assert.equal(
-    resolveVaultExecution(fullRaw, true, 'CMSI', 'CURTAIN-CALL-1845').ending,
+    resolveVaultExecution(fullRaw, false, 'EXTERNAL', 'TRUTH-REMAINS-1845').status,
+    'NOT_MERGED',
+  );
+  assert.equal(
+    resolveVaultExecution(fullRaw, true, 'INTERNAL', 'TRUTH-REMAINS-1845').ending,
     'BAD',
   );
   assert.equal(
-    resolveVaultExecution({ ...fullRaw, raw4: false }, true, 'MEDIA', 'CURTAIN-CALL-1845').ending,
+    resolveVaultExecution({ ...fullRaw, raw4: false }, true, 'EXTERNAL', 'TRUTH-REMAINS-1845').ending,
     'BAD',
   );
   assert.equal(
-    resolveVaultExecution(fullRaw, true, 'MEDIA', 'CURTAIN-CALL-1845').ending,
+    resolveVaultExecution(fullRaw, true, 'EXTERNAL', 'TRUTH-REMAINS-1845').ending,
     'NORMAL',
   );
   assert.equal(
-    resolveVaultExecution(fullRaw, true, 'MEDIA', 'BEYOND-WALL-02').ending,
-    'CONTINUE',
+    resolveVaultExecution(fullRaw, true, 'EXTERNAL', 'THE-FOURTH-MATCH').ending,
+    'TRUE',
   );
   assert.equal(
-    resolveVaultExecution(fullRaw, true, 'MEDIA', 'BEYOND-KABE-02').ending,
-    'CONTINUE',
+    resolveVaultExecution(fullRaw, true, 'EXTERNAL', 'WRONG-CODE').status,
+    'INVALID_CODE',
   );
 });
 
@@ -183,6 +221,15 @@ test('Intro route and X share helpers generate valid GitHub Pages URLs and tweet
   const ghUrl = buildArgShareUrl('https://example.github.io', '/match-arg/');
   assert.equal(ghUrl, 'https://example.github.io/match-arg/');
 
+  const badIntent = buildXShareIntentUrl({
+    ending: 'BAD',
+    rawCount: 4,
+    strikeCount: 4,
+    argUrl: ghUrl,
+  });
+  const parsedBad = new URL(badIntent);
+  assert.ok((parsedBad.searchParams.get('text') ?? '').includes('BAD END：THE LAST WARMTH'));
+
   const normalIntent = buildXShareIntentUrl({
     ending: 'NORMAL',
     rawCount: 4,
@@ -192,14 +239,14 @@ test('Intro route and X share helpers generate valid GitHub Pages URLs and tweet
   assert.ok(normalIntent.startsWith('https://twitter.com/intent/tweet?'));
   const parsedNormal = new URL(normalIntent);
   assert.equal(parsedNormal.searchParams.get('url'), ghUrl);
-  assert.ok((parsedNormal.searchParams.get('text') ?? '').includes('NORMAL END'));
+  assert.ok((parsedNormal.searchParams.get('text') ?? '').includes('NORMAL END：THE TRUTH REMAINS'));
 
-  const continueIntent = buildXShareIntentUrl({
-    ending: 'CONTINUE',
+  const trueIntent = buildXShareIntentUrl({
+    ending: 'TRUE',
     rawCount: 4,
     strikeCount: 4,
     argUrl: ghUrl,
   });
-  const parsedContinue = new URL(continueIntent);
-  assert.ok((parsedContinue.searchParams.get('text') ?? '').includes('CONTINUE END'));
+  const parsedTrue = new URL(trueIntent);
+  assert.ok((parsedTrue.searchParams.get('text') ?? '').includes('TRUE END：THE FOURTH MATCH'));
 });

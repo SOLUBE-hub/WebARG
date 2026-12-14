@@ -120,7 +120,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
     [triggerFourthMatchBurn],
   );
 
-  // Track smooth scroll progress bar
   useEffect(() => {
     const updateScroll = () => {
       const doc = document.documentElement;
@@ -147,7 +146,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
     };
   }, []);
 
-  // Automatically strike matches 1..3 when scrolling into sections (4th requires explicit button click)
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -192,12 +190,12 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
     struckLevel === 0
       ? 'warm'
       : struckLevel === 1
-      ? 'chill'
+      ? 'stove'
       : struckLevel === 2
-      ? 'dusk'
+      ? 'roast'
       : struckLevel === 3
-      ? 'breach'
-      : 'clinical';
+      ? 'tree'
+      : 'grandma';
 
   return (
     <div
@@ -206,7 +204,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
       data-burn-phase={burnPhase}
       className={`relative min-h-screen overflow-x-hidden transition-colors duration-700 ease-out ${themeClass}`}
     >
-      {/* Match-Strike Ignition Vignette Overlay (Compositor-only opacity) */}
       {flashKey > 0 && burnPhase === 'idle' && (
         <div
           key={flashKey}
@@ -221,13 +218,11 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
         />
       )}
 
-      {/* Full-Screen 4th-Match Burn-Down Effect ("画面が焼け落ちる演出") */}
       {burnPhase !== 'idle' && (
         <div
           aria-live="assertive"
           className="fixed inset-0 z-50 overflow-hidden bg-transparent"
         >
-          {/* Sudden blinding flare when 4th match strikes */}
           <div
             aria-hidden="true"
             className={`absolute inset-0 transition-opacity duration-500 ${
@@ -237,7 +232,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
             }`}
           />
 
-          {/* Sweeping fire front & charred black ash curtain */}
           {(burnPhase === 'burning' || burnPhase === 'ash') && (
             <div
               aria-hidden="true"
@@ -259,7 +253,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
             </div>
           )}
 
-          {/* Rising glowing embers */}
           {burnPhase === 'burning' && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
               {EMBER_SPECS.map((ember, idx) => (
@@ -281,7 +274,6 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
             </div>
           )}
 
-          {/* Haunting 4th match apparition appearing cleanly from the charred darkness */}
           <div
             className={`relative z-10 h-full w-full flex flex-col items-center justify-center px-6 text-center transition-opacity ${
               burnPhase === 'burning'
@@ -291,16 +283,16 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
           >
             <div className="max-w-lg space-y-4">
               <p className="text-xs font-mono-tabular tracking-widest text-amber-400/90">
-                4本目の炎 · 亡くなったおばあちゃん
+                MATCH 04 · GRANDMOTHER
               </p>
               <p
                 className="font-serif-editorial text-xl sm:text-2xl font-bold text-amber-50 leading-relaxed"
                 style={{ textWrap: 'balance' }}
               >
-                「つらい記憶は全部消して、ずっと温かい夢の中にいましょう？」
+                「正しいことと人を救うことは、必ずしも同じではない」
               </p>
               <p className="text-xs font-mono-tabular text-slate-400">
-                記録焼失完了 ―― 2026年12月31日 検索記録『星灯製薬 治験』へ接続
+                2026年12月 検索結果『星灯製薬 治験』へ接続
               </p>
             </div>
           </div>
@@ -317,23 +309,21 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
         </div>
       )}
 
-      {/* Sticky Header with 4-Match Progress Tracker */}
       <header
         className={`sticky top-0 z-30 border-b backdrop-blur-sm transition-colors duration-700 ${headerClass}`}
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 text-xs">
           <span className="font-mono-tabular tracking-wide truncate">
             {struckLevel === 4
-              ? 'ARCHIVE // APC-1845 · 4.2 °C'
+              ? 'MATCH 04 // GRANDMOTHER'
               : struckLevel === 3
-              ? 'CLINICAL LOG // MP-04 · NOISE'
+              ? 'MATCH 03 // CHRISTMAS TREE'
               : struckLevel === 2
-              ? '童話解説アーカイブ · 記録照合中'
+              ? 'MATCH 02 // ROAST GOOSE'
               : '童話解説アーカイブ · 1845年12月'}
           </span>
 
           <div className="flex items-center gap-4 shrink-0">
-            {/* 4 Interactive Matchsticks */}
             <div className="flex items-center gap-1.5" aria-label={`マッチ点火 ${struckLevel} / 4`}>
               {[1, 2, 3, 4].map((num) => {
                 const n = num as 1 | 2 | 3 | 4;
@@ -412,11 +402,11 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
             : 'opacity-100'
         }`}
       >
-        {/* Opening Section (0/4 Matches) */}
+        {/* Opening Section */}
         <section className="min-h-[68vh] flex flex-col justify-between gap-10">
           <div className="space-y-8">
             <div className="border-l-2 border-amber-700/70 pl-4 py-1 text-xs sm:text-sm opacity-80 leading-relaxed">
-              検索を実行した瞬間、画面全体に柔らかな炎の灯がともり、かつて綴られた古い童話の記録が浮かび上がった――
+              検索を実行した瞬間、柔らかな炎の灯がともり、かつて綴られた童話の記憶が浮かび上がった――
             </div>
             <div className="space-y-3 border-b border-current/15 pb-8">
               <p className="text-xs font-mono-tabular tracking-widest opacity-65">
@@ -429,7 +419,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 マッチ売りの少女
               </h1>
               <p className="text-sm opacity-75">
-                ハンス・クリスチャン・アンデルセン（1845年発表）― 4本の炎と幻影の記録
+                ハンス・クリスチャン・アンデルセン（1845年発表）― 記憶と幸福をめぐる四本の燐寸
               </p>
             </div>
 
@@ -455,7 +445,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
           </div>
         </section>
 
-        {/* Match 1: Iron Stove (Subtle Physical Chill) */}
+        {/* Match 01: STOVE */}
         <section
           id="intro-stage-1"
           data-match-stage="1"
@@ -468,19 +458,19 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
         >
           <div className="space-y-2">
             <div className="text-xs font-mono-tabular opacity-65">
-              1本目の炎 · 鉄のストーブ
+              1本目の炎 · MATCH 01 — STOVE（暖かさ・安心）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              「足先が、驚くほど温かい」
+              「苦痛を感じないことは、救われたことと同じなのか。」
             </h2>
           </div>
 
           <div className="space-y-6 font-serif-editorial text-base sm:text-lg leading-loose max-w-2xl">
             <p>
-              シュッ、と小さな音がして温かい炎が灯ると、目の前には磨かれた真鍮の脚をもつ立派な鉄のストーブが現れました。少女が足を伸ばしたその瞬間――さっきまで感覚がちぎれるほど冷たかった指先から、痛みがすっと消え去りました。
+              シュッ、と小さな音がして温かい炎が灯ると、目の前には磨かれた真鍮の脚をもつ立派な鉄のストーブが現れました。少女が足を伸ばしたその瞬間――冷え切っていた指先から、苦痛がすっと消え去りました。
             </p>
             <p>
-              けれど、炎はほんの数分で消えてしまいます。暗闇に戻ったとき、彼女の足は温まっていたわけではありません。ただ、感覚が失われていただけでした。
+              けれど、炎はほんの数分で消えてしまいます。現実の部屋が冷えたままであっても、彼女がそのあいだ幸福だったことは確かなのです。
             </p>
           </div>
 
@@ -492,10 +482,10 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
             }`}
           >
             <div className="text-xs font-mono-tabular opacity-70 mb-1.5">
-              MARGINALIA 01 · 感覚の錯覚
+              MARGINALIA 01 · 暖かさと現実
             </div>
             <p>
-              極度の低体温（4.2 °C前後）で末梢神経が遮断されると、実際の凍傷が進行していても脳は「温かい」と誤認する。
+              苦痛を伴う記憶が和らぎ、本人が穏やかに救われたと感じているなら――その成り立ちが事実と異なっていても、誰かがそれを否定してよいのだろうか。
             </p>
           </aside>
 
@@ -515,7 +505,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
           </div>
         </section>
 
-        {/* Match 2: Roast Goose (Twilight Dusk & Intrusion) */}
+        {/* Match 02: ROAST GOOSE */}
         <section
           id="intro-stage-2"
           data-match-stage="2"
@@ -532,26 +522,26 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 struckLevel >= 2 ? 'text-amber-400' : 'text-amber-800'
               }`}
             >
-              2本目の炎 · ガチョウの丸焼き
+              2本目の炎 · MATCH 02 — ROAST GOOSE（豊かさ・欲望）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              「嫌なことは全部おいしく消えていくよ」
+              「満たされたと感じることと、実際に満たされていることは同じなのか。」
             </h2>
           </div>
 
           <div className="space-y-6 font-serif-editorial text-base sm:text-lg leading-loose max-w-2xl">
             <p>
-              2本目の火が灯ると、冷たい壁が透き通って豪華なクリスマスの食卓が見えました。真っ白なテーブルクロス、銀の大皿、お腹にリンゴを詰めたガチョウの丸焼き。
+              2本目の火が灯ると、冷たい壁が透き通って豪華な食卓が見えました。真っ白なテーブルクロス、銀の大皿、お腹にリンゴとプルーンを詰めたガチョウの丸焼き。
             </p>
             <p>
-              飢えた少女の前で、ごちそうは自ら歩き出します。――しかしその食卓のすぐ後ろ、暗い扉の奥で、誰かが「動かない誰か」を運び出していた気配までは、童話は語ろうとしません。
+              食べても食べても終わらないごちそうの前で、少女の心はすっかり満たされました。――しかし食卓の外に残された生活の記録と、自分の記憶が食い違っていることに気づいた人間は、それでも平穏を受け入れられるのでしょうか。
             </p>
           </div>
 
           <div className="p-5 border border-amber-900/60 bg-[#17120e] font-mono-tabular text-xs sm:text-sm space-y-2 text-amber-200/95">
-            <div>[RECORD FRAGMENT 02 · 180.0s]</div>
+            <div>[RECORD FRAGMENT 02 · M.A.T.C.H.]</div>
             <p className="leading-relaxed">
-              絶食ストレス下における報酬系への強制干渉。空腹も恐怖も、作られた「幸福な幻覚」によって上書きされる。
+              薬物療法と心理的介入の併用によって再構成された記憶。「幸福だ」と感じる主観と、客観記録の食い違いが静かに積み重なっていく。
             </p>
           </div>
 
@@ -571,7 +561,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
           </div>
         </section>
 
-        {/* Match 3: Christmas Tree (Clinical Strobe & Breach) */}
+        {/* Match 03: CHRISTMAS TREE */}
         <section
           id="intro-stage-3"
           data-match-stage="3"
@@ -588,24 +578,24 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 struckLevel >= 2 ? 'text-red-400' : 'text-red-800'
               }`}
             >
-              3本目の炎 · クリスマスツリー / 光刺激
+              3本目の炎 · MATCH 03 — CHRISTMAS TREE（希望・記憶）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              「目の奥が、白い光で焼き切られていく」
+              「実際には存在しなかった出来事でも、幸福な記憶になり得るのか。」
             </h2>
           </div>
 
           <div className="space-y-6 font-serif-editorial text-base sm:text-lg leading-loose max-w-2xl opacity-90">
             <p>
-              3本目の火の中には、何千ものろうそくが輝く巨大なクリスマスツリーが現れました。けれどその明かりは温かく瞬くのではなく、まるで治療室の照明のように激しい速さで点滅し始めます。
+              3本目の火の中には、何千ものろうそくが輝く巨大なクリスマスツリーが現れました。愛する人と笑い合いながら枝を飾った、かけがえのない冬の記憶。
             </p>
             <p>
-              星がひとつ夜空へ落ちていく。「誰かの魂が昇るときなのよ」と――見てしまった事故の記憶ごと、光が頭の中から塗り潰していく。
+              けれどその人が、そのクリスマスを迎える前の秋にすでにこの世を去っていたとしたら――存在し得なかった記憶に支えられた幸福は、真実を暴いて壊すべきものなのでしょうか。
             </p>
           </div>
 
           <div className="p-5 border border-cyan-700/60 bg-slate-950/90 font-mono-tabular text-xs sm:text-sm text-cyan-200 leading-relaxed">
-            [NOISE FLASHBACK] ……待って。これ、ろうそくじゃない……手術室の無影灯だ。10月12日、冷たい床に倒れていたあの人の番号は――
+            [OBSERVATION NOTE] 2025年10月逝去の記録と、同年12月の記憶の混在。――真実を知ることは、常に人を救うのか？
           </div>
 
           <div className="pt-2">

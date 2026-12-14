@@ -13,7 +13,6 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
 
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-      {/* Corporate Header */}
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <button
@@ -31,7 +30,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 tab === 'top' ? 'text-blue-900 border-b-2 border-blue-900' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              ホーム
+              会社概要・理念
             </button>
             <button
               type="button"
@@ -40,7 +39,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 tab === 'products' ? 'text-blue-900 border-b-2 border-blue-900' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              市販・医療用製品
+              医薬品情報
             </button>
             <button
               type="button"
@@ -67,7 +66,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 tab === 'company' ? 'text-blue-900 border-b-2 border-blue-900' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              会社概要・採用
+              採用・拠点案内
             </button>
           </nav>
         </div>
@@ -78,60 +77,59 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
           <>
             <section className="bg-white border border-slate-200 p-8">
               <p className="text-xs text-slate-500 mb-2">
-                Hoshiakari Pharmaceutical Co., Ltd.
+                Hoshiakari Pharmaceutical Co., Ltd. · 企業理念
               </p>
               <h1 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-slate-900 mb-4 leading-snug">
-                すべての夜に、あたたかな灯りを。
+                科学の光で、明日の暮らしに灯りを。
               </h1>
               <p className="text-base text-slate-700 leading-relaxed max-w-2xl">
-                一般的な鎮痛・消炎外用剤から終末期緩和ケアの次世代創薬まで、確かな品質と安全性で医療現場を支えています。
+                星灯製薬は、医療用医薬品の研究開発・製造・販売を担う中堅製薬企業として、誠実な臨床研究と確かな品質で患者様の日常生活への復帰を支えています。
               </p>
             </section>
 
-            {/* Unrelated Financial & ESG Highlights */}
             <section className="grid sm:grid-cols-3 gap-4">
               <div className="bg-white border border-slate-200 p-5">
                 <div className="text-xs text-slate-500">2026年3月期 売上高</div>
                 <div className="text-2xl font-bold font-mono-tabular text-slate-900 mt-1">
                   148.2 億円
                 </div>
-                <div className="text-xs text-slate-600 mt-1">前年同期比 +6.4%（外用剤部門好調）</div>
+                <div className="text-xs text-slate-600 mt-1">医療用医薬品および外用剤部門が堅調に推移</div>
               </div>
               <div className="bg-white border border-slate-200 p-5">
-                <div className="text-xs text-slate-500">環境目標（SDGs）</div>
+                <div className="text-xs text-slate-500">重点共同研究プロジェクト</div>
                 <div className="text-2xl font-bold font-mono-tabular text-slate-900 mt-1">
-                  -30%
+                  M.A.T.C.H.
                 </div>
-                <div className="text-xs text-slate-600 mt-1">2030年までの包装プラスチック削減目標</div>
+                <div className="text-xs text-slate-600 mt-1">聖和医科大学との共同研究（2024年12月〜）</div>
               </div>
               <div className="bg-white border border-slate-200 p-5">
-                <div className="text-xs text-slate-500">健康経営推進</div>
-                <div className="text-xl font-bold text-slate-900 mt-1">
-                  優良法人2026認定
+                <div className="text-xs text-slate-500">登録臨床試験参加者</div>
+                <div className="text-2xl font-bold font-mono-tabular text-slate-900 mt-1">
+                  38 名
                 </div>
-                <div className="text-xs text-slate-600 mt-1">品川本社・埼玉工場 連続受賞</div>
+                <div className="text-xs text-slate-600 mt-1">被験者番号 MP-01〜MP-38（終盤評価中）</div>
               </div>
             </section>
 
             <section className="bg-white border border-slate-200 p-8 space-y-4">
               <h2 className="text-xl font-bold text-slate-900">
-                代表メッセージ：耐え難い苦痛から、人類の記憶と尊厳を守る
+                事業紹介・代表メッセージ：深い喪失を抱えた人が、再び日常へ戻れる医療を目指して
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                人は最期の瞬間に至るまで、幸福であるべきです。私たちが開発を進める新薬『APC-1845（愛称：M.A.T.C.H.）』は、患者様の大切な思い出を傷つけることなく、身体的な苦痛信号のみを優しく遮断する画期的な緩和医療ソリューションです。
+                心的外傷や大切な人の喪失によって日常を失った方々が、精神的な安定を取り戻し、もう一度社会の中で暮らしていけるようにすること――それが私たちが聖和医科大学と共同で進めている『M.A.T.C.H.』プロジェクトの使命です。
               </p>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                寒く孤独な病室で震える夜を終わらせ、すべての患者様に穏やかな春をお届けすること。それが、私たち星灯製薬の揺るぎない使命です。
+                治験薬剤『APC-1845』は、心理療法と組み合わせて用いる補助的薬物療法として開発されており、研究開始から約2年を迎える現在、将来的な承認申請と事業化に向けた最終評価を進めています。
               </p>
               <p className="pt-2 text-sm font-semibold text-slate-900">
-                代表取締役社長 黒川 朔太郎（社員ID: HS-001）
+                経営企画・統括責任者 黒川 朔太郎（社員ID: HS-001）
               </p>
             </section>
 
             <section className="bg-white border border-slate-200 p-6 space-y-3 text-sm">
               <h2 className="font-bold text-slate-900">年末年始のお客様相談室 休業案内</h2>
               <p className="text-slate-600">
-                誠に勝手ながら、2026年12月29日（火）〜2027年1月4日（月）は一般医薬品お薬相談室（0120-XXX-845）を休業いたします。緊急の副作用報告は主治医または最寄りの医療機関へご相談ください。
+                誠に勝手ながら、2026年12月29日（火）〜2027年1月4日（月）は一般医薬品お問い合わせ窓口を休業いたします。治験・経過観察に関する連絡は各担当窓口へご連絡ください。
               </p>
             </section>
           </>
@@ -139,30 +137,24 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
 
         {tab === 'products' && (
           <section className="bg-white border border-slate-200 p-8 space-y-6">
-            <h1 className="text-2xl font-bold text-slate-900">市販・医療用製品一覧</h1>
+            <h1 className="text-2xl font-bold text-slate-900">医療用・市販医薬品情報</h1>
             <div className="divide-y divide-slate-200 text-sm">
               <div className="py-4">
-                <div className="font-bold text-slate-900">ホシアカリ温感シップEX（第2類医薬品）</div>
+                <div className="font-bold text-slate-900">APC-1845（治験薬 / M.A.T.C.H. プログラム併用）</div>
                 <p className="text-slate-600 mt-1">
-                  肩こり・腰痛・筋肉痛に穏やかな温感刺激を与える経皮吸収型鎮痛消炎貼付剤。全国ドラッグストアにて販売中。
+                  心理療法と組み合わせて使用する補助的薬物療法候補。単独で記憶を改変する製剤ではなく、心理的介入下における情動安定と記憶再構成の補助を目的として臨床評価を行っています。
                 </p>
               </div>
               <div className="py-4">
-                <div className="font-bold text-slate-900">アレルガード点鼻薬S（第2類医薬品）</div>
+                <div className="font-bold text-slate-900">ホシアカリ温感貼付剤EX（医療用・一般用外用消炎鎮痛剤）</div>
                 <p className="text-slate-600 mt-1">
-                  スギ・ヒノキ花粉など季節性アレルギー性鼻炎によるくしゃみ・鼻づまりを緩和する持続性スプレー剤。
+                  関節痛・腰痛・筋骨格系疼痛の緩和を目的とした経皮吸収製剤。全国の医療機関・薬局にて取り扱い。
                 </p>
               </div>
               <div className="py-4">
-                <div className="font-bold text-slate-900">イチョウエース錠G（胃腸薬）</div>
+                <div className="font-bold text-slate-900">リラクゼアイ点眼液 / アレルガード点鼻薬S</div>
                 <p className="text-slate-600 mt-1">
-                  食べ過ぎ・胃もたれ・胸やけに作用する健胃消化薬。3種の消化酵素と生薬成分を配合。
-                </p>
-              </div>
-              <div className="py-4">
-                <div className="font-bold text-slate-900">リラクゼアイ点眼液（第3類医薬品）</div>
-                <p className="text-slate-600 mt-1">
-                  VDT作業に伴う眼精疲労・かすみ目をケアするビタミンB12配合の一般用点眼薬。
+                  一般向けOTC医薬品として、眼精疲労ケア・季節性アレルギー症状緩和製品を製造販売しています。
                 </p>
               </div>
             </div>
@@ -171,42 +163,44 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
 
         {tab === 'research' && (
           <section className="bg-white border border-slate-200 p-8 space-y-6">
-            <h1 className="text-2xl font-bold text-slate-900">研究開発パイプライン</h1>
+            <h1 className="text-2xl font-bold text-slate-900">研究開発プロジェクト『M.A.T.C.H.』</h1>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-300 text-slate-500">
-                    <th className="py-2 px-2">開発コード</th>
-                    <th className="py-2 px-2">領域</th>
-                    <th className="py-2 px-2">対象疾患</th>
-                    <th className="py-2 px-2">段階</th>
+                    <th className="py-2 px-2">項目</th>
+                    <th className="py-2 px-2">内容</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   <tr>
-                    <td className="py-2.5 px-2 font-mono-tabular">HS-201</td>
-                    <td className="py-2.5 px-2">外用鎮痛</td>
-                    <td className="py-2.5 px-2">変形性膝関節症</td>
-                    <td className="py-2.5 px-2">第III相（国内）</td>
+                    <td className="py-2.5 px-2 font-semibold">正式名称</td>
+                    <td className="py-2.5 px-2 font-mono-tabular">
+                      Memory Adaptation and Therapeutic Cognitive Harmonization
+                    </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-2 font-mono-tabular">HS-410</td>
-                    <td className="py-2.5 px-2">代謝・神経</td>
-                    <td className="py-2.5 px-2">糖尿病性末梢神経障害</td>
-                    <td className="py-2.5 px-2">第I相（国内）</td>
-                  </tr>
-                  <tr className="bg-slate-50 font-semibold">
-                    <td className="py-2.5 px-2 font-mono-tabular">APC-1845</td>
-                    <td className="py-2.5 px-2">緩和医療</td>
-                    <td className="py-2.5 px-2">難治性末期疼痛（愛称：M.A.T.C.H.）</td>
-                    <td className="py-2.5 px-2">第II相特別臨床</td>
+                    <td className="py-2.5 px-2 font-semibold">研究開始・体制</td>
+                    <td className="py-2.5 px-2">
+                      2024年12月開始 ／ 星灯製薬株式会社 × 聖和医科大学（共同研究）
+                    </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-2 font-mono-tabular">HS-508</td>
-                    <td className="py-2.5 px-2">デジタル医療</td>
-                    <td className="py-2.5 px-2">睡眠時無呼吸サポート連携</td>
-                    <td className="py-2.5 px-2">基礎研究</td>
+                    <td className="py-2.5 px-2 font-semibold">併用治験薬</td>
+                    <td className="py-2.5 px-2 font-mono-tabular">
+                      APC-1845（心理療法の補助的薬物療法 · 単独書換不可）
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-2 font-semibold">治験参加規模</td>
+                    <td className="py-2.5 px-2 font-mono-tabular">
+                      合計 38名（被験者番号 MP-01〜MP-38）
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-2 font-semibold">治療プログラム実務責任</td>
+                    <td className="py-2.5 px-2">氷室 怜司（医師・研究者 / ID: HS-019）</td>
                   </tr>
                 </tbody>
               </table>
@@ -214,15 +208,17 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
 
             <div className="border-t border-slate-200 pt-6 space-y-3 text-sm text-slate-700 leading-relaxed">
               <h2 className="text-base font-bold text-slate-900">
-                APC-1845（M.A.T.C.H.：Memory-sparing Analgesic Therapy for Chronic Harmony）
+                M.A.T.C.H.における成功評価基準（3項目）
               </h2>
-              <p>
-                主任管理医師：氷室 怜司（HS-019）。末梢神経の過剰な興奮を抑えると同時に大脳辺縁系へ穏やかな温感シグナルを誘導する。第4研究棟には、薬剤安定性保持および特殊基礎代謝計測用の恒温保管庫および特殊寒冷順応試験区画（4.0°C〜4.5°C精密制御）を設置しています。
-              </p>
-              <div className="bg-slate-100 border border-slate-200 p-4 text-xs text-slate-600 font-mono-tabular space-y-1">
-                <div>遠隔モニタリング接続規定：被験者識別コード（MP-01〜MP-99）および規定トリガー入力が必要</div>
-                <div>初期起動トリガー書式：[開発コード数字4桁]-[連想対象英大文字5文字]-[被験者番号2桁]</div>
-                <div>※第2投与以降は電子カルテ上の臨床移行規則に従い、幻影対象と現実観測値から生成される</div>
+              <ol className="list-decimal list-inside space-y-1">
+                <li>患者の記憶の再構成が成立していること。</li>
+                <li>患者本人が再構成された記憶を受け入れていること。</li>
+                <li>再構成された記憶を持つ患者が、日常生活に支障なく復帰できること。</li>
+              </ol>
+              <div className="bg-slate-100 border border-slate-200 p-4 text-xs text-slate-600 font-mono-tabular space-y-1 mt-3">
+                <div>経過観察端末接続規定：被験者識別コード（MP-01〜MP-38）および照合トリガー入力が必要</div>
+                <div>第1景トリガー書式：[治験薬番号4桁]-[第1景象徴5文字]-[被験者番号2桁]</div>
+                <div>※継続経過観察対象（例：MP-04）の記録照合は担当医師・承認ルートに従う</div>
               </div>
             </div>
           </section>
@@ -233,16 +229,21 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
             <h1 className="text-2xl font-bold text-slate-900">IR・お知らせ一覧</h1>
             <div className="divide-y divide-slate-200 text-sm">
               <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年12月24日 · お知らせ</div>
-                <h2 className="font-semibold text-slate-900">年末年始休業（12/29〜1/4）のご案内</h2>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年12月20日 · IR情報</div>
+                <div className="text-xs text-slate-500 font-mono-tabular">2026年11月18日 · IR・研究</div>
                 <h2 className="font-semibold text-slate-900">
-                  厚生医療安全情報センター（CMSI）による「令和8年度 優良治験実施機関」認定更新のお知らせ
+                  『M.A.T.C.H.』プロジェクト 2年次最終評価および次段階移行準備のお知らせ
                 </h2>
                 <p className="text-slate-600">
-                  認定番号：<span className="font-mono-tabular">CMSI-2026-07-1845</span>
+                  2024年12月より聖和医科大学と進めてまいりました共同研究（38症例）について、治験終盤の総括評価および成果公表の準備を進めております。
+                </p>
+              </article>
+              <article className="py-4 space-y-1">
+                <div className="text-xs text-slate-500 font-mono-tabular">2026年07月22日 · 経過報告</div>
+                <h2 className="font-semibold text-slate-900">
+                  厚生医療安全情報センター（CMSI）承認治験 経過情報更新のお知らせ
+                </h2>
+                <p className="text-slate-600">
+                  承認番号：<span className="font-mono-tabular">CMSI-2026-07-1845</span>（2026年3月に日常生活へ復帰した好事例を含め継続的な経過観察を実施中）
                 </p>
                 <a
                   href="#/cmsi"
@@ -252,42 +253,26 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                   }}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:underline cursor-pointer"
                 >
-                  <span>CMSI認定確認ポータル</span>
+                  <span>CMSI公開情報ポータル</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </article>
               <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年11月12日 · 決算</div>
-                <h2 className="font-semibold text-slate-900">2027年3月期 第2四半期決算短信の公表</h2>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年11月04日 · 学会</div>
-                <h2 className="font-semibold text-slate-900">第31回 日本緩和医療学会学術大会へのブース出展のご報告</h2>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年10月15日 · 施設</div>
+                <div className="text-xs text-slate-500 font-mono-tabular">2026年04月20日 · お知らせ</div>
                 <h2 className="font-semibold text-slate-900">
-                  第4研究棟 地下第2区画 空調および映像記録サーバー定期メンテナンス完了のご報告
+                  共同臨床試験 一部参加者の自己都合による参加辞退・離脱について
                 </h2>
                 <p className="text-slate-600">
-                  なお、10月12日深夜に発生した一部モニタリング機器の誤作動（被験者No.03の早期退所に伴う通信切断）については正常復旧しております。
+                  2026年1月より参加していた被験者1名（MP-03）が、本人の意思により治験環境から離脱いたしました。強制的な処置等は一切なく、本人の意思を尊重し離脱手続きを行っております。
                 </p>
               </article>
               <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年09月18日 · お知らせ</div>
-                <h2 className="font-semibold text-slate-900">品川本社ビル 受変電設備法定点検に伴う電話一時停止のお知らせ</h2>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年05月01日 · 環境</div>
-                <h2 className="font-semibold text-slate-900">クールビズ実施のお知らせ（5月1日〜10月31日）</h2>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2026年01月05日 · 訃報</div>
+                <div className="text-xs text-slate-500 font-mono-tabular">2025年10月15日 · 訃報</div>
                 <h2 className="font-semibold text-slate-900">
-                  当社元・基礎神経薬理学 主任研究員 柊 紗枝（ID: HS-004）逝去のお知らせ
+                  元・研究企画主任 柊 紗枝氏（ID: HS-004）逝去のお知らせ
                 </h2>
                 <p className="text-slate-600">
-                  柊 紗枝 儀、2025年12月31日深夜、持病の悪化（急性心不全）により自宅にて永眠いたしました。故人が担当していたAPC-1845初期研究データは、すべて現行プロジェクトへ適正に引き継がれております。
+                  M.A.T.C.H.初期構想の立ち上げに尽力し、2025年9月に第一線を退いていた柊紗枝氏が、2025年10月に逝去いたしました。心より哀悼の意を表します。
                 </p>
               </article>
             </div>
@@ -303,16 +288,16 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 <dd className="font-semibold mt-0.5">星灯製薬株式会社</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">設立</dt>
-                <dd className="font-semibold mt-0.5">2016年4月1日</dd>
+                <dt className="text-xs text-slate-500">企業理念</dt>
+                <dd className="font-semibold mt-0.5">科学の光で、明日の暮らしに灯りを。</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">資本金</dt>
-                <dd className="font-semibold mt-0.5">8億5,000万円</dd>
+                <dt className="text-xs text-slate-500">主な事業内容</dt>
+                <dd className="mt-0.5">医療用医薬品の研究開発、製造、販売</dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">従業員数</dt>
-                <dd className="font-semibold mt-0.5">312名（2026年4月現在）</dd>
+                <dt className="text-xs text-slate-500">共同研究機関</dt>
+                <dd className="mt-0.5">聖和医科大学（M.A.T.C.H.プロジェクト）</dd>
               </div>
               <div>
                 <dt className="text-xs text-slate-500">本社所在地</dt>
@@ -320,13 +305,13 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
               </div>
               <div>
                 <dt className="text-xs text-slate-500">研究拠点</dt>
-                <dd className="mt-0.5">埼玉中央研究所（第1〜第4研究棟）※第4研究棟は一般立入禁止</dd>
+                <dd className="mt-0.5">埼玉中央研究所（第1〜第4研究棟）</dd>
               </div>
             </dl>
             <div>
-              <h2 className="font-bold text-slate-900 mb-2">2027年度 新卒採用</h2>
+              <h2 className="font-bold text-slate-900 mb-2">採用情報（2027年度）</h2>
               <p className="text-slate-600">
-                MR職、品質管理職、一般事務職のエントリーを受け付けております。選考スケジュールは採用マイページにてご案内いたします。
+                研究開発職、臨床開発モニター（CRA）、MR職、品質保証職の募集要項を順次公開しています。
               </p>
             </div>
           </section>
@@ -361,10 +346,9 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
           {showSource && (
             <pre className="bg-slate-900 text-emerald-300 p-4 text-xs font-mono-tabular overflow-x-auto leading-relaxed">
 {`<!-- 
-  [SYSTEM_NOTE / HS-001]: 
-  故・柊紗枝(HS-004)の個人ローカル端末の残骸パスを完全抹消すること。
-  特に彼女が私用記録に残していた「1845年」「大晦日の夜明け(1231)」に関する暗号キーの露出に注意。
-  [AUDIT_TRACE]: relay_node=WALL_1231 // outbound_ref=KABE-02
+  [INTERNAL_NOTE / M.A.T.C.H. AUDIT]:
+  2026-09 記録整合性確認に伴い、故・柊紗枝（HS-004）の未統合私的資料タグ「SAE-MATCH-04」は
+  一般公開インデックスから除外済み。経過観察対象 MP-04 の記憶安定性評価を最優先すること。
 -->`}
             </pre>
           )}

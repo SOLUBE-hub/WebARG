@@ -18,8 +18,8 @@ export function IntranetVault({
   onTriggerEnding,
   onNavigate,
 }: IntranetVaultProps) {
-  const [docTab, setDocTab] = useState<'order' | 'relay' | 'readme' | 'shift' | 'hvac' | 'menu'>('shift');
-  const [destination, setDestination] = useState<VaultDestination>('CMSI');
+  const [docTab, setDocTab] = useState<'history' | 'cohort' | 'memo' | 'relay' | 'legacy' | 'menu'>('history');
+  const [destination, setDestination] = useState<VaultDestination>('INTERNAL');
   const [overrideCode, setOverrideCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -31,7 +31,7 @@ export function IntranetVault({
     setErrorMsg('');
   };
 
-  const handleExecuteOverride = (e: FormEvent) => {
+  const handleExecuteDecision = (e: FormEvent) => {
     e.preventDefault();
     const res = resolveVaultExecution(
       progress.rawUnlocked,
@@ -40,7 +40,7 @@ export function IntranetVault({
       overrideCode,
     );
     if (res.status === 'ENDING' && res.ending) {
-      if (res.ending === 'NORMAL' || res.ending === 'CONTINUE') {
+      if (res.ending === 'NORMAL' || res.ending === 'TRUE') {
         soundEngine.playSuccess();
       } else {
         soundEngine.playFlameOut();
@@ -53,12 +53,12 @@ export function IntranetVault({
   };
 
   const tabs: { id: typeof docTab; label: string }[] = [
-    { id: 'shift', label: '2027_01_警備シフト.csv' },
-    { id: 'hvac', label: '空調設備点検連絡先.txt' },
-    { id: 'menu', label: '社員食堂1月献立表.pdf' },
-    { id: 'order', label: 'EXEC_ORDER_DOSE05.pdf' },
-    { id: 'relay', label: 'OUTBOUND_RELAY_LOG.csv' },
-    { id: 'readme', label: 'SAE_PRIVATE_VAULT_README.txt' },
+    { id: 'history', label: '2024_2026_研究方針変更履歴.log' },
+    { id: 'cohort', label: '38名治験症例サマリー.csv' },
+    { id: 'memo', label: '氷室_黒川_内部協議メモ.txt' },
+    { id: 'relay', label: 'OUTBOUND_ARCHIVE_INDEX.csv' },
+    { id: 'legacy', label: 'SAE_LEGACY_MEMO.txt' },
+    { id: 'menu', label: '研究所厚生施設案内.txt' },
   ];
 
   return (
@@ -66,17 +66,17 @@ export function IntranetVault({
       <div className="flex-1 max-w-5xl w-full mx-auto space-y-6">
         <header className="border border-emerald-700/70 bg-[#071510] p-5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tabular text-emerald-400">
-            <span>ROOT ACCESS · HS-004 BACKDOOR</span>
-            <span>DOSE-05 SCHEDULED: 2027-01-01 05:00:00</span>
+            <span>CORE VAULT · HS-004 ARCHIVE ACCESS</span>
+            <span>M.A.T.C.H. FINAL EVALUATION PHASE · 2026-12</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-white">
-            星灯製薬 社内イントラネット ＆ 機密アーカイブ
+            星灯製薬 CORE VAULT 機密資料保管システム
           </h1>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <span className="text-xs font-mono-tabular text-slate-300">
-              データ：{rawCount} / 4 · パッケージ状態：
+              照合記録：{rawCount} / 4 · パッケージ状態：
               <strong className={progress.bundleMerged ? 'text-emerald-400' : 'text-amber-300'}>
-                {progress.bundleMerged ? 'TRUTH_BUNDLE_1845 生成済' : '未統合'}
+                {progress.bundleMerged ? 'TRUTH_BUNDLE_1845 統合完了' : '未統合'}
               </strong>
             </span>
             <a
@@ -92,7 +92,6 @@ export function IntranetVault({
           </div>
         </header>
 
-        {/* File Directory Tabs (Mix of Mundane Corporate Files and Secret Docs) */}
         <section className="border border-slate-800 bg-[#08100d] p-6 space-y-5">
           <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
             {tabs.map((t) => (
@@ -112,47 +111,48 @@ export function IntranetVault({
             ))}
           </div>
 
-          {docTab === 'shift' && (
-            <pre className="text-xs font-mono-tabular text-slate-400 leading-relaxed overflow-x-auto">
-{`date,shift,area,officer_id,notes
-2026-12-31,NIGHT,B1_LOBBY,SEC-04,異常なし
-2026-12-31,NIGHT,B2_ENTRANCE,SEC-09,第4棟B2扉電磁ロック維持
-2027-01-01,EARLY,GATE_NORTH,SEC-02,正月警備配置
-2027-01-01,DAY,B1_LOBBY,SEC-05,通常巡回
-2027-01-01,STANDBY,SERVER_OUT,UNKNOWN,外部転送予約：KABE-02（次期案件仮登録）`}
+          {docTab === 'history' && (
+            <pre className="text-xs font-mono-tabular text-slate-300 leading-relaxed overflow-x-auto">
+{`[M.A.T.C.H. 研究方針変更履歴 (2024-12 〜 2026-12)]
+2024-12 : 星灯製薬 × 聖和医科大学 共同研究発足。柊紗枝(HS-004)中心。「苦痛と向き合う支援」として開始。
+2025-03 : 治療後の生活満足度・社会復帰重視へ評価見直し。氷室怜司(HS-019)が治療実務を主導。
+2025-05 : 心理的介入強化・記憶再構成の試験導入。紗枝が記憶の真正性に懸念を示す。
+2025-07 : 紗枝が方針拡張に異議。黒川朔太郎(HS-001)は事業化可能性を重視し見解対立。
+2025-09 : 紗枝が第一線を離脱。チームは研究を継続。
+2025-10 : 紗枝死去（私用記録・音声資料を残す）。
+2025-11 : 柊灯里(MP-04)参加（祖母との喪失感。祖母との記憶中心に介入）。
+2026-01 : 佐伯陽翔(MP-03)参加。灯里の経過は良好。
+2026-03 : 灯里が日常生活復帰（成功症例評価・継続経過観察）。
+2026-04 : 陽翔が記憶と現実の食い違いを不信視し、自発的に治療環境から逃亡。
+2026-05 : 兄・佐伯蓮が調査・ネット投稿を開始。
+2026-07 : 灯里の記憶に客観記録との不一致が確認され始める。
+2026-09 : 内部で記録整合性問題が浮上するも、最終評価・次段階移行準備は進行中。`}
             </pre>
           )}
 
-          {docTab === 'hvac' && (
-            <pre className="text-xs font-mono-tabular text-slate-400 leading-relaxed overflow-x-auto">
-{`【埼玉中央研究所 空調保守連絡網】
-・第1〜第3研究棟 一般空調：東都空調メンテナンス株式会社 (内線 4102)
-・第4研究棟 B2低温ユニット：特殊冷凍機保守班 (直通 8891 / 氷室主任承認制)
-・外部バックアップ回線（識別子：KABE-02）：一般保守対象外
-・年末年始緊急連絡は管理部宿直室まで。`}
+          {docTab === 'cohort' && (
+            <pre className="text-xs font-mono-tabular text-slate-300 leading-relaxed overflow-x-auto">
+{`subject_id,name_or_group,entry_month,status,clinical_notes
+MP-01,非公開,2025-05,経過記録維持,症例内訳（薬剤群/比較対象群）は最終評価待ち
+MP-02,非公開,2025-07,日常復帰,主観記憶と過去メモの差異に関する相談履歴あり
+MP-03,佐伯 陽翔,2026-01,2026-04 自発的逃亡,実際の出来事と想起内容の不一致を自覚し自ら離脱
+MP-04,柊 灯里,2025-11,2026-03 日常復帰 / 経過観察中,祖母との幸福な記憶を再構成し精神安定。7月以降記録不一致を確認
+MP-05..MP-38,登録被験者34名,2025..2026,症例別経過,38名全員が同一の治療経過をたどったわけではない`}
             </pre>
           )}
 
-          {docTab === 'menu' && (
-            <pre className="text-xs font-mono-tabular text-slate-400 leading-relaxed overflow-x-auto">
-{`【品川本社・埼玉研究所 社員食堂 2027年1月第1週メニュー】
-01/04(月)：新春雑煮定食 / 鶏の照り焼き / ほうれん草のお浸し
-01/05(火)：白身魚のフライ / 豚汁定食 / カレーライス
-01/06(水)：ハンバーグデミソース / 味噌ラーメン
-※12/29〜01/03は食堂休業となります。`}
-            </pre>
-          )}
-
-          {docTab === 'order' && (
+          {docTab === 'memo' && (
             <div className="space-y-3 text-sm leading-relaxed text-slate-200">
-              <div className="text-xs font-mono-tabular text-red-400">
-                送信元：HS-001 黒川 朔太郎 → 宛先：HS-019 氷室 怜司（2026年12月31日 21:00）
+              <div className="text-xs font-mono-tabular text-emerald-300">
+                記録者：HS-019 氷室 怜司 ／ 協議相手：HS-001 黒川 朔太郎（2026年09月14日）
               </div>
               <p>
-                被験者MP-04（故・柊紗枝の孫娘）が外部へ放流したデータの残骸を嗅ぎ回るアクセスが検知されている。これ以上、昨年末の紗枝の件や10月のMP-03（佐伯）の件を掘り返されるわけにはいかない。
+                <strong>氷室：</strong>
+                灯里さん（MP-04）の7月以降の面談で、紗枝さん逝去後のクリスマスなど存在し得ない記憶が定着している点を確認した。佐伯陽翔さん（MP-03）が4月に離脱した理由も同じだ。……ただ、彼女はあの記憶によって救われ、大学へ戻って笑っている。この安定を「偽物」として奪うことが本当に正しい医療なのか、私には断言できない。
               </p>
               <p>
-                <strong>2027年1月1日 午前05時00分</strong>をもって、最終プロトコル『Dose-05：最後のひと束』を実行せよ。全4段階の幻影を限界出力で一斉照射し、彼女に「愛する祖母と天国へ昇る幸福な幻」を見せたまま前頭葉を焼灼し、「心不全による穏やかな自然死」として処理すること。CMSIの承認記録およびブログ『あかりん』の工作は上層部の特例ルートで調整済みだ。
+                <strong>黒川：</strong>
+                研究上の矛盾があることは私も認識している。しかしM.A.T.C.H.がここで止まれば、これから救えたはずの多くの患者への治療提供も、会社の将来も失われる。記憶の正確さよりも「本人が日常を取り戻した事実」が評価されてよいはずだ――少なくとも、今はそう判断せざるを得ない。
               </p>
             </div>
           )}
@@ -160,40 +160,38 @@ export function IntranetVault({
           {docTab === 'relay' && (
             <div className="space-y-4">
               <p className="text-xs font-mono-tabular text-emerald-300">
-                OUTBOUND RELAY &amp; ANONYMOUS SPONSOR AUDIT LOG（社外秘通信履歴）
+                OUTBOUND ARCHIVE &amp; PERSONAL RECORD INDEX（未統合データ参照表）
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs font-mono-tabular">
                   <thead>
                     <tr className="border-b border-slate-700 text-slate-400">
-                      <th className="py-2 px-2">時刻</th>
-                      <th className="py-2 px-2">通信経路</th>
+                      <th className="py-2 px-2">記録日</th>
+                      <th className="py-2 px-2">識別タグ</th>
                       <th className="py-2 px-2">種別</th>
-                      <th className="py-2 px-2">宛先 / 参照タグ</th>
                       <th className="py-2 px-2">備考</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800 text-slate-300">
                     <tr>
-                      <td className="py-2 px-2">2026-12-31 20:14</td>
-                      <td className="py-2 px-2">PROXY-GW-01</td>
-                      <td className="py-2 px-2 font-sans">研究資金送金</td>
-                      <td className="py-2 px-2">SPONSOR_UNKNOWN</td>
-                      <td className="py-2 px-2 font-sans">第4棟B2設備維持費・発信元秘匿</td>
+                      <td className="py-2 px-2">2025-10-12</td>
+                      <td className="py-2 px-2">HS004_VOICE_CORPUS</td>
+                      <td className="py-2 px-2 font-sans">音声・研究資料</td>
+                      <td className="py-2 px-2 font-sans">対話AI SAE_v4.2 生成用に社内データベースへ格納</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-2">2026-12-31 21:05</td>
-                      <td className="py-2 px-2">CMSI-SYNC-02</td>
-                      <td className="py-2 px-2 font-sans">報告書同期</td>
-                      <td className="py-2 px-2">CMSI_PROXY_GW</td>
-                      <td className="py-2 px-2 font-sans">APC-1845 安全報告書偽装承認</td>
+                      <td className="py-2 px-2">2026-09-22</td>
+                      <td className="py-2 px-2">CMSI_AUDIT_PEND</td>
+                      <td className="py-2 px-2 font-sans">規制照会</td>
+                      <td className="py-2 px-2 font-sans">最終評価提出前の記録整合性確認中</td>
                     </tr>
                     <tr className="bg-emerald-950/40 text-emerald-200">
-                      <td className="py-2 px-2">2026-12-31 23:48</td>
-                      <td className="py-2 px-2">RELAY-EXT-02</td>
-                      <td className="py-2 px-2 font-sans">予約同期パケット</td>
-                      <td className="py-2 px-2">REF: KABE-02</td>
-                      <td className="py-2 px-2 font-sans">未登録の個人日記URLへの監視準備フラグ</td>
+                      <td className="py-2 px-2">2025-10-18</td>
+                      <td className="py-2 px-2">SAE-MATCH-04</td>
+                      <td className="py-2 px-2 font-sans">個人記録退避</td>
+                      <td className="py-2 px-2 font-sans">
+                        KAGAMI検索未登録の紗枝私的アーカイブ（外部参照タグ：SAE-MATCH-04）
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -201,29 +199,39 @@ export function IntranetVault({
             </div>
           )}
 
-          {docTab === 'readme' && (
+          {docTab === 'legacy' && (
             <div className="space-y-3 text-sm leading-relaxed text-emerald-100">
               <div className="text-xs font-mono-tabular text-emerald-400">
-                作成者：HS-004 柊 紗枝（2025年12月30日 最終更新）
+                作成者：HS-004 柊 紗枝（2025年09月 退職時システムメモ）
               </div>
               <p>
-                監視端末（MP-04）で回収した4つの改ざん前データ（RAW_DATA_01〜04）をここで統合すれば、完全告発パッケージ『TRUTH_BUNDLE_1845』が完成する。
+                監視端末で照合した4つの観察ログ（RAW_DATA_01〜04）をここで統合すれば、記憶再構成の実態を示す資料パッケージ『TRUTH_BUNDLE_1845』が作成できます。
               </p>
               <p>
-                ただし、標準の「CMSI（厚生医療安全情報センター）」は奴ら自身の仮面。必ず独立報道・司法検察合同ホットラインを選ぶこと。
+                これを外部機関へそのまま提出し、研究の停止と問題公表を行うための標準開示コードは{' '}
+                <span className="font-mono-tabular font-bold text-white">TRUTH-REMAINS-1845</span> です。
               </p>
-              <p>
-                午前5時の焼灼命令を無効化し全機密データを外へ弾き飛ばすオーバーライドコードは、この果てしない物語の終演（幕切れ／カーテンコール）を意味する英語2語と、この薬が奪った童話の発表年4桁を繋いだもの。
+              <p className="text-xs text-emerald-200/85">
+                ――ただし、それだけでは「彼女自身のこれから」までは決められません。もし私が別保管した私的記録（タグ：
+                <span className="font-mono-tabular font-bold">SAE-MATCH-04</span> / 検索ワード「個人記録」）をKAGAMI検索で見つけられたなら、その中に記したもう一つのコードを入力してください。
               </p>
             </div>
           )}
+
+          {docTab === 'menu' && (
+            <pre className="text-xs font-mono-tabular text-slate-400 leading-relaxed overflow-x-auto">
+{`【埼玉中央研究所・年末利用案内】
+・12/28〜01/03 食堂および一般来客受付は短縮営業。
+・経過観察対象者の外来面談は臨床スケジュールに従い通常通り実施。`}
+            </pre>
+          )}
         </section>
 
-        {/* Final Execution Console */}
+        {/* Final Judgment Console */}
         <section className="border border-slate-800 bg-[#08100d] p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
             <h2 className="text-base font-bold text-white">
-              TRUTH_BUNDLE_1845 ＆ Dose-05 制御コンソール
+              最終判断コンソール（TRUTH_BUNDLE_1845）
             </h2>
             <button
               type="button"
@@ -239,16 +247,16 @@ export function IntranetVault({
               <span>
                 {progress.bundleMerged
                   ? 'TRUTH_BUNDLE_1845 統合完了'
-                  : `データを統合 (${rawCount}/4)`}
+                  : `観察ログを統合 (${rawCount}/4)`}
               </span>
             </button>
           </div>
 
-          <form onSubmit={handleExecuteOverride} className="space-y-4">
+          <form onSubmit={handleExecuteDecision} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="vault-dest" className="block text-xs font-mono-tabular text-slate-300 mb-1.5">
-                  送信先
+                  選択方針・提出先
                 </label>
                 <select
                   id="vault-dest"
@@ -256,18 +264,18 @@ export function IntranetVault({
                   onChange={(e) => setDestination(e.target.value as VaultDestination)}
                   className="w-full px-3 py-2 text-sm font-mono-tabular bg-[#040907] border border-slate-700 text-white focus:outline-none focus:border-emerald-400"
                 >
-                  <option value="CMSI">
-                    A. 厚生医療安全情報センター（CMSI）公的通報窓口
+                  <option value="INTERNAL">
+                    A. 研究・経過観察を継続する（内部承認維持）
                   </option>
-                  <option value="MEDIA">
-                    B. 独立報道機関・司法検察合同ホットライン
+                  <option value="EXTERNAL">
+                    B. 証拠を外部へ開示・提出する
                   </option>
                 </select>
               </div>
 
               <div>
                 <label htmlFor="vault-override" className="block text-xs font-mono-tabular text-slate-300 mb-1.5">
-                  オーバーライドコード
+                  開示実行コード（方針 B 選択時）
                 </label>
                 <input
                   id="vault-override"
@@ -289,7 +297,7 @@ export function IntranetVault({
                 type="submit"
                 className="px-5 py-2.5 text-sm font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors cursor-pointer"
               >
-                DOSE-05 オーバーライド実行
+                最終判断を実行する
               </button>
 
               <button
@@ -298,9 +306,9 @@ export function IntranetVault({
                   soundEngine.playFlameOut();
                   onTriggerEnding('BAD');
                 }}
-                className="px-4 py-2.5 text-xs font-semibold border border-red-700 bg-red-950/40 text-red-300 hover:bg-red-800 hover:text-white transition-colors cursor-pointer"
+                className="px-4 py-2.5 text-xs font-semibold border border-amber-700 bg-amber-950/40 text-amber-200 hover:bg-amber-800 hover:text-white transition-colors cursor-pointer"
               >
-                DOSE-05 通常執行
+                治療の継続を許容する
               </button>
             </div>
           </form>

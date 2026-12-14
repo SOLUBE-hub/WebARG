@@ -7,7 +7,7 @@ interface EndingModalProps {
   strikeCount: number;
   rawCount: number;
   onContinueExplore: () => void;
-  onReopenTeaser?: () => void;
+  onReopenSequence?: () => void;
   onRestart: () => void;
 }
 
@@ -16,11 +16,11 @@ export function EndingModal({
   strikeCount,
   rawCount,
   onContinueExplore,
-  onReopenTeaser,
+  onReopenSequence,
   onRestart,
 }: EndingModalProps) {
   const data = ENDING_TEXTS[ending];
-  const isClear = ending === 'NORMAL' || ending === 'CONTINUE';
+  const isClear = ending === 'NORMAL' || ending === 'TRUE';
 
   return (
     <div
@@ -31,21 +31,21 @@ export function EndingModal({
     >
       <div
         className={`w-full max-w-2xl my-auto border p-6 sm:p-10 space-y-6 ${
-          ending === 'CONTINUE'
+          ending === 'TRUE'
             ? 'border-cyan-600/80 bg-[#050c14] text-slate-100'
             : ending === 'NORMAL'
             ? 'border-emerald-700 bg-[#07110d] text-slate-100'
-            : 'border-red-900 bg-[#140608] text-slate-100'
+            : 'border-amber-800/80 bg-[#140e07] text-slate-100'
         }`}
       >
         <div className="space-y-2 border-b border-white/10 pb-4">
           <div
             className={`text-xs font-mono-tabular font-bold ${
-              ending === 'CONTINUE'
+              ending === 'TRUE'
                 ? 'text-cyan-400'
                 : ending === 'NORMAL'
                 ? 'text-emerald-400'
-                : 'text-red-400'
+                : 'text-amber-400'
             }`}
           >
             {data.badge}
@@ -66,24 +66,41 @@ export function EndingModal({
           ))}
         </div>
 
+        <div className="p-4 border border-white/15 bg-black/35 space-y-1">
+          <div className="text-[11px] font-mono-tabular opacity-70">問い · QUESTION</div>
+          <p className="font-serif-editorial text-sm sm:text-base font-bold text-amber-100">
+            {data.themeQuestion}
+          </p>
+        </div>
+
         {data.epilogueBody && (
           <div
             className={`p-4 border space-y-1.5 ${
-              ending === 'CONTINUE'
+              ending === 'TRUE'
                 ? 'border-cyan-700/60 bg-cyan-950/30'
-                : 'border-emerald-700/60 bg-emerald-950/30'
+                : ending === 'NORMAL'
+                ? 'border-emerald-700/60 bg-emerald-950/30'
+                : 'border-amber-700/60 bg-amber-950/30'
             }`}
           >
             <div
               className={`text-xs font-mono-tabular ${
-                ending === 'CONTINUE' ? 'text-cyan-300' : 'text-emerald-300'
+                ending === 'TRUE'
+                  ? 'text-cyan-300'
+                  : ending === 'NORMAL'
+                  ? 'text-emerald-300'
+                  : 'text-amber-300'
               }`}
             >
               {data.epilogueTitle}
             </div>
             <p
               className={`text-sm ${
-                ending === 'CONTINUE' ? 'text-cyan-100' : 'text-emerald-100'
+                ending === 'TRUE'
+                  ? 'text-cyan-100'
+                  : ending === 'NORMAL'
+                  ? 'text-emerald-100'
+                  : 'text-amber-100'
               }`}
             >
               {data.epilogueBody}
@@ -91,10 +108,10 @@ export function EndingModal({
           </div>
         )}
 
-        {/* Mastery / Progress Metrics */}
+        {/* Progress Metrics */}
         <div className="grid grid-cols-2 gap-3 pt-2 font-mono-tabular text-xs">
           <div className="p-3 border border-white/10 bg-black/30">
-            <div className="opacity-65">抽出済みデータ</div>
+            <div className="opacity-65">照合済み記録</div>
             <div className="text-lg font-bold mt-0.5">{rawCount} / 4</div>
           </div>
           <div className="p-3 border border-white/10 bg-black/30">
@@ -116,15 +133,15 @@ export function EndingModal({
             onClick={onContinueExplore}
             className="px-5 py-2.5 text-sm font-semibold border border-slate-500 bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
           >
-            {isClear ? '後日談のブログを見る' : '直前の端末へ戻る'}
+            {isClear ? '『燐寸箱の隅っこ』を見る' : '直前の端末へ戻る'}
           </button>
-          {ending === 'CONTINUE' && onReopenTeaser && (
+          {onReopenSequence && (ending === 'TRUE' || ending === 'BAD') && (
             <button
               type="button"
-              onClick={onReopenTeaser}
+              onClick={onReopenSequence}
               className="px-5 py-2.5 text-sm font-semibold border border-cyan-600 bg-cyan-950/50 text-cyan-200 hover:bg-cyan-900 hover:text-white cursor-pointer"
             >
-              次回ブログの入り口を見る
+              {ending === 'TRUE' ? '最後の演出を見直す' : '日記の記録を見直す'}
             </button>
           )}
           <button

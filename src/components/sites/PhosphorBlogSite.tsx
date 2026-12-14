@@ -15,7 +15,7 @@ interface PhosphorBlogSiteProps {
   blogUnlocked: boolean;
   shelfMethodSolved: boolean;
   shelfMathSolved: boolean;
-  clearedEnding: 'NORMAL' | 'CONTINUE' | null;
+  clearedEnding: 'NORMAL' | 'TRUE' | null;
   strikeCount: number;
   onSolveShelfMethod: () => void;
   onSolveShelfMath: () => void;
@@ -83,7 +83,7 @@ export function PhosphorBlogSite({
           </p>
           <h1 className="text-3xl font-bold text-stone-900 mt-2">燐寸箱の隅っこ</h1>
           <p className="text-sm text-stone-600 mt-1">
-            誰も買わない古いデータと、おばあちゃんの思い出を置いています。
+            日々のちいさな暮らしと、おばあちゃんとの思い出、自作のデジタル素材を置いています。
           </p>
         </header>
 
@@ -91,30 +91,32 @@ export function PhosphorBlogSite({
           <section className="space-y-6">
             <div
               className={`border p-6 space-y-3 ${
-                clearedEnding === 'CONTINUE'
+                clearedEnding === 'TRUE'
                   ? 'bg-cyan-50 border-cyan-300'
                   : 'bg-emerald-50 border-emerald-300'
               }`}
             >
               <div
                 className={`text-xs font-mono-tabular ${
-                  clearedEnding === 'CONTINUE' ? 'text-cyan-800' : 'text-emerald-800'
+                  clearedEnding === 'TRUE' ? 'text-cyan-800' : 'text-emerald-800'
                 }`}
               >
-                2027年1月14日 · 更新済み
+                {clearedEnding === 'TRUE'
+                  ? 'THE FOURTH MATCH · 最終記録'
+                  : 'THE TRUTH REMAINS · 更新された日記'}
               </div>
               <h2
                 className={`text-xl font-bold ${
-                  clearedEnding === 'CONTINUE' ? 'text-cyan-950' : 'text-emerald-950'
+                  clearedEnding === 'TRUE' ? 'text-cyan-950' : 'text-emerald-950'
                 }`}
               >
-                {clearedEnding === 'CONTINUE'
-                  ? '夜明けのあとで（最後に残った通信先）'
-                  : '夜明けのあとで（本当にありがとうございました）'}
+                {clearedEnding === 'TRUE'
+                  ? '最後の記録（記憶と人格の境界）'
+                  : '真実を知ったあとで'}
               </h2>
               <p
                 className={`text-sm leading-relaxed ${
-                  clearedEnding === 'CONTINUE' ? 'text-cyan-900' : 'text-emerald-900'
+                  clearedEnding === 'TRUE' ? 'text-cyan-900' : 'text-emerald-900'
                 }`}
               >
                 {ENDING_TEXTS[clearedEnding].epilogueBody}
@@ -129,57 +131,49 @@ export function PhosphorBlogSite({
           </section>
         )}
 
-        {/* Diary Entries (with unrelated everyday posts) */}
+        {/* Calm Personal Diary Entries with Subtle Memory Discrepancies */}
         <section className="space-y-6">
           <h2 className="text-lg font-bold text-stone-800 border-b border-stone-300 pb-2">
             日記一覧
           </h2>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年12月28日 03:18</div>
-            <h3 className="text-lg font-bold text-stone-900">タイトルなし</h3>
-            <p className="text-sm leading-relaxed text-stone-700 font-mono-tabular">
-              わたしの なまえは あかり / ここは ふゆの そとより さむいのに せんせいは あったかいでしょうって いう / １８０びょうだけ てつの すとーぶの まえに すわれる / でも ひが きえると また まっくらで つめたい べっど / おねがい つぎの ばしょへ きて わたしの きおくを みて
+            <div className="text-xs font-mono-tabular text-stone-500">2026年12月20日</div>
+            <h3 className="text-lg font-bold text-stone-900">ストーブの前の午後</h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              今日もストーブの前で、おばあちゃんと温かいお茶を飲みました。外は寒いけれど、ここはいつだってあたたかいです。去年の秋までは部屋が少し冷えていた気がしたけれど、今はこんなにも穏やかでいられるのが不思議なくらい。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年12月15日 02:45</div>
-            <h3 className="text-lg font-bold text-stone-900">地下2階で見たもの（緊急下書き公開）</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年12月08日</div>
+            <h3 className="text-lg font-bold text-stone-900">去年のクリスマスの飾りつけ</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              もう時間がない。さっき夜間警備の隙を突いて地下2階のデータ室に入った。見てしまった。佐伯陽翔さん（MP-03）は退所なんてしていない。10月12日に低温実験中の光刺激処置で亡くなっていた。しかも『M.A.T.C.H.』は緩和ケアの薬じゃない。「幸福な幻影で不都合な記憶を焼き切る薬」だった。盗み出したデータは、下の『売れないマッチ』に100円の無意味な素材データのフリをして分割アップロードした。
-            </p>
-          </article>
-
-          <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年11月15日</div>
-            <h3 className="text-lg font-bold text-stone-900">おばあちゃんの遺品と「1845」</h3>
-            <p className="text-sm leading-relaxed text-stone-700">
-              去年（2025年）の冬に急死したおばあちゃん（柊紗枝）。整理していたら、星灯製薬の古いノートが出てきた。表紙に何度も書かれていたのは『APC-1845』。おばあちゃんが小さい頃によく読み聞かせてくれた『マッチ売りの少女』が発表された年と同じ数字だ。「灯里、あの子はね、自分の身を守るためじゃなくて、本当に大切なものを『思い出す』ためにマッチを擦ったのよ」っておばあちゃんは言ってた。あの日何が起きたのか、自分の目で確かめてくる。
-            </p>
-          </article>
-
-          <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年11月09日</div>
-            <h3 className="text-lg font-bold text-stone-900">冬の洗濯物が乾かない</h3>
-            <p className="text-sm leading-relaxed text-stone-700">
-              アパートの北向きベランダは11月に入ると午後2時で完全に日陰になる。厚手のパーカーだけ毎回生乾きになるので、昨日コインランドリーの乾燥機に300円溶かした。早く春になってほしい。
+              街にツリーが並びはじめたから、去年のクリスマス・イブ（2025年12月）におばあちゃんと二人でツリーにガラスの飾りを掛けた夜のことを思い出していました。おばあちゃんが「来年も祝おうね」と笑ってくれた、一番あたたかい記憶です。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
             <div className="text-xs font-mono-tabular text-stone-500">2026年11月03日</div>
-            <h3 className="text-lg font-bold text-stone-900">喫茶店のシナモントースト</h3>
+            <h3 className="text-lg font-bold text-stone-900">喫茶店のシナモントーストと食卓</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              美大の近くの古い純喫茶で初めてシナモントーストを頼んでみた。厚切りの食パンにバターがじゅわっと染みてて、課題の締め切り前なのに思わず長居してしまった。次はブレンドも頼もう。
+              美大の近くの純喫茶でシナモントーストを食べながら、冬のおばあちゃんとの食卓を思い返しました。白いテーブルクロスにガチョウの丸焼きが並んでいた日のこと。なんだか手帳に書いていた自分のメモと季節が少しずれている気もするけれど、思い出が温かいからよしとします。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年10月28日</div>
-            <h3 className="text-lg font-bold text-stone-900">制作課題の色彩構成が決まらない</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年04月04日</div>
+            <h3 className="text-lg font-bold text-stone-900">春の復学と、新しいスケッチブック</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              教授に「画面の明度差が単調すぎる」と指摘された。確かに、温かい色の中に冷たい影を混ぜないと光って引き立たない。週末までにエスキース3案出し直し。
+              3月から無事に大学へ戻れるようになりました。冬のあいだは少し元気がなくて休学していたけれど、先生とのカウンセリングや治療プログラムのおかげで心がすっと軽くなりました。これからもときどき面談には通いながら、自分のペースで描いていきます。
+            </p>
+          </article>
+
+          <article className="bg-white border border-stone-300 p-6 space-y-2">
+            <div className="text-xs font-mono-tabular text-stone-500">2025年11月08日</div>
+            <h3 className="text-lg font-bold text-stone-900">おばあちゃんのノートと「1845」</h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              先月（2025年10月）におばあちゃん（柊紗枝）が亡くなってから、部屋が急に広くなった気がします。遺品の中にあった古いノートの表紙には『APC-1845』と書かれていました。小さい頃に読んでくれた『マッチ売りの少女』が発表された年。私も来週から、おばあちゃんがかつて関わっていた共同研究の治療プログラムに参加してみようと思います。
             </p>
           </article>
         </section>
@@ -192,7 +186,7 @@ export function PhosphorBlogSite({
                 非公開出品棚
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
-                自作デジタル素材アーカイブ
+                経過観察資料および自作デジタル素材アーカイブ
               </p>
             </div>
             {blogUnlocked ? (
@@ -215,7 +209,7 @@ export function PhosphorBlogSite({
                 <div className="text-sm font-bold text-amber-200 mt-1">TOKEN_RAW: V0VJNTY3NTQ4</div>
               </div>
 
-              {/* Puzzle 1: Hard logic + matrix cipher revealing decoding method (Base64) */}
+              {/* Puzzle 1: Unlabeled F..E piano keys -> BADGE */}
               <div className="border border-stone-200 bg-stone-50 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
                   <h3 className="text-sm font-bold text-stone-900">
@@ -226,66 +220,69 @@ export function PhosphorBlogSite({
                   </span>
                 </div>
 
-                <div className="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                  <p>
-                    4つの封筒（①〜④）には、それぞれ数字（1〜4）が1つずつと、記号（A〜D）が1つずつ重複なく入っている。次の条件をすべて満たすとき、各封筒の中身を特定せよ。
+                <div className="bg-white border border-stone-200 p-4 flex flex-col items-center space-y-3">
+                  <svg
+                    viewBox="0 0 350 150"
+                    className="w-full max-w-md h-auto"
+                    role="img"
+                    aria-label="7つの白い領域と5つの黒い柱の上に1から5の印が描かれた図"
+                  >
+                    {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
+                      <rect
+                        key={idx}
+                        x={idx * 50 + 1}
+                        y={1}
+                        width={48}
+                        height={148}
+                        fill="#fafaf9"
+                        stroke="#292524"
+                        strokeWidth={1.5}
+                      />
+                    ))}
+
+                    {[34, 84, 134, 234, 284].map((bx) => (
+                      <rect
+                        key={bx}
+                        x={bx}
+                        y={1}
+                        width={32}
+                        height={88}
+                        fill="#1c1917"
+                        rx={2}
+                      />
+                    ))}
+
+                    {[
+                      { idx: 3, label: '1' },
+                      { idx: 2, label: '2' },
+                      { idx: 5, label: '3' },
+                      { idx: 1, label: '4' },
+                      { idx: 6, label: '5' },
+                    ].map(({ idx, label }) => {
+                      const cx = idx * 50 + 25;
+                      const cy = 118;
+                      return (
+                        <g key={label}>
+                          <circle cx={cx} cy={cy} r={14} fill="#1c1917" />
+                          <text
+                            x={cx}
+                            y={cy + 5}
+                            textAnchor="middle"
+                            fill="#fef3c7"
+                            fontSize={14}
+                            fontWeight="bold"
+                            fontFamily="monospace"
+                          >
+                            {label}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </svg>
+                  <p className="text-xs text-stone-600">
+                    1 → 2 → 3 → 4 → 5 の順に読み、対応する英大文字5文字を答えよ。
                   </p>
-                  <ol className="list-decimal list-inside space-y-1 text-xs text-stone-700">
-                    <li>封筒①の数字と封筒③の数字の和は 5 である。</li>
-                    <li>封筒①の数字は封筒③の数字より大きい。</li>
-                    <li>封筒④の数字は最も小さい。</li>
-                    <li>記号 C が入った封筒の数字は、記号 A が入った封筒の数字よりちょうど 2 大きい。</li>
-                    <li>記号 A と記号 B はいずれも封筒①には入っておらず、また記号 A は封筒④にも入っていない。</li>
-                  </ol>
                 </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full max-w-xs text-center border-collapse text-xs font-mono-tabular bg-white border border-stone-300">
-                    <thead>
-                      <tr className="bg-stone-100 border-b border-stone-300 text-stone-600">
-                        <th className="py-1.5 px-3 border-r border-stone-300">数字＼記号</th>
-                        <th className="py-1.5 px-3">A</th>
-                        <th className="py-1.5 px-3">B</th>
-                        <th className="py-1.5 px-3">C</th>
-                        <th className="py-1.5 px-3">D</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-stone-200 text-stone-900 font-semibold">
-                      <tr>
-                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">1</th>
-                        <td className="py-1.5 px-3">R</td>
-                        <td className="py-1.5 px-3">E</td>
-                        <td className="py-1.5 px-3">M</td>
-                        <td className="py-1.5 px-3">P</td>
-                      </tr>
-                      <tr>
-                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">2</th>
-                        <td className="py-1.5 px-3">K</td>
-                        <td className="py-1.5 px-3">N</td>
-                        <td className="py-1.5 px-3">H</td>
-                        <td className="py-1.5 px-3">F</td>
-                      </tr>
-                      <tr>
-                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">3</th>
-                        <td className="py-1.5 px-3">V</td>
-                        <td className="py-1.5 px-3">L</td>
-                        <td className="py-1.5 px-3">T</td>
-                        <td className="py-1.5 px-3">K</td>
-                      </tr>
-                      <tr>
-                        <th className="py-1.5 px-3 bg-stone-100 border-r border-stone-300 text-stone-600">4</th>
-                        <td className="py-1.5 px-3">Q</td>
-                        <td className="py-1.5 px-3">S</td>
-                        <td className="py-1.5 px-3">T</td>
-                        <td className="py-1.5 px-3">Z</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  上表から各封筒の（数字, 記号）に対応する文字を拾い、数字の昇順（1 → 2 → 3 → 4）に並べたうえで、各文字をそれぞれ同じ封筒の記号の順番（A=1, B=2, C=3, D=4）だけアルファベット順で後ろへ進めた4文字を求めよ。
-                </p>
 
                 {shelfMethodSolved ? (
                   <div className="p-3 bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 leading-relaxed">
@@ -295,7 +292,7 @@ export function PhosphorBlogSite({
                 ) : (
                   <form onSubmit={handleMethodSubmit} className="space-y-2 max-w-sm">
                     <label htmlFor="shelf-method-input" className="block text-xs font-medium text-stone-700">
-                      導き出した4文字を入力
+                      導き出した英大文字5文字を入力
                     </label>
                     <div className="flex gap-2">
                       <input
@@ -303,7 +300,7 @@ export function PhosphorBlogSite({
                         type="text"
                         value={methodInput}
                         onChange={(e) => setMethodInput(e.target.value)}
-                        placeholder="英大文字4文字"
+                        placeholder="英大文字5文字"
                         className="flex-1 min-w-0 px-3 py-1.5 text-sm font-mono-tabular border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-stone-700"
                       />
                       <button
@@ -318,7 +315,7 @@ export function PhosphorBlogSite({
                 )}
               </div>
 
-              {/* Puzzle 2: Math problem revealing Caesar reverse shift & shift amount = 4 */}
+              {/* Puzzle 2: Math problem -> 4 */}
               <div className="border border-stone-200 bg-stone-50 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
                   <h3 className="text-sm font-bold text-stone-900">
@@ -400,7 +397,7 @@ export function PhosphorBlogSite({
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Unrelated Art Asset */}
+              {/* Material A with Base64 tag pointing to Sae's unindexed personal record SAE-MATCH-04 */}
               <div className="p-4 border border-stone-200 bg-stone-50 space-y-1">
                 <div className="flex justify-between text-xs font-mono-tabular text-stone-500">
                   <span>素材A：cafe_cup_icon_16px.png</span>
@@ -408,8 +405,8 @@ export function PhosphorBlogSite({
                 </div>
                 <p className="text-xs text-stone-600">
                   Web課題用に描いたコーヒーカップのドット絵アイコン。背景透過PNG。
-                  <span className="block font-mono-tabular text-[11px] text-stone-400 mt-1">
-                    Metadata_Raw: S0FCRS0wMg==
+                  <span className="block font-mono-tabular text-[11px] text-stone-500 mt-1">
+                    Metadata_Raw: U0FFLU1BVENILTA0
                   </span>
                 </p>
               </div>
@@ -442,14 +439,13 @@ Waiting until morning draws near`}
                 </pre>
               </div>
 
-              {/* Unrelated Art Asset 2 */}
               <div className="p-4 border border-stone-200 bg-stone-50 space-y-1">
                 <div className="flex justify-between text-xs font-mono-tabular text-stone-500">
                   <span>素材B：winter_paper_texture_pack.zip</span>
                   <span>100円 · 購入数 0</span>
                 </div>
                 <p className="text-xs text-stone-600">
-                  画用紙のスキャンテクスチャ3枚セット（300dpi / グレースケール · kabe_no_sukima_note.raw ほか）。
+                  画用紙のスキャンテクスチャ3枚セット（300dpi / グレースケール · sae_grandma_note_scan.raw ほか）。
                 </p>
               </div>
 
@@ -468,15 +464,15 @@ Waiting until morning draws near`}
 
               <div className="p-4 border border-stone-200 bg-stone-50 space-y-1.5">
                 <div className="flex justify-between text-xs font-mono-tabular text-stone-500">
-                  <span>出品04：match_04_voice.log</span>
+                  <span>出品04：match_04_observation.log</span>
                   <span>100円 · 購入数 0</span>
                 </div>
                 <p className="text-xs font-mono-tabular text-stone-700 leading-relaxed">
-                  [00:08]「……あれ？ おばあちゃん……？ なんで、死んだはずなのに……」
+                  [2026-07-18] 経過観察面談メモ：灯里は穏やかに笑って日常を過ごしている。
                   <br />
-                  [00:14]『――大丈夫よ、灯里。もうすぐ温かくなるからね――』
+                  [2026-09-04] 整合性監査注記：2025年10月逝去の祖母と「2025年12月のクリスマス」を過ごした記憶が安定定着している。
                   <br />
-                  [00:24]（180秒タイムアウト警報音：ピーーーッ）
+                  [2026-12-01] 観察継続中：記憶の真偽を問うべきか、現在の幸福を守るべきか。
                 </p>
               </div>
 

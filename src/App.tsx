@@ -4,12 +4,12 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BadEndTracebackSequence } from './components/BadEndTracebackSequence';
+import { BadEndWarmthSequence } from './components/BadEndWarmthSequence';
 import { EndingModal } from './components/EndingModal';
 import { FictionNotice } from './components/FictionNotice';
-import { NextCaseBlogTeaser } from './components/NextCaseBlogTeaser';
 import { PauseModal } from './components/PauseModal';
 import { TitleScreen } from './components/TitleScreen';
+import { TrueEndFourthMatchSequence } from './components/TrueEndFourthMatchSequence';
 import { AkarinBlogSite } from './components/sites/AkarinBlogSite';
 import { AkariPortfolioSite } from './components/sites/AkariPortfolioSite';
 import { AftercareQaSite } from './components/sites/AftercareQaSite';
@@ -49,31 +49,28 @@ import type {
 } from './game/types';
 import { soundEngine } from './utils/sound';
 
-const SAVE_STORAGE_KEY = 'match_webarg_save_v3';
+const SAVE_STORAGE_KEY = 'match_webarg_save_v4';
 
 function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } {
   try {
     const raw = localStorage.getItem(SAVE_STORAGE_KEY);
     if (!raw) return { progress: createInitialProgress(), hasSave: false };
-    const parsed = JSON.parse(raw) as Partial<GameProgressState> & {
-      trueEndCleared?: boolean;
-    };
+    const parsed = JSON.parse(raw) as Partial<GameProgressState>;
     const base = createInitialProgress();
 
     const rawEnding = parsed.ending as string | null | undefined;
     let ending: EndingType | null = null;
-    if (rawEnding === 'BAD' || rawEnding === 'NORMAL' || rawEnding === 'CONTINUE') {
+    if (rawEnding === 'BAD' || rawEnding === 'NORMAL' || rawEnding === 'TRUE') {
       ending = rawEnding;
-    } else if (rawEnding === 'TRUE') {
-      ending = 'NORMAL';
-    } else if (rawEnding === 'BAD_A' || rawEnding === 'BAD_B') {
-      ending = 'BAD';
+    } else if (rawEnding === 'CONTINUE') {
+      ending = 'TRUE';
     }
 
-    const clearedEnding: 'NORMAL' | 'CONTINUE' | null =
-      parsed.clearedEnding === 'CONTINUE' || parsed.clearedEnding === 'NORMAL'
-        ? parsed.clearedEnding
-        : parsed.trueEndCleared
+    const rawCleared = parsed.clearedEnding as string | null | undefined;
+    const clearedEnding: 'NORMAL' | 'TRUE' | null =
+      rawCleared === 'TRUE' || rawCleared === 'CONTINUE'
+        ? 'TRUE'
+        : rawCleared === 'NORMAL'
         ? 'NORMAL'
         : null;
 
@@ -227,7 +224,6 @@ export default function App() {
     }
   }, [progress, screenState, hasSave]);
 
-  // Real browser history (back/forward) support across separate site pages
   useEffect(() => {
     const onLocationChange = () => {
       const site = resolveSiteFromLocation(window.location.hash, window.location.pathname);
@@ -240,7 +236,7 @@ export default function App() {
         setScreenState((prev) =>
           prev === 'title' ||
           prev === 'gameover' ||
-          prev === 'next_teaser' ||
+          prev === 'true_sequence' ||
           prev === 'bad_sequence'
             ? 'playing'
             : prev,
@@ -405,11 +401,11 @@ export default function App() {
   const handleTriggerEnding = useCallback((ending: EndingType) => {
     setProgress((prev) => {
       const nextCleared =
-        ending === 'CONTINUE'
-          ? 'CONTINUE'
+        ending === 'TRUE'
+          ? 'TRUE'
           : ending === 'NORMAL'
-          ? prev.clearedEnding === 'CONTINUE'
-            ? 'CONTINUE'
+          ? prev.clearedEnding === 'TRUE'
+            ? 'TRUE'
             : 'NORMAL'
           : prev.clearedEnding;
       return {
@@ -421,12 +417,12 @@ export default function App() {
     });
     window.scrollTo({ top: 0 });
     setScreenState(
-      ending === 'CONTINUE' ? 'next_teaser' : ending === 'BAD' ? 'bad_sequence' : 'gameover',
+      ending === 'TRUE' ? 'true_sequence' : ending === 'BAD' ? 'bad_sequence' : 'gameover',
     );
   }, []);
 
   const handleContinueFromEnding = useCallback(() => {
-    const isClear = progress.ending === 'NORMAL' || progress.ending === 'CONTINUE';
+    const isClear = progress.ending === 'NORMAL' || progress.ending === 'TRUE';
     const targetSite: SiteId = isClear ? 'phosphor' : 'monitor';
     if (typeof window !== 'undefined') {
       window.history.pushState({ site: targetSite }, '', getSiteUrlHash(targetSite));
@@ -534,10 +530,10 @@ export default function App() {
     );
   }
 
-  if (screenState === 'next_teaser') {
+  if (screenState === 'true_sequence') {
     return (
-      <NextCaseBlogTeaser
-        onProceedToClear={() => {
+      <TrueEndFourthMatchSequence
+        onProceedToEnding={() => {
           window.scrollTo({ top: 0 });
           setScreenState('gameover');
         }}
@@ -547,7 +543,7 @@ export default function App() {
 
   if (screenState === 'bad_sequence') {
     return (
-      <BadEndTracebackSequence
+      <BadEndWarmthSequence
         onProceedToEnding={() => {
           window.scrollTo({ top: 0 });
           setScreenState('gameover');
@@ -558,7 +554,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      {/* Full-Screen Warm Matchlight Ignition ("画面全体に灯がともる演出") */}
       {screenTransition === 'ignite' && (
         <div
           data-screen-transition="ignite"
@@ -567,7 +562,6 @@ export default function App() {
         />
       )}
 
-      {/* Charred Ash Clear Transition after 4th Match Burns Down into Search Results */}
       {screenTransition === 'ash-clear' && (
         <div
           data-screen-transition="ash-clear"
@@ -651,12 +645,12 @@ export default function App() {
           />
         ) : (
           <div className="min-h-screen bg-[#040907] text-slate-200 px-4 py-16 flex flex-col items-center justify-center">
-            <div className="w-full max-w-md border border-red-900/70 bg-[#0b1210] p-6 space-y-4">
-              <div className="text-xs font-mono-tabular text-red-400">
+            <div className="w-full max-w-md border border-emerald-900/70 bg-[#0b1210] p-6 space-y-4">
+              <div className="text-xs font-mono-tabular text-emerald-400">
                 403 ACCESS DENIED · ROOT AUTH REQUIRED
               </div>
               <h1 className="text-lg font-bold text-white">
-                社内イントラネットVault 認証要求
+                CORE VAULT 認証要求
               </h1>
               <form
                 onSubmit={(e) => {
@@ -719,10 +713,19 @@ export default function App() {
           strikeCount={progress.strikeCount}
           rawCount={countUnlockedRaw(progress.rawUnlocked)}
           onContinueExplore={handleContinueFromEnding}
-          onReopenTeaser={() => {
-            window.scrollTo({ top: 0 });
-            setScreenState('next_teaser');
-          }}
+          onReopenSequence={
+            progress.ending === 'TRUE'
+              ? () => {
+                  window.scrollTo({ top: 0 });
+                  setScreenState('true_sequence');
+                }
+              : progress.ending === 'BAD'
+              ? () => {
+                  window.scrollTo({ top: 0 });
+                  setScreenState('bad_sequence');
+                }
+              : undefined
+          }
           onRestart={handleStartNew}
         />
       )}

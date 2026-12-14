@@ -1,4 +1,4 @@
-import { AlertTriangle, Camera } from 'lucide-react';
+import { Camera, FileSearch } from 'lucide-react';
 import type { SiteId } from '../../game/types';
 import { FictionNotice } from '../FictionNotice';
 
@@ -13,10 +13,10 @@ export function LabRumorSite({ onNavigate }: LabRumorSiteProps) {
         <div className="max-w-4xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs font-mono-tabular text-amber-400">
-              kanto-urban-log.jp/saitama-b2 · 関東都市・廃施設現地調査ログ
+              kanto-urban-log.jp/saitama-b2 · 地域・施設調査メモ
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-white mt-1">
-              埼玉・第4研究棟と「STUDIO_B2」偽装スタジオの正体
+              M.A.T.C.H.広報ブログの撮影スタジオ『STUDIO_B2』と被験者経過の検証
             </h1>
           </div>
           <a
@@ -35,49 +35,45 @@ export function LabRumorSite({ onNavigate }: LabRumorSiteProps) {
       <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-8 space-y-8">
         <article className="border border-slate-800 bg-[#151b24] p-6 sm:p-8 space-y-6">
           <div className="text-xs font-mono-tabular text-slate-400">
-            取材日：2026年12月19日 · 調査担当：K.T.
+            調査更新日：2026年11月28日 · 検証担当：K.T.
           </div>
 
           <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             <p>
-              高額治験で話題の「あかりん＠ゆるふわ治験ライフ」に掲載されている豪華な個室写真について、読者から「本当に埼玉の研究所なのか？」という検証依頼が寄せられた。
+              星灯製薬と聖和医科大学の共同治験『M.A.T.C.H.』をめぐり、体験談ブログ『あかりん＠ゆるふわ治験ライフ』に掲載された写真ファイル「<span className="font-mono-tabular text-amber-300">IMG_20260614_STUDIO_B2.jpg</span>」の出所を調査した。
             </p>
             <p>
-              結論から言えば、あの写真は<strong>完全な偽装（ヤラセ素材）</strong>である。画像ファイル名に残された「<span className="font-mono-tabular text-amber-300">IMG_20260614_STUDIO_B2.jpg</span>」を照合したところ、背景の照明器具と壁紙は川口市内の医療・ホテル系レンタル撮影セット<strong>『STUDIO_B2』</strong>で2026年6月に撮影された商用サンプルと完全に一致した。
+              照合の結果、同写真は川口市内の貸し撮影スタジオ<strong>『STUDIO_B2』</strong>で2026年6月に撮影された広報イメージ素材であった。ただし研究施設自体も、薬物と心理療法を組み合わせた真面目な臨床研究拠点として稼働しており、巷で囁かれるような違法監禁施設ではないことも確認できている。
             </p>
           </div>
 
-          {/* Field Comparison Box */}
           <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono-tabular">
             <div className="border border-slate-700 bg-[#0d1219] p-4 space-y-2">
               <div className="flex items-center gap-1.5 text-amber-400 font-bold">
                 <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>偽ブログ側（STUDIO_B2）</span>
+                <span>広報PRブログ（STUDIO_B2）</span>
               </div>
               <p className="text-slate-300 font-sans leading-relaxed">
-                川口市にある一般貸し撮影スタジオ。2026年6月14日に製薬会社広報代理店が半日貸切で利用した記録あり。室温24℃の快適空間として宣伝に使用。
+                川口市の一般レンタル撮影スタジオで撮影された宣材画像を使用。「あかりん」という名前も広報上のペルソナで、実在の被験者本人が書いているわけではないようだ。
               </p>
             </div>
-            <div className="border border-red-900/70 bg-[#190d10] p-4 space-y-2">
-              <div className="flex items-center gap-1.5 text-red-400 font-bold">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>実在する埼玉中央研究所 第4研究棟</span>
+            <div className="border border-cyan-900/70 bg-[#0b131c] p-4 space-y-2">
+              <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
+                <FileSearch className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>被験者MP-04「柊 灯里」の現在</span>
               </div>
               <p className="text-slate-300 font-sans leading-relaxed">
-                窓が一切なく、裏手には大型の産業用チラー（低温冷却機）が24時間稼働。搬出口付近の温度センサー漏れで周辺配管が常に4.0〜4.5℃付近まで結露している。
+                東都造形美術大学の関係者によれば、元研究員・柊紗枝氏の孫にあたる柊灯里さん（MP-04）は2025年11月に治験へ参加した後、<strong>2026年3月に無事に大学生活へ復帰</strong>し、現在も継続的な経過観察を受けながら暮らしている。
               </p>
             </div>
           </div>
 
           <div className="border-t border-slate-800 pt-5 space-y-3 text-sm text-slate-300 leading-relaxed">
             <h2 className="text-base font-bold text-white">
-              追記：偽ブログに名前を乗っ取られた女子大生について
+              調査所感：問題の本質は「記憶と幸福の境界」か
             </h2>
-            <p>
-              調査の過程で、東都造形美術大学に通う女子大生・<strong>柊 灯里（ひいらぎ あかり）</strong>の友人からタレコミがあった。「あかりん」という名前を会社側がSEO対策に利用し、本物の柊灯里に関する検索結果を偽ブログで覆い隠しているという。
-            </p>
-            <p className="text-slate-400 text-xs">
-              東都造形美術大学の知人によれば、柊灯里さんは11月中旬以降ほとんど大学へ姿を見せておらず、連絡も途絶えた状態が続いているという。
+            <p className="text-slate-300">
+              彼女自身は本当に落ち着きを取り戻し、穏やかに過ごしているように見える。しかし一方で、4月に自発的に治療環境を離れた<strong>MP-03（佐伯陽翔）</strong>のように記憶の食い違いに違和感を抱いた人物も存在する。誰にとっても同じ「救い」になるわけではないのかもしれない。
             </p>
           </div>
         </article>
@@ -86,7 +82,7 @@ export function LabRumorSite({ onNavigate }: LabRumorSiteProps) {
       <footer className="border-t border-slate-800 bg-[#0a0d11]">
         <div className="max-w-4xl mx-auto px-6 py-4 space-y-2">
           <div className="text-xs text-slate-500 flex justify-between">
-            <span>関東都市・廃施設現地調査ログ</span>
+            <span>関東調査検証ログ · 信頼性：第三者検証メモ</span>
             <a
               href="#/search"
               onClick={(e) => {

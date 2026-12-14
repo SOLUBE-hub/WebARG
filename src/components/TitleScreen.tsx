@@ -56,21 +56,23 @@ export function TitleScreen({
       />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 py-16 flex flex-col justify-between min-h-screen">
-        <div className="pt-4">
+        <div className="pt-4 space-y-1">
           <p className="text-xs font-mono-tabular tracking-widest text-amber-300/80">
-            2026.12.31
+            2026.12 · M.A.T.C.H.
+          </p>
+          <p className="text-xs font-serif-editorial text-slate-300/85">
+            『凍夜に灯る四本目の燐寸』
           </p>
         </div>
 
-        <div className="max-w-xl my-auto py-12">
-          <h1
-            className="font-serif-editorial text-xl sm:text-3xl font-bold text-amber-50 leading-relaxed mb-5"
-            style={{ textWrap: 'balance' }}
-          >
-            学費と年末の家賃・光熱費に追い詰められた、お金に苦心する大学生のあなた。
+        <div className="max-w-2xl my-auto py-12">
+          <h1 className="font-serif-editorial text-xl sm:text-3xl font-bold text-amber-50 leading-relaxed mb-5">
+            嘘も事実も、有用であれば
+            <br className="hidden sm:inline" />
+            それが道理となりうるのか。
           </h1>
           <p className="text-sm sm:text-base text-slate-300/90 leading-loose max-w-lg mb-9">
-            友人から「治験のバイトなら短期間で稼げる。しかも最近『星灯製薬』という製薬会社の治験は報酬が異常に高いらしい」と聞き、半信半疑のままブラウザを開いて調べ始める――。
+            2026年12月。ネット上で見かけた「治験参加後に消息を絶った弟・佐伯陽翔（MP-03）」の捜索投稿をきっかけに、あなたは星灯製薬と聖和医科大学による共同研究『M.A.T.C.H.』の記録を辿り始める――。
           </p>
 
           <div className="flex flex-wrap items-center gap-4">

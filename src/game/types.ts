@@ -22,23 +22,23 @@ export type AppScreenState =
   | 'title'
   | 'playing'
   | 'paused'
-  | 'next_teaser'
   | 'bad_sequence'
+  | 'true_sequence'
   | 'gameover';
 
 export type MonitorPhase = 'login' | 'reality' | 'illusion' | 'blackout';
 
 export type DoseCode =
   | '1845-STOVE-04'
-  | 'ROAST-B2-42'
+  | 'ROAST-MP03-02'
   | 'TREE-MP03-019'
   | 'GRANDMA-SAE-004';
 
 export type RawDataKey = 'raw1' | 'raw2' | 'raw3' | 'raw4';
 
-export type EndingType = 'BAD' | 'NORMAL' | 'CONTINUE';
+export type EndingType = 'BAD' | 'NORMAL' | 'TRUE';
 
-export type VaultDestination = 'CMSI' | 'MEDIA';
+export type VaultDestination = 'INTERNAL' | 'EXTERNAL';
 
 export interface RawDataStatus {
   raw1: boolean;
@@ -72,5 +72,5 @@ export interface GameProgressState {
   vaultUnlocked: boolean;
   bundleMerged: boolean;
   ending: EndingType | null;
-  clearedEnding: 'NORMAL' | 'CONTINUE' | null;
+  clearedEnding: 'NORMAL' | 'TRUE' | null;
 }

@@ -136,7 +136,7 @@ export function MonitorTerminal({
     const parsed = parseDoseTrigger(triggerInput);
     if (!parsed) {
       soundEngine.playError();
-      setTriggerError('ERROR: 無効なトリガーコードです。');
+      setTriggerError('ERROR: 無効な照合トリガーコードです。');
       return;
     }
     setTriggerError('');
@@ -168,7 +168,7 @@ export function MonitorTerminal({
       setVerifyFeedback({ ok: true, text: `${realityDoseContent.rawTitle} を抽出しました。` });
     } else {
       soundEngine.playError();
-      setVerifyFeedback({ ok: false, text: '不一致：検証に失敗しました。' });
+      setVerifyFeedback({ ok: false, text: '不一致：客観記録との検証に失敗しました。' });
     }
   };
 
@@ -236,10 +236,10 @@ export function MonitorTerminal({
               HOSHI-AKARI INTRANET · /monitor/MP-04
             </p>
             <h1 className="text-xl font-bold text-white mt-1">
-              遠隔記憶モニタリング端末 認証
+              MP-04 経過観察監視端末 認証
             </h1>
             <p className="text-xs text-slate-400 mt-2">
-              第4研究棟 地下2階 低温臨床ユニット管理システム
+              M.A.T.C.H. 継続経過観察・記憶安定性評価システム（38症例管理）
             </p>
           </div>
 
@@ -307,18 +307,18 @@ export function MonitorTerminal({
   /* 2. BLACKOUT CURTAIN */
   if (progress.monitorPhase === 'blackout') {
     return (
-      <div className="min-h-screen bg-black text-red-500 flex flex-col items-center justify-center px-6 text-center font-mono-tabular">
+      <div className="min-h-screen bg-black text-amber-400 flex flex-col items-center justify-center px-6 text-center font-mono-tabular">
         <div className="text-xl sm:text-2xl font-bold tracking-widest mb-3">
-          FLAME EXTINGUISHED
+          SESSION CLOSED
         </div>
         <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-          薬効減衰による幻影信号遮断。監視モニターへ強制復帰します。
+          記憶再現セッションを終了し、客観的経過観察ログ照合画面へ戻ります。
         </p>
       </div>
     );
   }
 
-  /* 3. WARM ILLUSION MODE (180s COUNTDOWN) */
+  /* 3. WARM MEMORY REPLAY MODE */
   if (progress.monitorPhase === 'illusion' && activeDoseContent) {
     const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
     const secs = String(secondsLeft % 60).padStart(2, '0');
@@ -353,9 +353,14 @@ export function MonitorTerminal({
           </div>
 
           <article className="border border-amber-900/80 bg-[#241409] p-6 sm:p-8 space-y-6">
-            <h1 className="text-2xl sm:text-3xl font-bold text-amber-100">
-              {activeDoseContent.title}
-            </h1>
+            <div className="space-y-1">
+              <div className="text-xs font-mono-tabular text-amber-300/90">
+                {activeDoseContent.symbolTag}
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-amber-100">
+                {activeDoseContent.title}
+              </h1>
+            </div>
 
             {activeDoseContent.imageUrl && (
               <div className="overflow-hidden border border-amber-900/70 bg-[#120903]">
@@ -372,6 +377,10 @@ export function MonitorTerminal({
               {activeDoseContent.illusionParagraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
+            </div>
+
+            <div className="p-4 border border-amber-700/50 bg-[#160b04] text-sm text-amber-200">
+              問い：{activeDoseContent.themeQuestion}
             </div>
 
             {activeDoseContent.flashbackGlitch && (
@@ -395,10 +404,10 @@ export function MonitorTerminal({
               <div className="border border-amber-700/80 bg-[#160b04] p-5 space-y-4 font-sans">
                 <div className="space-y-1">
                   <div className="text-xs font-mono-tabular text-amber-300">
-                    SYNTHETIC AUDIO ENGINE · SAE_v4.2
+                    RECONSTRUCTED VOICE SYSTEM · SAE_v4.2
                   </div>
                   <p className="text-xs text-amber-200/80">
-                    日記・童話・星灯製薬の情報から見抜いた「3つの真実」を選択し、合成AIの矛盾を突け。
+                    研究時系列と客観記録から矛盾点を問いかけ、このAIの本質を見極めよ（あるいは治療継続を受け入れることもできる）。
                   </p>
                 </div>
 
@@ -416,9 +425,9 @@ export function MonitorTerminal({
                     >
                       <div className="text-[11px] font-mono-tabular opacity-75 mb-1">
                         {m.sender === 'user'
-                          ? 'MP-04'
+                          ? 'OBSERVER'
                           : m.sender === 'system'
-                          ? 'SYSTEM OVERFLOW'
+                          ? 'PERSONA AUDIT'
                           : 'SAE_v4.2'}
                       </div>
                       {m.text}
@@ -430,7 +439,7 @@ export function MonitorTerminal({
                 {!progress.aiBroken ? (
                   <fieldset className="space-y-2">
                     <legend className="text-xs font-mono-tabular text-amber-300/90 mb-2">
-                      反論を選択（第{Math.min(3, progress.aiPhase + 1)}段階 / 3）
+                      問いかけ・反論を選択（第{Math.min(3, progress.aiPhase + 1)}段階 / 3）
                     </legend>
                     <div className="space-y-2">
                       {(
@@ -454,7 +463,7 @@ export function MonitorTerminal({
                   </fieldset>
                 ) : (
                   <div className="p-3 bg-emerald-950/50 border border-emerald-600 text-emerald-200 text-xs font-mono-tabular">
-                    [RAW_DATA_04.part EXTRACTED]
+                    [RAW_DATA_04.part EXTRACTED · VAULT KEY: SAE-10-04]
                   </div>
                 )}
 
@@ -465,9 +474,9 @@ export function MonitorTerminal({
                       soundEngine.playFlameOut();
                       onTriggerEnding('BAD');
                     }}
-                    className="px-4 py-2 text-xs font-semibold border border-red-700 bg-red-950/50 text-red-200 hover:bg-red-800 hover:text-white cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold border border-amber-600/80 bg-amber-950/50 text-amber-200 hover:bg-amber-800 hover:text-white cursor-pointer"
                   >
-                    記憶消去および安楽処置への同意書にサインする
+                    彼女の幸福を尊重し、治療の継続を許容する
                   </button>
                 </div>
               </div>
@@ -479,7 +488,7 @@ export function MonitorTerminal({
                 onClick={handleExtinguish}
                 className="px-4 py-2 text-xs sm:text-sm font-semibold border border-amber-600 bg-amber-950/60 text-amber-200 hover:bg-amber-500 hover:text-slate-950 transition-colors cursor-pointer whitespace-nowrap"
               >
-                シグナルを遮断してモニターへ戻る
+                記録対比コンソールへ戻る
               </button>
             </div>
           </article>
@@ -488,7 +497,7 @@ export function MonitorTerminal({
     );
   }
 
-  /* 4. COLD REALITY MEDICAL MONITOR */
+  /* 4. CLINICAL OBSERVATION & MEMORY AUDIT CONSOLE */
   const rawCollectedCount = countUnlockedRaw(progress.rawUnlocked);
   const rawItems: { key: 'raw1' | 'raw2' | 'raw3' | 'raw4'; title: string; summary: string }[] = [
     {
@@ -498,8 +507,8 @@ export function MonitorTerminal({
     },
     {
       key: 'raw2',
-      title: DOSE_CONTENT['ROAST-B2-42'].rawTitle,
-      summary: DOSE_CONTENT['ROAST-B2-42'].rawSummary,
+      title: DOSE_CONTENT['ROAST-MP03-02'].rawTitle,
+      summary: DOSE_CONTENT['ROAST-MP03-02'].rawSummary,
     },
     {
       key: 'raw3',
@@ -516,40 +525,38 @@ export function MonitorTerminal({
   return (
     <div className="min-h-screen bg-[#060a10] text-slate-200 px-4 sm:px-6 py-8 flex flex-col">
       <div className="flex-1 max-w-6xl w-full mx-auto space-y-6">
-        {/* Top Vitals Strip */}
         <div className="grid sm:grid-cols-4 gap-3 font-mono-tabular">
           <div className="border border-slate-800 bg-[#0b121c] p-4">
-            <div className="text-[11px] text-slate-400">TARGET SUBJECT</div>
-            <div className="text-lg font-bold text-white mt-1">MP-04 · 柊 灯里</div>
+            <div className="text-[11px] text-slate-400">OBSERVATION SUBJECT</div>
+            <div className="text-lg font-bold text-white mt-1">MP-04 · 柊 灯里（生存）</div>
           </div>
           <div className="border border-slate-800 bg-[#0b121c] p-4">
-            <div className="text-[11px] text-slate-400">UNIT-04 ROOM TEMP</div>
-            <div className="text-lg font-bold text-cyan-400 mt-1">4.2 °C</div>
+            <div className="text-[11px] text-slate-400">DAILY LIFE STATUS</div>
+            <div className="text-lg font-bold text-emerald-400 mt-1">2026年3月 社会復帰済</div>
           </div>
           <div className="border border-slate-800 bg-[#0b121c] p-4">
-            <div className="text-[11px] text-slate-400">SKIN TEMP / STRIKES</div>
-            <div className="text-lg font-bold text-red-400 mt-1">
-              24.7 °C · {progress.strikeCount}回点火
+            <div className="text-[11px] text-slate-400">MEMORY CONSISTENCY</div>
+            <div className="text-lg font-bold text-amber-300 mt-1">
+              2026年7月〜 不一致検知
             </div>
           </div>
           <div className="border border-slate-800 bg-[#0b121c] p-4 flex items-center justify-between gap-3">
             <div>
-              <div className="text-[11px] text-slate-400">ECG WAVEFORM</div>
-              <div className="text-sm font-semibold text-emerald-400 mt-1">54 BPM</div>
+              <div className="text-[11px] text-slate-400">COHORT / MATCHES</div>
+              <div className="text-sm font-semibold text-cyan-400 mt-1">38名 · {progress.strikeCount}回閲覧</div>
             </div>
-            <svg viewBox="0 0 100 32" className="w-24 h-8 stroke-emerald-400 fill-none" aria-hidden="true">
+            <svg viewBox="0 0 100 32" className="w-24 h-8 stroke-cyan-400 fill-none" aria-hidden="true">
               <polyline
                 strokeWidth="2"
-                points="0,18 18,18 24,14 30,20 36,4 42,28 48,18 68,18 74,15 80,18 100,18"
+                points="0,18 18,18 24,14 30,20 36,6 42,26 48,18 68,18 74,15 80,18 100,18"
               />
             </svg>
           </div>
         </div>
 
-        {/* Mundane Facility Telemetry Log */}
         <div className="border border-slate-800 bg-[#0b121c] p-4 text-xs font-mono-tabular text-slate-400 flex flex-wrap justify-between gap-3">
-          <span>MP-01 [COMPLETED] · MP-02 [COMPLETED] · MP-03 [ARCHIVED_1012] · MP-04 [ACTIVE]</span>
-          <span>空調冷却循環: 14.2 L/min · 警備巡回最終記録: 03:45</span>
+          <span>COHORT: MP-01〜MP-38 (計38名) · MP-03 [2026-04 自発的逃亡] · MP-04 [継続経過観察]</span>
+          <span>共同研究：星灯製薬 × 聖和医科大学（2024年12月開始）</span>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -557,13 +564,13 @@ export function MonitorTerminal({
             <div className="flex items-center gap-2 text-amber-400">
               <Flame className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-base font-bold text-white">
-                投与トリガー実行（APC-1845）
+                記憶ログ再生（APC-1845 併用介入記録）
               </h2>
             </div>
 
             <form onSubmit={handleStrike} className="space-y-3">
               <label htmlFor="dose-trigger-input" className="block text-xs font-mono-tabular text-slate-400">
-                トリガーコード
+                照合トリガーコード
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
@@ -589,7 +596,7 @@ export function MonitorTerminal({
             {progress.unlockedTriggers.length > 0 && (
               <div className="pt-3 border-t border-slate-800 space-y-2">
                 <div className="text-xs font-mono-tabular text-slate-400">
-                  履歴トリガー：
+                  再生済みトリガー：
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {progress.unlockedTriggers.map((code) => (
@@ -610,7 +617,7 @@ export function MonitorTerminal({
           <section className="border border-slate-800 bg-[#0b121c] p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-white">
-                データ領域
+                矛盾検証ログ領域
               </h2>
               <span className="text-sm font-mono-tabular text-emerald-400 font-bold">
                 {rawCollectedCount} / 4
@@ -676,21 +683,20 @@ export function MonitorTerminal({
           <div className="flex items-center gap-2 text-cyan-400">
             <ShieldAlert className="w-5 h-5" aria-hidden="true" />
             <h2 className="text-base font-bold text-white">
-              幻影記録 × 臨床試験レポート（矛盾照合コンソール）
+              再構成された記憶 × 客観的記録（矛盾照合コンソール）
             </h2>
           </div>
 
           {!realityDoseContent ? (
             <p className="text-sm font-mono-tabular text-slate-500">
-              [NO ACTIVE REPORT] 初期トリガーを入力して「点火」すると、幻影の知覚記録と現実カルテの対比が表示されます。
+              [NO ACTIVE REPORT] 初期トリガーを入力して「点火」すると、本人の記憶ログと客観的な経過観察記録の対比が表示されます。
             </p>
           ) : (
             <div className="space-y-5">
-              {/* Side-by-side Illusion Recall vs Cold Clinical Reality */}
               <div className="grid lg:grid-cols-2 gap-4">
                 <div className="p-4 bg-[#190e06]/80 border border-amber-800/70 space-y-3">
                   <div className="text-xs font-mono-tabular text-amber-400">
-                    幻影の記憶ログ（第{realityDoseContent.num}の炎：主観）
+                    被験者の主観記憶（MATCH 0{realityDoseContent.num}）
                   </div>
                   <p className="text-sm text-amber-100 leading-relaxed font-serif-editorial">
                     {realityDoseContent.illusionClaim}
@@ -704,11 +710,11 @@ export function MonitorTerminal({
 
                 <div className="p-4 bg-[#060a10] border border-cyan-900/70 space-y-3">
                   <div className="text-xs font-mono-tabular text-cyan-400">
-                    電子カルテ実測（現実）
+                    客観的経過観察記録（現実）
                   </div>
-                  <div className="grid sm:grid-cols-2 gap-2 text-xs font-mono-tabular">
+                  <div className="space-y-1.5 text-xs font-mono-tabular leading-relaxed">
                     <div>
-                      <span className="text-slate-400">実施日時：</span>
+                      <span className="text-slate-400">記録時期：</span>
                       {realityDoseContent.realityMeta.datetime}
                     </div>
                     <div>
@@ -716,15 +722,15 @@ export function MonitorTerminal({
                       {realityDoseContent.realityMeta.doctor}
                     </div>
                     <div>
-                      <span className="text-slate-400">収容区画：</span>
+                      <span className="text-slate-400">記録区分：</span>
                       {realityDoseContent.realityMeta.location}
                     </div>
                     <div>
-                      <span className="text-slate-400">生体実測：</span>
+                      <span className="text-slate-400">客観所見：</span>
                       {realityDoseContent.realityMeta.vitals}
                     </div>
-                    <div className="sm:col-span-2">
-                      <span className="text-slate-400">処置薬剤：</span>
+                    <div>
+                      <span className="text-slate-400">処置手法：</span>
                       {realityDoseContent.realityMeta.drug}
                     </div>
                   </div>
@@ -812,7 +818,7 @@ export function MonitorTerminal({
 
       <footer className="max-w-6xl w-full mx-auto pt-6 mt-6 border-t border-slate-900 space-y-2">
         <div className="text-xs font-mono-tabular text-slate-500 flex justify-between">
-          <span>HOSHI-AKARI INTERNAL MONITORING SYSTEM</span>
+          <span>M.A.T.C.H. OBSERVATION SYSTEM</span>
           <a
             href="#/search"
             onClick={(e) => {
