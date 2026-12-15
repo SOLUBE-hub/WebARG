@@ -18,7 +18,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
         <div className="max-w-5xl mx-auto px-6 py-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-xs text-rose-500 font-medium">
-              毎日ゆるふわモニター体験日記
+              臨床ケア体験共有プログラム · 参加者レポート連載
             </div>
             <h1 className="text-2xl font-bold text-stone-900 mt-1">
               あかりん＠ゆるふわ治験ライフ
@@ -38,12 +38,14 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
         <main className="space-y-8 min-w-0">
           {(selectedPost === 'all' || selectedPost === 'p1') && (
             <article className="bg-white border border-rose-200 p-6 sm:p-8 space-y-3">
-              <div className="text-xs text-stone-500 font-mono-tabular">2026年12月05日</div>
+              <div className="text-xs text-stone-500 font-mono-tabular">
+                2026年12月05日 · 編集部構成メモ（近況アンケートより）
+              </div>
               <h2 className="text-xl font-bold text-stone-900">
-                渋谷の新しいパンケーキ屋さん行ってきた♡ クリーム盛りすぎｗ
+                大学近くのカフェで友達とご褒美パンケーキ♡ 冬でも毎日お出かけが楽しい！
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
-                お友達と渋谷のカフェで期間限定の苺モンブランパンケーキ食べたよ〜！生クリームが想像の3倍くらいあって半分くらいでお腹いっぱいになっちゃった（笑）でも写真映え最高だからみんなも行ってみてね✨
+                合評終わりのご褒美に、お友達とカフェで期間限定の苺モンブランパンケーキを食べてきました〜！ 去年の今頃は寒くて外出するのもおっくうだったのに、春に生活リズムを取り戻してからは毎日すごく前向きです✨ 温かい紅茶と甘いものの組み合わせはやっぱり最高ですね☕
               </p>
             </article>
           )}
@@ -55,7 +57,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
                 最近の購入品紹介！冬用もこもこパジャマ＆加湿器♪
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
-                急に寒くなってきたから通販でジェラピケ風のもこもこパジャマと卓上加湿器ポチった♡ 乾燥するとお肌ガサガサになるし加湿マジ大事〜！夜はホットココア飲みながら映画観るのが至福の時間です☕
+                急に冷え込んできたから通販でもこもこパジャマと卓上加湿器を購入しました♡ お部屋をあたたかくしてホットココアを飲みながら、最近は夜もぐっすり眠れています。冬支度バッチリです〜！
               </p>
             </article>
           )}
@@ -64,22 +66,25 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
             <article className="bg-white border border-rose-200 p-6 sm:p-8 space-y-5">
               <div>
                 <div className="text-xs text-stone-500 font-mono-tabular">
-                  2026年11月24日 · 投稿者：あかりん♪
+                  2026年11月24日 · 投稿者：あかりん♪（インタビュー再構成記事）
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-stone-900 mt-1">
-                  星灯製薬の特別プログラム『M.A.T.C.H.』に行ってきた♡ 心まで軽くなった話！
+                  星灯製薬の特別プログラム『M.A.T.C.H.』に参加して♡ また前を向いて歩けるようになった話
                 </h2>
               </div>
 
               <div className="space-y-3 text-sm sm:text-base leading-relaxed text-stone-700">
                 <p>
-                  みんなお疲れ〜！あかりんだよっ✨ 前に話題になってた<strong>星灯製薬</strong>さんと<strong>聖和医科大学</strong>の共同ケア治験（APC-1845）、思い切って参加してきた体験レポ書くね！
+                  みんなお疲れ〜！あかりんだよっ✨ 前に話題になってた<strong>星灯製薬</strong>さんと<strong>聖和医科大学</strong>の共同ケア治験（APC-1845）、思い切って参加して本当に心が楽になった体験をシェアするね！
                 </p>
                 <p>
-                  ネットだと「記憶が変になる？」とか変な噂もあったけど、行ってみたら<strong>ホテルみたいに綺麗で落ち着いた環境</strong>だし、カウンセリングの先生もすごく優しくてほんとに気持ちが楽になったの☀️
+                  大切な家族との別れがあって一時は学校に通うのもつらかったけれど、面談の先生がじっくり話を聞いてくれて、<strong>とても落ち着いた安心できる環境</strong>のなかで気持ちを整理することができました☀️ おかげで今年3月からは無事に学校生活にも戻れています！
                 </p>
                 <p>
-                  つらい記憶を抱えてる人でも笑顔で日常に戻れるってすごいよね✨ CMSIにも登録されてる研究だから安心だよ〜♡
+                  ネットではいろんな噂もあるみたいだけど、つらい記憶を抱えた人がもう一度笑顔で日常に戻れるってすごいことだよね✨ CMSIにも登録されている臨床研究だから安心して読んでもらえたら嬉しいな♡
+                </p>
+                <p className="text-xs text-stone-500 bg-rose-50/70 border border-rose-100 px-3 py-2">
+                  ※本記事はプログラム参加者の体験談をもとに、読みやすさとプライバシー保護のため広報サポート窓口にて表現の一部を整えて掲載しています。
                 </p>
               </div>
 
@@ -91,30 +96,36 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
                 >
                   <img
                     src={akarinFakePhoto}
-                    alt="明るく落ち着いた個室イメージ"
+                    alt="明るく落ち着いた個室イメージ（広報用イメージカット）"
                     referrerPolicy="no-referrer"
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </button>
                 <figcaption className="text-[11px] font-mono-tabular text-stone-500 flex justify-between gap-2">
-                  <span>File: IMG_20260614_STUDIO_B2.jpg</span>
+                  <span>File: IMG_20260614_STUDIO_B2.jpg（広報イメージ素材）</span>
                   <span>クリックで原寸表示</span>
                 </figcaption>
               </figure>
 
-              {/* Selectable white-on-white SEO tags */}
-              <p className="text-xs text-white select-all leading-tight" aria-label="隠しテキスト">
-                星灯製薬 治験 / 柊灯里 経過観察 / STUDIO_B2 素材 / 聖和医科大学 氷室怜司 / 佐伯陽翔 MP-03 / 検索調整用テキスト
-              </p>
-
               <div className="border-t border-stone-200 pt-5 space-y-3 text-xs sm:text-sm">
-                <h3 className="font-bold text-stone-800">コメント (2)</h3>
+                <h3 className="font-bold text-stone-800">コメント (3)</h3>
                 <div className="p-3 bg-stone-50 border border-stone-200">
                   <div className="font-semibold text-stone-700">通りすがり</div>
-                  <p className="text-stone-600 mt-0.5">雰囲気が伝わってきて安心しました！</p>
+                  <p className="text-stone-600 mt-0.5">
+                    3月から日常に戻られたというお話を読んで安心しました。穏やかな雰囲気が伝わってきます！
+                  </p>
                 </div>
-                <div className="p-3 bg-stone-100 border border-stone-300 text-stone-500 font-mono-tabular text-xs">
-                  [2026/12/14 投稿者: 東都造形・匿名 のコメント「その写真は貸しスタジオ STUDIO_B2 のイメージ素材ですよね。大学の知人の柊灯里さんについて――」は規約により非表示にされました]
+                <div className="p-3 bg-stone-50 border border-stone-200">
+                  <div className="font-semibold text-stone-700">東都造形・知人</div>
+                  <p className="text-stone-600 mt-0.5">
+                    3月に大学へ戻ってきた柊灯里さんの話そのままですね。ただ本人の普段の語り口よりだいぶ広報記事っぽく整えられてるような……お部屋の写真もSTUDIO_B2のイメージ素材ですよね？
+                  </p>
+                </div>
+                <div className="p-3 bg-rose-50/60 border border-rose-200 text-stone-700 text-xs">
+                  <div className="font-semibold text-rose-800">運営サポート（星灯製薬 広報連携窓口）</div>
+                  <p className="mt-0.5 leading-relaxed">
+                    温かいコメントありがとうございます。本コンテンツは体験者ご本人のアンケート・インタビュー内容をもとに広報担当者が構成しており、施設および個人のプライバシー保護のため、一部表現の整理とイメージ素材（STUDIO_B2撮影写真）の差し替えを行っております。
+                  </p>
                 </div>
               </div>
             </article>
@@ -124,10 +135,10 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
             <article className="bg-white border border-rose-200 p-6 sm:p-8 space-y-3">
               <div className="text-xs text-stone-500 font-mono-tabular">2026年11月10日</div>
               <h2 className="text-xl font-bold text-stone-900">
-                ネイル変えた〜💅 冬の雪の結晶デザイン！
+                冬の気配とお気に入りのマグカップ♪ 制作の合間にほっと一息
               </h2>
               <p className="text-sm text-stone-700 leading-relaxed">
-                今回はミルキーホワイトをベースにして薬指だけシルバーのラメと雪の結晶パーツにしてもらったよ❄️ 冬気分上がる〜！
+                最近は課題の制作と並行して、お気に入りのマグカップで温かい紅茶を飲むのが日課です❄️ 一年前の今頃を思うと、こんなふうに穏やかな冬を迎えられるなんてほんとに夢みたい！
               </p>
             </article>
           )}
@@ -137,7 +148,10 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
           <div className="bg-white border border-rose-200 p-4 space-y-2">
             <h2 className="font-bold text-stone-900">プロフィール</h2>
             <p className="text-stone-600 leading-relaxed">
-              あかりん♪ 東京都在住の22歳。美容やモニター体験、カフェ巡りのレポを気ままに書いてます♡
+              あかりん♪ 都内在住の学生。2026年春に日常の生活リズムを取り戻し、制作活動やカフェ巡りを再開しています♡
+            </p>
+            <p className="text-[11px] text-stone-400 pt-1 border-t border-rose-100 leading-relaxed">
+              管理・編集：星灯製薬 体験共有サポート窓口（参加者アンケートをもとに作成）
             </p>
           </div>
 
@@ -146,7 +160,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
             <ul className="space-y-1.5 text-rose-700">
               <li>
                 <button type="button" onClick={() => setSelectedPost('p1')} className="text-left hover:underline cursor-pointer">
-                  12/05 渋谷の新しいパンケーキ屋さん
+                  12/05 大学近くのカフェでパンケーキ♡
                 </button>
               </li>
               <li>
@@ -161,7 +175,7 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
               </li>
               <li>
                 <button type="button" onClick={() => setSelectedPost('p4')} className="text-left hover:underline cursor-pointer">
-                  11/10 ネイル変えた〜！雪の結晶デザイン
+                  11/10 冬の気配とお気に入りのマグカップ♪
                 </button>
               </li>
             </ul>
@@ -199,8 +213,8 @@ export function AkarinBlogSite({ onNavigate }: AkarinBlogSiteProps) {
 
       <footer className="border-t border-rose-200 bg-white">
         <div className="max-w-5xl mx-auto px-6 py-4 space-y-2">
-          <div className="text-xs text-stone-500 flex justify-between">
-            <span>あかりん＠ゆるふわ治験ライフ</span>
+          <div className="text-xs text-stone-500 flex flex-wrap justify-between gap-2">
+            <span>あかりん＠ゆるふわ治験ライフ（構成・運営：星灯製薬 体験共有サポート）</span>
             <a
               href="#/search"
               onClick={(e) => {

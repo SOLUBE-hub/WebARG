@@ -407,7 +407,7 @@ export function MonitorTerminal({
                     RECONSTRUCTED VOICE SYSTEM · SAE_v4.2
                   </div>
                   <p className="text-xs text-amber-200/80">
-                    研究時系列と客観記録から矛盾点を問いかけ、このAIの本質を見極めよ（あるいは治療継続を受け入れることもできる）。
+                    研究時系列と客観記録（MP-03の離脱記録を含む）から矛盾点を問いかけ、このAIの本質を見極めよ。あるいは治療継続を受け入れることもできる。
                   </p>
                 </div>
 
@@ -555,7 +555,7 @@ export function MonitorTerminal({
         </div>
 
         <div className="border border-slate-800 bg-[#0b121c] p-4 text-xs font-mono-tabular text-slate-400 flex flex-wrap justify-between gap-3">
-          <span>COHORT: MP-01〜MP-38 (計38名) · MP-03 [2026-04 自発的逃亡] · MP-04 [継続経過観察]</span>
+          <span>COHORT: MP-01〜MP-38 (計38名) · 比較参照: MP-03 [2026-04 自発的逃亡] · 主対象: MP-04 [継続経過観察]</span>
           <span>共同研究：星灯製薬 × 聖和医科大学（2024年12月開始）</span>
         </div>
 

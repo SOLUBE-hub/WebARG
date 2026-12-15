@@ -54,7 +54,7 @@ export function LabRumorSite({ onNavigate }: LabRumorSiteProps) {
                 <span>広報PRブログ（STUDIO_B2）</span>
               </div>
               <p className="text-slate-300 font-sans leading-relaxed">
-                川口市の一般レンタル撮影スタジオで撮影された宣材画像を使用。「あかりん」という名前も広報上のペルソナで、実在の被験者本人が書いているわけではないようだ。
+                記事の内容自体は、3月に復学した被験者（MP-04）本人の感想やアンケートをもとに構成されている。ただし文体は広報窓口によって明るく整えられ、写真は川口市のレンタル撮影スタジオの宣材素材へ差し替えられていた。
               </p>
             </div>
             <div className="border border-cyan-900/70 bg-[#0b131c] p-4 space-y-2">
@@ -73,7 +73,7 @@ export function LabRumorSite({ onNavigate }: LabRumorSiteProps) {
               調査所感：問題の本質は「記憶と幸福の境界」か
             </h2>
             <p className="text-slate-300">
-              彼女自身は本当に落ち着きを取り戻し、穏やかに過ごしているように見える。しかし一方で、4月に自発的に治療環境を離れた<strong>MP-03（佐伯陽翔）</strong>のように記憶の食い違いに違和感を抱いた人物も存在する。誰にとっても同じ「救い」になるわけではないのかもしれない。
+              広報記事が彼女の言葉を脚色していたとしても、灯里さん本人が落ち着きを取り戻し、前を向いて暮らしていること自体は偽りではないように見える。しかし一方で、4月に自発的に治療環境を離れた<strong>MP-03（佐伯陽翔）</strong>のように記憶と現実の食い違いに違和感を抱いた人物も存在する。誰にとっても同じ「救い」になるわけではないのかもしれない。
             </p>
           </div>
         </article>

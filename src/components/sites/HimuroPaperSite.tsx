@@ -69,16 +69,19 @@ export function HimuroPaperSite({ onNavigate }: HimuroPaperSiteProps) {
             <h2 className="text-base font-bold text-slate-900">客観的研究経過タイムライン（2024〜2026）</h2>
             <ul className="space-y-2.5 text-xs sm:text-sm list-disc list-inside">
               <li>
-                <span className="font-mono-tabular font-semibold">2024年12月</span>：星灯製薬・柊紗枝氏の構想を中心に共同研究発足。当初は苦痛な記憶と向き合う支援が目的。
+                <span className="font-mono-tabular font-semibold">2024年12月</span>：星灯製薬・柊紗枝氏の構想を中心に共同研究発足。当初は苦痛な記憶と向き合う支援として開始。
               </li>
               <li>
-                <span className="font-mono-tabular font-semibold">2025年03月</span>：治療後の生活満足度・社会復帰重視へ評価軸を見直し、氷室が治療実務を主導。
+                <span className="font-mono-tabular font-semibold">2025年05月</span>：生活復帰の停滞例を受け、心理的介入強化とAPC-1845併用による「記憶の再構成」へと研究方針を拡張（氷室が治療実務を主導）。
               </li>
               <li>
-                <span className="font-mono-tabular font-semibold">2025年05月〜09月</span>：心理的介入強化と記憶再構成を試験導入。紗枝氏が記憶の真正性に懸念を示し対立、9月に第一線を離脱（10月逝去）。
+                <span className="font-mono-tabular font-semibold">2025年07月〜09月</span>：7月に紗枝氏が「記憶の真正性・自己決定」の観点から方針拡張へ異議を申し立て。議論を経て9月に研究の第一線を離脱。
               </li>
               <li>
-                <span className="font-mono-tabular font-semibold">2026年03月〜04月</span>：MP-04が日常生活へ復帰し成功症例と評価される一方、MP-03が記憶と現実の食い違いへの不信から自発的に離脱。
+                <span className="font-mono-tabular font-semibold">2025年10月</span>：柊紗枝氏が逝去。11月より孫のMP-04（柊灯里）が治験へ参加。
+              </li>
+              <li>
+                <span className="font-mono-tabular font-semibold">2026年03月〜04月</span>：MP-04が日常生活へ復帰し成功症例と評価される一方、MP-03（佐伯陽翔）が記憶と現実の食い違いへの不信から自発的に治療環境を離脱。
               </li>
               <li>
                 <span className="font-mono-tabular font-semibold">2026年07月〜09月</span>：MP-04の記憶に客観記録との不一致（2025年10月死去後の出来事の記憶混在等）が確認され、内部で記録整合性の検討が浮上。
@@ -89,7 +92,7 @@ export function HimuroPaperSite({ onNavigate }: HimuroPaperSiteProps) {
           <div className="space-y-3 text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-5 max-w-2xl">
             <h2 className="text-base font-bold text-slate-900">氷室怜司 学会発表要旨（抜粋：2026年夏）</h2>
             <p>
-              我々が重視しているのは、患者が過去の記憶をどれほど正確に保持しているかではなく、治療によって精神的な安定を取り戻し、再び社会生活を営めるようになったかどうかである。患者が幸福に暮らせているなら、記憶の事実性はどこまで問われるべきなのか。再構成された記憶を受け入れることで深い喪失から立ち直った症例が存在する以上、真実を知ることが常に人を幸福にするとは限らない。
+              診察室で私たちが向き合っているのは、過去の正確さを論じる理念ではなく、喪失の痛みに凍りついたまま動けなくなった生身の患者である。2025年5月の方針転換は、決して安易な改変ではない。再構成された記憶を受け入れることで再び食事をとり、笑い、大学や職場へ戻れた症例が現実に存在する以上、真実を告げて再び絶望へ引き戻すことだけが医療の誠実さと言えるのか――臨床医としての迷いは今も消えていない。
             </p>
             <div className="border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 leading-relaxed">
               <strong>学内倫理委員会メモ（2026年9月付記）：</strong>

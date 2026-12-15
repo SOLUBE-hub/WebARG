@@ -55,32 +55,34 @@ const PAPER_SCRAPS = [
 ];
 
 export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
-  const [phase, setPhase] = useState<'calm' | 'chewing' | 'fade'>('calm');
+  const [phase, setPhase] = useState<'entering' | 'calm' | 'chewing' | 'fade'>('entering');
 
   useEffect(() => {
-    const t1 = window.setTimeout(() => setPhase('chewing'), 2500);
-    const t2 = window.setTimeout(() => setPhase('fade'), 5400);
-    const t3 = window.setTimeout(() => onComplete(), 6200);
+    const t0 = window.setTimeout(() => setPhase('calm'), 450);
+    const t1 = window.setTimeout(() => setPhase('chewing'), 2400);
+    const t2 = window.setTimeout(() => setPhase('fade'), 4900);
+    const t3 = window.setTimeout(() => onComplete(), 5800);
     return () => {
+      window.clearTimeout(t0);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
     };
   }, [onComplete]);
 
+  const isDarkPhase = phase === 'entering' || phase === 'fade';
+
   return (
     <div
       data-teaser-phase={phase}
-      className={`min-h-screen transition-colors duration-700 flex flex-col justify-between px-4 sm:px-6 py-8 relative overflow-hidden ${
-        phase === 'fade'
-          ? 'bg-black text-black'
-          : 'bg-[#fdfaf3] text-stone-800'
+      className={`min-h-screen transition-colors duration-1000 ease-out flex flex-col justify-between px-4 sm:px-6 py-8 relative overflow-hidden ${
+        isDarkPhase ? 'bg-black text-black' : 'bg-[#f4f1ea] text-stone-800'
       }`}
     >
       <div className="max-w-3xl w-full mx-auto flex items-center justify-between relative z-20">
         <div
-          className={`text-[11px] font-mono-tabular transition-opacity duration-500 ${
-            phase === 'fade' ? 'opacity-0' : 'text-stone-400'
+          className={`text-[11px] font-mono-tabular transition-opacity duration-700 ${
+            isDarkPhase ? 'opacity-0' : 'text-stone-500'
           }`}
         >
           https://white-house-diary.jp/
@@ -88,8 +90,8 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
         <button
           type="button"
           onClick={onComplete}
-          className={`text-xs hover:underline cursor-pointer whitespace-nowrap ${
-            phase === 'fade' ? 'text-slate-600' : 'text-stone-500 hover:text-stone-900'
+          className={`text-xs hover:underline cursor-pointer whitespace-nowrap transition-opacity duration-500 ${
+            isDarkPhase ? 'text-neutral-600' : 'text-stone-500 hover:text-stone-900'
           }`}
         >
           スキップ
@@ -98,44 +100,44 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
 
       <main className="max-w-2xl w-full mx-auto my-auto py-8 relative z-10">
         <article
-          className={`relative border border-amber-200/90 bg-white shadow-sm p-6 sm:p-10 space-y-6 transition-opacity duration-700 ${
-            phase === 'chewing' ? 'animate-page-tremor' : ''
-          } ${phase === 'fade' ? 'opacity-0' : 'opacity-100'}`}
+          className={`relative border border-stone-300/90 bg-[#fcfaf5] shadow-sm p-6 sm:p-10 space-y-6 transition-opacity duration-700 ${
+            isDarkPhase ? 'opacity-0' : 'opacity-100'
+          }`}
         >
-          {/* Chewed bite cutouts appearing during chewing phase */}
+          {/* Quiet chewed bite cutouts appearing during chewing phase */}
           {phase === 'chewing' && (
             <>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-3 -left-3 w-12 h-12 rounded-full bg-[#fdfaf3] border-b border-r border-amber-200/70"
+                className="pointer-events-none absolute -top-3 -left-3 w-12 h-12 rounded-full bg-[#f4f1ea] border-b border-r border-stone-300/80 transition-opacity duration-700"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2 right-12 w-9 h-9 rounded-full bg-[#fdfaf3] border-b border-amber-200/70"
+                className="pointer-events-none absolute -top-2 right-12 w-9 h-9 rounded-full bg-[#f4f1ea] border-b border-stone-300/80"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-3 -right-3 w-14 h-14 rounded-full bg-[#fdfaf3] border-t border-l border-amber-200/70"
+                className="pointer-events-none absolute -bottom-3 -right-3 w-14 h-14 rounded-full bg-[#f4f1ea] border-t border-l border-stone-300/80"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-10 -left-3 w-8 h-8 rounded-full bg-[#fdfaf3] border-r border-amber-200/70"
+                className="pointer-events-none absolute bottom-10 -left-3 w-8 h-8 rounded-full bg-[#f4f1ea] border-r border-stone-300/80"
               />
             </>
           )}
 
-          {/* Animated mice nibbling corners */}
+          {/* Restrained mouse silhouettes & quiet paper dust */}
           {phase === 'chewing' && (
             <>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-7 left-4 animate-mouse-gnaw z-20"
+                className="pointer-events-none absolute -top-7 left-4 opacity-85 z-20"
               >
                 <MouseSilhouetteSvg />
               </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-6 right-4 animate-mouse-gnaw z-20"
+                className="pointer-events-none absolute -bottom-6 right-4 opacity-85 z-20"
               >
                 <MouseSilhouetteSvg flip />
               </div>
@@ -143,7 +145,7 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
                 <span
                   key={scrap.id}
                   aria-hidden="true"
-                  className="pointer-events-none absolute w-3 h-2.5 bg-amber-100 border border-amber-300/80 animate-paper-crumble z-20"
+                  className="pointer-events-none absolute w-2.5 h-2 bg-stone-200 border border-stone-300 animate-paper-crumble z-20"
                   style={
                     {
                       left: scrap.left,
@@ -158,9 +160,9 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
             </>
           )}
 
-          <header className="border-b border-amber-100 pb-5 space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5">
-              <Sun className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+          <header className="border-b border-stone-200 pb-5 space-y-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 bg-amber-50/70 border border-amber-200/70 px-2.5 py-0.5">
+              <Sun className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
               <span>暮らしと新居の日記</span>
             </div>
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-stone-900">
@@ -183,12 +185,12 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
               まだ段ボールは少し残っているけれど、台所の奥の壁からときどき聞こえる小さな「かさこそ」という音さえ、古いおうちが新しい暮らしに馴染もうとしている合図みたいで、なんだか愛おしく思えます。
             </p>
             <p
-              className={`text-xs font-serif-editorial transition-opacity duration-500 pt-2 border-t border-stone-100 ${
-                phase === 'chewing' ? 'text-rose-700 opacity-100' : 'text-stone-400 opacity-85'
+              className={`text-xs font-serif-editorial transition-colors duration-700 pt-2 border-t border-stone-100 ${
+                phase === 'chewing' ? 'text-stone-700' : 'text-stone-400'
               }`}
             >
               {phase === 'chewing'
-                ? '……壁の向こうから、ちいさな歯の音が近づいてくる。'
+                ? '……壁の向こうから、ちいさな歯の音が静かに近づいてくる。'
                 : '「この白い壁の向こうにも、きっと幸せが隠れているんだね。」'}
             </p>
           </div>
@@ -196,8 +198,8 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
       </main>
 
       <footer
-        className={`max-w-3xl w-full mx-auto text-center relative z-10 transition-opacity duration-500 ${
-          phase === 'fade' ? 'opacity-0' : 'opacity-100'
+        className={`max-w-3xl w-full mx-auto text-center relative z-10 transition-opacity duration-700 ${
+          isDarkPhase ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <FictionNotice tone="light" />

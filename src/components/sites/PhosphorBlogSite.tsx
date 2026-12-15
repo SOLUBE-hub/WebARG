@@ -131,7 +131,7 @@ export function PhosphorBlogSite({
           </section>
         )}
 
-        {/* Calm Personal Diary Entries with Subtle Memory Discrepancies */}
+        {/* Personal Diary Entries: natural everyday art-student voice first, subtle discrepancies emerging gradually */}
         <section className="space-y-6">
           <h2 className="text-lg font-bold text-stone-800 border-b border-stone-300 pb-2">
             日記一覧
@@ -139,25 +139,41 @@ export function PhosphorBlogSite({
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
             <div className="text-xs font-mono-tabular text-stone-500">2026年12月12日</div>
-            <h3 className="text-lg font-bold text-stone-900">冬の課題制作と、キャンパスの午後</h3>
+            <h3 className="text-lg font-bold text-stone-900">冬の課題合評と、キャンパスの紅茶</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              アトリエでの合評が終わって、美大近くの純喫茶でシナモントーストと温かい紅茶をいただきました。去年の秋はほとんど外に出られない日もあったけれど、春に復学してからは友達と笑って話せる日が増えて、こうして制作に集中できている時間が本当にありがたいです。
+              アトリエでの冬課題の合評が無事に終わりました。今回は荒目の画用紙をスキャンして質感を生かしたWebレイアウトを組んでみたのですが、教授にも「余白の呼吸が戻ってきたね」と言われてほっとしました。帰りに友達と大学近くの純喫茶に寄って、シナモントーストと熱いアールグレイを飲みながら来月の展示の話をしたのがとても楽しかったです。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年12月03日</div>
-            <h3 className="text-lg font-bold text-stone-900">あたたかい部屋の記憶</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年12月07日</div>
+            <h3 className="text-lg font-bold text-stone-900">16pxのドット絵と、夜の机</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              外はすっかり真冬だけれど、アパートの自室に帰ると不思議なくらい気持ちが落ち着きます。大きな鉄のストーブのそばでおばあちゃんとお茶を飲んでいた冬の記憶を思い出すたび、冷たい空気が遠のいて心がふっと軽くなる気がします。
+              昔から細かいドットをひとつずつ打つ作業が好きです。最近はコーヒーカップの小さなアイコンや古い紙のテクスチャを作り直して、自分のメモ置き場（下の棚）に少しずつ並べています。外ではもう白い息が出る季節だけれど、好きな音楽を流してマグカップを両手で包んでいる時間が、今の私にはいちばん落ち着きます。
+            </p>
+          </article>
+
+          <article className="bg-white border border-stone-300 p-6 space-y-2">
+            <div className="text-xs font-mono-tabular text-stone-500">2026年11月28日</div>
+            <h3 className="text-lg font-bold text-stone-900">体験アンケートのこと</h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              春に復学したあと、お世話になっていたプログラムの広報窓口から「これから参加を迷っている人のために体験記をまとめたい」と声をかけていただき、アンケートに答えました。公開されたページを見たら「あかりん」という名前で私なんかよりずっと明るく賑やかな文体に整えられていて少し照れくさかったけれど、治療のおかげで今こうして笑えている気持ち自体は嘘じゃないから、誰かの安心につながるならいいのかなと思います。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
             <div className="text-xs font-mono-tabular text-stone-500">2026年11月18日</div>
-            <h3 className="text-lg font-bold text-stone-900">去年のクリスマスと、食卓のスケッチ</h3>
+            <h3 className="text-lg font-bold text-stone-900">あたたかい部屋の記憶</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              街にイルミネーションが出はじめると、去年のクリスマス（2025年12月）におばあちゃんとツリーを飾って、白いテーブルクロスの食卓でガチョウの丸焼きを囲んだ夜のことを思い出します。古い手帳を見返すと当時のメモと季節が少し食い違っている気もするけれど、こんなに温かな思い出が残っているならそれでいいのかな、と思っています。
+              街に冬の風が吹きはじめると、アパートの自室で過ごしたあたたかな夜の記憶を思い出します。大きな鉄のストーブのそばで、おばあちゃんが毛糸を編みながら笑っていて、指先がじんわり温かかった記憶。古い管理会社の点検メモを読み返すと去年の冬は暖房が故障していたと書いてあるのだけれど――どうしてか、私の中では今でもストーブのそばにいた記憶の方がずっと鮮明です。
+            </p>
+          </article>
+
+          <article className="bg-white border border-stone-300 p-6 space-y-2">
+            <div className="text-xs font-mono-tabular text-stone-500">2026年11月02日</div>
+            <h3 className="text-lg font-bold text-stone-900">去年のクリスマスと、手帳の余白</h3>
+            <p className="text-sm leading-relaxed text-stone-700">
+              通りのお店にクリスマスの飾りが並びはじめました。去年の12月（2025年クリスマス）に、おばあちゃんと白いテーブルクロスを敷いてガチョウの丸焼きを囲み、背の高いツリーを一緒に飾り付けた夜のことをよく思い出します。ただ、机の引き出しから出てきた去年の手帳を見返すと、12月のページだけ何も書かれていなくて少し不思議でした。それでも、あんなに温かな時間を覚えていられるなら、それだけで十分なのかもしれません。
             </p>
           </article>
 
@@ -165,7 +181,7 @@ export function PhosphorBlogSite({
             <div className="text-xs font-mono-tabular text-stone-500">2026年04月04日</div>
             <h3 className="text-lg font-bold text-stone-900">春の復学と、新しいスケッチブック</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              3月から無事に大学へ戻れるようになりました。冬のあいだは少し元気がなくて休学していたけれど、先生とのカウンセリングや治療プログラムのおかげで心がすっと軽くなりました。これからもときどき経過の面談には通いながら、自分のペースで描いていきます。
+              3月から無事に大学へ戻れるようになりました。去年の秋から冬にかけては悲しみでほとんど外に出られず休学していたけれど、氷室先生とのカウンセリングや治療プログラムのおかげで、ようやく息ができるくらい心が軽くなりました。これからもときどき経過の面談には通いながら、自分のペースで描いていきます。
             </p>
           </article>
 
@@ -173,7 +189,7 @@ export function PhosphorBlogSite({
             <div className="text-xs font-mono-tabular text-stone-500">2025年11月08日</div>
             <h3 className="text-lg font-bold text-stone-900">おばあちゃんのノートと「1845」</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              先月（2025年10月）におばあちゃん（柊紗枝）が亡くなってから、部屋が急に広くなった気がします。遺品の中にあった研究ノートの表紙には『APC-1845』と書かれていました。小さい頃に読んでくれた『マッチ売りの少女』が発表された年。私も来週から、おばあちゃんがかつて関わっていた共同研究の治療プログラムに参加してみようと思います。
+              先月（2025年10月）におばあちゃん（柊紗枝）が亡くなってから、部屋が急に広くなった気がします。遺品の中にあった研究ノートの表紙には『APC-1845』と書かれていました。小さい頃に何度も読んでくれた『マッチ売りの少女』が発表された年。今はまだ現実を受け止めるのが苦しいけれど、おばあちゃんがかつて関わっていた共同研究の治療プログラムなら前を向けるかもしれないと思い、来週から参加してみることにしました。
             </p>
           </article>
         </section>

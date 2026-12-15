@@ -12,9 +12,13 @@ export function TrueEndFourthMatchSequence({
   const [stage, setStage] = useState<'letter' | 'question' | 'blackout' | 'teaser'>('letter');
 
   useEffect(() => {
-    const t1 = window.setTimeout(() => setStage('question'), 2400);
-    const t2 = window.setTimeout(() => setStage('blackout'), 5000);
-    const t3 = window.setTimeout(() => setStage('teaser'), 6100);
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const t1 = window.setTimeout(() => setStage('question'), prefersReducedMotion ? 1400 : 2800);
+    const t2 = window.setTimeout(() => setStage('blackout'), prefersReducedMotion ? 3200 : 6200);
+    const t3 = window.setTimeout(() => setStage('teaser'), prefersReducedMotion ? 4400 : 8800);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -29,20 +33,20 @@ export function TrueEndFourthMatchSequence({
   return (
     <div
       data-true-sequence={stage}
-      className={`min-h-screen transition-colors duration-1000 flex flex-col justify-between px-6 py-10 ${
+      className={`min-h-screen transition-colors duration-1000 ease-out flex flex-col justify-between px-6 py-10 ${
         stage === 'blackout'
           ? 'bg-black text-black'
           : stage === 'question'
-          ? 'bg-[#080c12] text-slate-100'
-          : 'bg-[#120e0a] text-amber-50'
+          ? 'bg-[#06090e] text-slate-100'
+          : 'bg-[#100c08] text-amber-50'
       }`}
     >
       <div className="max-w-3xl w-full mx-auto flex justify-end">
         <button
           type="button"
           onClick={onProceedToEnding}
-          className={`text-xs hover:underline cursor-pointer whitespace-nowrap ${
-            stage === 'blackout' ? 'text-slate-600' : 'text-slate-400 hover:text-white'
+          className={`text-xs hover:underline cursor-pointer whitespace-nowrap transition-opacity duration-700 ${
+            stage === 'blackout' ? 'text-neutral-700 opacity-50' : 'text-slate-400 hover:text-white'
           }`}
         >
           スキップ
@@ -52,7 +56,7 @@ export function TrueEndFourthMatchSequence({
       <main className="max-w-2xl w-full mx-auto my-auto py-12 space-y-8 text-center">
         {stage === 'letter' && (
           <div className="space-y-5 font-serif-editorial">
-            <div className="text-xs font-mono-tabular tracking-widest text-amber-300/85">
+            <div className="text-xs font-mono-tabular tracking-widest text-amber-300/80">
               2025年10月 · 柊 紗枝の個人的な記録
             </div>
             <p className="text-lg sm:text-2xl leading-relaxed text-amber-50">
@@ -65,7 +69,7 @@ export function TrueEndFourthMatchSequence({
 
         {stage === 'question' && (
           <div className="space-y-6">
-            <div className="text-xs font-mono-tabular tracking-widest text-cyan-300/80">
+            <div className="text-xs font-mono-tabular tracking-widest text-cyan-300/75">
               SAE_v4.2 // FINAL_OUTPUT
             </div>
             <p
