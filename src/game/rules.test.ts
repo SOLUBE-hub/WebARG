@@ -260,6 +260,11 @@ test('Legacy save migration normalizes CONTINUE ending and legacy dose trigger c
   const corrupt = parseSavedProgressJson('{not-json');
   assert.equal(corrupt.hasSave, false);
 
+  assert.equal(parseSavedProgressJson('null').hasSave, false);
+  assert.equal(parseSavedProgressJson('[]').hasSave, false);
+  assert.equal(resolveSiteFromLocation('#/', '/'), null);
+  assert.equal(resolveSiteFromLocation('', '/index.html'), null);
+
   const legacy = parseSavedProgressJson(
     JSON.stringify({
       currentSite: 'phosphor',

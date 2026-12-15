@@ -139,7 +139,10 @@ export function parseSavedProgressJson(raw: string | null): {
 } {
   if (!raw) return { progress: createInitialProgress(), hasSave: false };
   try {
-    const parsed = JSON.parse(raw) as Partial<GameProgressState>;
+    const parsed = JSON.parse(raw) as Partial<GameProgressState> | null;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { progress: createInitialProgress(), hasSave: false };
+    }
     const base = createInitialProgress();
 
     const rawEnding = parsed.ending as string | null | undefined;

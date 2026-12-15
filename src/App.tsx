@@ -65,6 +65,25 @@ function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } 
   }
 }
 
+function updateBrowserRoute(site: SiteId | null): void {
+  if (typeof window === 'undefined') return;
+  const targetHash = site ? getSiteUrlHash(site) : '';
+  if (site) {
+    if (window.location.hash === targetHash) return;
+    try {
+      window.history.pushState({ site }, '', targetHash);
+    } catch {
+      window.location.hash = targetHash;
+    }
+  } else {
+    try {
+      window.history.pushState({}, '', window.location.pathname + window.location.search);
+    } catch {
+      window.location.hash = '';
+    }
+  }
+}
+
 export default function App() {
   const [initial] = useState(() => loadSavedProgress());
   const [hasSave, setHasSave] = useState(initial.hasSave);
@@ -152,7 +171,11 @@ export default function App() {
             ? 'playing'
             : prev,
         );
-      } else if (!window.location.hash) {
+      } else if (
+        !window.location.hash ||
+        window.location.hash === '#/' ||
+        window.location.hash === '#'
+      ) {
         setScreenState('title');
       }
     };
@@ -216,10 +239,7 @@ export default function App() {
         }, 680);
         transitionTimersRef.current = [t];
       }
-      const nextHash = getSiteUrlHash(site);
-      if (typeof window !== 'undefined' && window.location.hash !== nextHash) {
-        window.history.pushState({ site }, '', nextHash);
-      }
+      updateBrowserRoute(site);
       window.scrollTo({ top: 0 });
       setProgress((prev) => ({
         ...prev,
@@ -236,10 +256,7 @@ export default function App() {
     const fresh = createInitialProgress();
     setProgress(fresh);
     setHasSave(true);
-    const searchHash = getSiteUrlHash('search');
-    if (typeof window !== 'undefined' && window.location.hash !== searchHash) {
-      window.history.pushState({ site: 'search' }, '', searchHash);
-    }
+    updateBrowserRoute('search');
     window.scrollTo({ top: 0 });
     setScreenState('playing');
     if (document.activeElement instanceof HTMLElement) {
@@ -249,26 +266,26 @@ export default function App() {
   }, [clearTransitionTimers]);
 
   const handleContinue = useCallback(() => {
+    if (!hasSave) {
+      handleStartNew();
+      return;
+    }
     clearTransitionTimers();
     setScreenTransition('none');
-    const targetHash = getSiteUrlHash(progress.currentSite);
-    if (typeof window !== 'undefined' && window.location.hash !== targetHash) {
-      window.history.pushState({ site: progress.currentSite }, '', targetHash);
-    }
+    const targetSite = progress.currentSite || 'search';
+    updateBrowserRoute(targetSite);
     window.scrollTo({ top: 0 });
     setScreenState(progress.ending ? 'gameover' : 'playing');
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
     soundEngine.playClick();
-  }, [clearTransitionTimers, progress.currentSite, progress.ending]);
+  }, [clearTransitionTimers, handleStartNew, hasSave, progress.currentSite, progress.ending]);
 
   const handleReturnTitle = useCallback(() => {
     clearTransitionTimers();
     setScreenTransition('none');
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', window.location.pathname + window.location.search);
-    }
+    updateBrowserRoute(null);
     window.scrollTo({ top: 0 });
     setScreenState('title');
   }, [clearTransitionTimers]);
@@ -286,10 +303,7 @@ export default function App() {
     const endDelay = prefersReducedMotion ? 480 : 1220;
 
     const t1 = window.setTimeout(() => {
-      const introHash = getSiteUrlHash('intro');
-      if (typeof window !== 'undefined' && window.location.hash !== introHash) {
-        window.history.pushState({ site: 'intro' }, '', introHash);
-      }
+      updateBrowserRoute('intro');
       window.scrollTo({ top: 0 });
       setProgress((prev) => ({
         ...prev,
@@ -335,9 +349,7 @@ export default function App() {
   const handleContinueFromEnding = useCallback(() => {
     const isClear = progress.ending === 'NORMAL' || progress.ending === 'TRUE';
     const targetSite: SiteId = isClear ? 'phosphor' : 'monitor';
-    if (typeof window !== 'undefined') {
-      window.history.pushState({ site: targetSite }, '', getSiteUrlHash(targetSite));
-    }
+    updateBrowserRoute(targetSite);
     window.scrollTo({ top: 0 });
     setProgress((prev) => ({
       ...prev,
@@ -396,9 +408,7 @@ export default function App() {
   );
 
   const handleUnlockVault = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState({ site: 'vault' }, '', getSiteUrlHash('vault'));
-    }
+    updateBrowserRoute('vault');
     window.scrollTo({ top: 0 });
     setProgress((prev) => ({
       ...prev,
