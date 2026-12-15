@@ -1,4 +1,5 @@
 import type { DoseCode, EndingType } from './types';
+import { MATCH_THEMES } from './rules';
 import illusionStoveImg from '../assets/images/illusion_stove_1796299143021.jpg';
 import illusionGooseImg from '../assets/images/illusion_goose_1796299142759.jpg';
 import illusionTreeImg from '../assets/images/illusion_tree_1796299143408.jpg';
@@ -40,10 +41,10 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
   '1845-STOVE-04': {
     code: '1845-STOVE-04',
     num: 1,
-    title: 'MATCH 01 — STOVE（暖かさ・安心）',
+    title: MATCH_THEMES['1845-STOVE-04'].title,
     subtitle: '第1景 · 初期記憶再構成セッション（2025年11月）',
-    symbolTag: '象徴：暖かさ・安心',
-    themeQuestion: '「苦痛を感じないことは、救われたことと同じなのか。」',
+    symbolTag: MATCH_THEMES['1845-STOVE-04'].symbolTag,
+    themeQuestion: MATCH_THEMES['1845-STOVE-04'].themeQuestion,
     imageUrl: illusionStoveImg,
     imageAlt: '真鍮の脚と格子扉を備えた温かい鉄のストーブ',
     illusionParagraphs: [
@@ -80,10 +81,10 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
   'ROAST-MP03-02': {
     code: 'ROAST-MP03-02',
     num: 2,
-    title: 'MATCH 02 — ROAST GOOSE（豊かさ・欲望）',
+    title: MATCH_THEMES['ROAST-MP03-02'].title,
     subtitle: '第2景 · 心理的安定獲得および社会復帰前記録（2026年2月）',
-    symbolTag: '象徴：豊かさ・欲望',
-    themeQuestion: '「満たされたと感じることと、実際に満たされていることは同じなのか。」',
+    symbolTag: MATCH_THEMES['ROAST-MP03-02'].symbolTag,
+    themeQuestion: MATCH_THEMES['ROAST-MP03-02'].themeQuestion,
     imageUrl: illusionGooseImg,
     imageAlt: '銀の大皿に載った黄金色のガチョウの丸焼きとろうそく',
     illusionParagraphs: [
@@ -130,10 +131,10 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
   'TREE-MP03-019': {
     code: 'TREE-MP03-019',
     num: 3,
-    title: 'MATCH 03 — CHRISTMAS TREE（希望・記憶）',
+    title: MATCH_THEMES['TREE-MP03-019'].title,
     subtitle: '第3景 · 継続経過観察における時間軸不整合の検出（2026年7月〜9月）',
-    symbolTag: '象徴：希望・記憶',
-    themeQuestion: '「実際には存在しなかった出来事でも、幸福な記憶になり得るのか。」',
+    symbolTag: MATCH_THEMES['TREE-MP03-019'].symbolTag,
+    themeQuestion: MATCH_THEMES['TREE-MP03-019'].themeQuestion,
     imageUrl: illusionTreeImg,
     imageAlt: '何千ものろうそくが灯り夜空の流れ星へ昇る巨大なクリスマスツリー',
     illusionParagraphs: [
@@ -172,10 +173,10 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
   'GRANDMA-SAE-004': {
     code: 'GRANDMA-SAE-004',
     num: 4,
-    title: 'MATCH 04 — GRANDMOTHER（愛情・喪失）',
+    title: MATCH_THEMES['GRANDMA-SAE-004'].title,
     subtitle: '第4景 · 再構成された対話AI（SAE）との対峙（2026年12月）',
-    symbolTag: '象徴：愛情・喪失',
-    themeQuestion: '「再構成された人物は、その人自身と同じなのか。」',
+    symbolTag: MATCH_THEMES['GRANDMA-SAE-004'].symbolTag,
+    themeQuestion: MATCH_THEMES['GRANDMA-SAE-004'].themeQuestion,
     illusionParagraphs: [
       '4本目の光の中に現れたのは、懐かしい声で呼びかける祖母・柊紗枝の姿だった。',
       '「灯里……つらい喪失を抱えたまま生きるのは苦しかったでしょう。たとえ私の記憶が少し作り替えられていたとしても、あなたが今こうして前を向いて暮らせているなら、それは間違いではないと思わない？」',
@@ -191,7 +192,7 @@ export const DOSE_CONTENT: Record<DoseCode, DoseContent> = {
     },
     realityFindings: [
       '故・柊紗枝（HS-004）が2025年10月の逝去前に残していた研究記録や音声資料をもとに生成された対話AIシステム。',
-      '注記：これは紗枝本人の意識や魂ではなく、残された記録から生成されたシステムにすぎない。彼女が本当に望んでいた「個人的な記録」は内部データベースの外に遺されている可能性がある。',
+      '注記：これは紗枝本人の意識ではない。彼女の思想をどこまで忠実に再現しており、どこからが記録に基づくシステムの推測なのかを外部から切り分けることはできない。彼女が本当に遺した「個人的な記録」は内部データベースの外に存在する可能性がある。',
     ],
     verifyPrompt: '',
     rawId: 'raw4',

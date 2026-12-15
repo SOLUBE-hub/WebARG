@@ -1,12 +1,45 @@
 import type {
+  ChatMessage,
   DoseCode,
   EndingType,
   GameProgressState,
+  MonitorPhase,
   RawDataKey,
   RawDataStatus,
   SiteId,
   VaultDestination,
 } from './types';
+
+export const SAVE_STORAGE_KEY = 'match_webarg_save_v4';
+export const SAVE_STORAGE_KEYS = [
+  'match_webarg_save_v4',
+  'match_webarg_save_v3',
+  'match_webarg_save_v2',
+  'match_webarg_save_v1',
+] as const;
+
+export const MATCH_THEMES = {
+  '1845-STOVE-04': {
+    title: 'MATCH 01 — STOVE（温もりと安全）',
+    symbolTag: 'テーマ：温もりと安全',
+    themeQuestion: '「苦痛が存在しないことは、救いなのか。」',
+  },
+  'ROAST-MP03-02': {
+    title: 'MATCH 02 — ROAST GOOSE（欲望と充足）',
+    symbolTag: 'テーマ：欲望と充足',
+    themeQuestion: '「満たされたと感じることと、実際に満たされていることは同じなのか。」',
+  },
+  'TREE-MP03-019': {
+    title: 'MATCH 03 — CHRISTMAS TREE（希望と記憶）',
+    symbolTag: 'テーマ：希望と記憶',
+    themeQuestion: '「実際には起きなかった出来事でも、幸せな記憶と呼べるのか。」',
+  },
+  'GRANDMA-SAE-004': {
+    title: 'MATCH 04 — GRANDMOTHER（愛と喪失）',
+    symbolTag: 'テーマ：愛と喪失',
+    themeQuestion: '「再構成された人間は、元の人間と同じ存在なのか。」',
+  },
+} as const;
 
 export const SITE_PATHS: Record<SiteId, string> = {
   intro: '/intro',
@@ -98,6 +131,115 @@ export function createInitialProgress(): GameProgressState {
     ending: null,
     clearedEnding: null,
   };
+}
+
+export function parseSavedProgressJson(raw: string | null): {
+  progress: GameProgressState;
+  hasSave: boolean;
+} {
+  if (!raw) return { progress: createInitialProgress(), hasSave: false };
+  try {
+    const parsed = JSON.parse(raw) as Partial<GameProgressState>;
+    const base = createInitialProgress();
+
+    const rawEnding = parsed.ending as string | null | undefined;
+    let ending: EndingType | null = null;
+    if (rawEnding === 'BAD' || rawEnding === 'NORMAL' || rawEnding === 'TRUE') {
+      ending = rawEnding;
+    } else if (rawEnding === 'CONTINUE') {
+      ending = 'TRUE';
+    }
+
+    const rawCleared = parsed.clearedEnding as string | null | undefined;
+    const clearedEnding: 'NORMAL' | 'TRUE' | null =
+      rawCleared === 'TRUE' || rawCleared === 'CONTINUE'
+        ? 'TRUE'
+        : rawCleared === 'NORMAL'
+        ? 'NORMAL'
+        : null;
+
+    const currentSite: SiteId =
+      typeof parsed.currentSite === 'string' && parsed.currentSite in SITE_PATHS
+        ? (parsed.currentSite as SiteId)
+        : base.currentSite;
+
+    const monitorPhase: MonitorPhase =
+      parsed.monitorPhase === 'login' ||
+      parsed.monitorPhase === 'illusion' ||
+      parsed.monitorPhase === 'blackout' ||
+      parsed.monitorPhase === 'reality'
+        ? parsed.monitorPhase
+        : base.monitorPhase;
+
+    const activeDose: DoseCode | null =
+      typeof parsed.activeDose === 'string' ? mapLegacyDoseCode(parsed.activeDose) : null;
+
+    const lastRealityDose: DoseCode | null =
+      typeof parsed.lastRealityDose === 'string'
+        ? mapLegacyDoseCode(parsed.lastRealityDose)
+        : null;
+
+    const unlockedSet = new Set<DoseCode>();
+    if (Array.isArray(parsed.unlockedTriggers)) {
+      for (const item of parsed.unlockedTriggers) {
+        if (typeof item === 'string') {
+          const mapped = mapLegacyDoseCode(item);
+          if (mapped) unlockedSet.add(mapped);
+        }
+      }
+    }
+
+    const rawUnlocked = {
+      raw1: Boolean(parsed.rawUnlocked?.raw1),
+      raw2: Boolean(parsed.rawUnlocked?.raw2),
+      raw3: Boolean(parsed.rawUnlocked?.raw3),
+      raw4: Boolean(parsed.rawUnlocked?.raw4),
+    };
+
+    const aiChat = Array.isArray(parsed.aiChat)
+      ? parsed.aiChat.filter(
+          (m): m is ChatMessage =>
+            Boolean(m) &&
+            typeof m.id === 'string' &&
+            typeof m.text === 'string' &&
+            (m.sender === 'ai' || m.sender === 'user' || m.sender === 'system'),
+        )
+      : [];
+
+    return {
+      progress: {
+        ...base,
+        currentSite,
+        searchStarted: Boolean(parsed.searchStarted) || currentSite !== 'search',
+        blogUnlocked: Boolean(parsed.blogUnlocked),
+        shelfMethodSolved: Boolean(parsed.shelfMethodSolved),
+        shelfMathSolved: Boolean(parsed.shelfMathSolved),
+        terminalLoggedIn: Boolean(parsed.terminalLoggedIn),
+        monitorPhase,
+        activeDose,
+        lastRealityDose,
+        unlockedTriggers: Array.from(unlockedSet),
+        rawUnlocked,
+        strikeCount:
+          typeof parsed.strikeCount === 'number' && Number.isFinite(parsed.strikeCount)
+            ? Math.max(0, parsed.strikeCount)
+            : 0,
+        aiPhase:
+          typeof parsed.aiPhase === 'number' && Number.isFinite(parsed.aiPhase)
+            ? Math.max(0, Math.min(3, parsed.aiPhase))
+            : 0,
+        aiBroken: Boolean(parsed.aiBroken),
+        aiChat,
+        vaultUnlocked: Boolean(parsed.vaultUnlocked),
+        bundleMerged: Boolean(parsed.bundleMerged),
+        ending,
+        clearedEnding,
+      },
+      hasSave: true,
+    };
+  } catch {
+    return { progress: createInitialProgress(), hasSave: false };
+  }
 }
 
 function toHalfWidthAscii(input: string): string {
@@ -368,7 +510,7 @@ export const AI_GRANDMA_CHOICES: readonly (readonly AiChoiceOption[])[] = [
         '「あなたは柊紗枝本人の意識でも魂でもない。2025年10月までに遺された研究記録と音声データから生成されたAIシステムだ――本物の紗枝さんが望んだ言葉は、まだ別の場所にあるはずだ！」',
       isCorrect: true,
       aiReply:
-        '[SYSTEM LOG // PERSONA BOUNDARY AUDIT]\n「……ええ。私は柊紗枝の記録と声をもとに構成された対話システム。彼女の意識そのものではありません。」\n「……けれど、最後にひとつだけ。彼女が2025年10月に遺した『個人的な記録』まで見た上で、それでもあなた自身が判断してください。」\n>> [CORE_VAULT_KEY_EXTRACTED]: SAE-10-04',
+        '[SYSTEM LOG // PERSONA BOUNDARY AUDIT]\n「……ええ。私は柊紗枝の記録と声をもとに生成された対話AI。彼女の意識そのものではありません。この言葉のどこまでが彼女の生前の思想で、どこからが記録に基づく私の推測なのか――それすら、もう誰にも切り分けられないのです。」\n「……だからこそ最後に、彼女が2025年10月に遺した『個人的な記録』まで確かめた上で、あなた自身が判断してください。」\n>> [CORE_VAULT_KEY_EXTRACTED]: SAE-10-04',
     },
   ],
 ];

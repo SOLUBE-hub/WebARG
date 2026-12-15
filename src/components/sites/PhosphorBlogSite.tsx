@@ -138,26 +138,26 @@ export function PhosphorBlogSite({
           </h2>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年12月20日</div>
-            <h3 className="text-lg font-bold text-stone-900">ストーブの前の午後</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年12月12日</div>
+            <h3 className="text-lg font-bold text-stone-900">冬の課題制作と、キャンパスの午後</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              今日もストーブの前で、おばあちゃんと温かいお茶を飲みました。外は寒いけれど、ここはいつだってあたたかいです。去年の秋までは部屋が少し冷えていた気がしたけれど、今はこんなにも穏やかでいられるのが不思議なくらい。
+              アトリエでの合評が終わって、美大近くの純喫茶でシナモントーストと温かい紅茶をいただきました。去年の秋はほとんど外に出られない日もあったけれど、春に復学してからは友達と笑って話せる日が増えて、こうして制作に集中できている時間が本当にありがたいです。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年12月08日</div>
-            <h3 className="text-lg font-bold text-stone-900">去年のクリスマスの飾りつけ</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年12月03日</div>
+            <h3 className="text-lg font-bold text-stone-900">あたたかい部屋の記憶</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              街にツリーが並びはじめたから、去年のクリスマス・イブ（2025年12月）におばあちゃんと二人でツリーにガラスの飾りを掛けた夜のことを思い出していました。おばあちゃんが「来年も祝おうね」と笑ってくれた、一番あたたかい記憶です。
+              外はすっかり真冬だけれど、アパートの自室に帰ると不思議なくらい気持ちが落ち着きます。大きな鉄のストーブのそばでおばあちゃんとお茶を飲んでいた冬の記憶を思い出すたび、冷たい空気が遠のいて心がふっと軽くなる気がします。
             </p>
           </article>
 
           <article className="bg-white border border-stone-300 p-6 space-y-2">
-            <div className="text-xs font-mono-tabular text-stone-500">2026年11月03日</div>
-            <h3 className="text-lg font-bold text-stone-900">喫茶店のシナモントーストと食卓</h3>
+            <div className="text-xs font-mono-tabular text-stone-500">2026年11月18日</div>
+            <h3 className="text-lg font-bold text-stone-900">去年のクリスマスと、食卓のスケッチ</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              美大の近くの純喫茶でシナモントーストを食べながら、冬のおばあちゃんとの食卓を思い返しました。白いテーブルクロスにガチョウの丸焼きが並んでいた日のこと。なんだか手帳に書いていた自分のメモと季節が少しずれている気もするけれど、思い出が温かいからよしとします。
+              街にイルミネーションが出はじめると、去年のクリスマス（2025年12月）におばあちゃんとツリーを飾って、白いテーブルクロスの食卓でガチョウの丸焼きを囲んだ夜のことを思い出します。古い手帳を見返すと当時のメモと季節が少し食い違っている気もするけれど、こんなに温かな思い出が残っているならそれでいいのかな、と思っています。
             </p>
           </article>
 
@@ -165,7 +165,7 @@ export function PhosphorBlogSite({
             <div className="text-xs font-mono-tabular text-stone-500">2026年04月04日</div>
             <h3 className="text-lg font-bold text-stone-900">春の復学と、新しいスケッチブック</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              3月から無事に大学へ戻れるようになりました。冬のあいだは少し元気がなくて休学していたけれど、先生とのカウンセリングや治療プログラムのおかげで心がすっと軽くなりました。これからもときどき面談には通いながら、自分のペースで描いていきます。
+              3月から無事に大学へ戻れるようになりました。冬のあいだは少し元気がなくて休学していたけれど、先生とのカウンセリングや治療プログラムのおかげで心がすっと軽くなりました。これからもときどき経過の面談には通いながら、自分のペースで描いていきます。
             </p>
           </article>
 
@@ -173,7 +173,7 @@ export function PhosphorBlogSite({
             <div className="text-xs font-mono-tabular text-stone-500">2025年11月08日</div>
             <h3 className="text-lg font-bold text-stone-900">おばあちゃんのノートと「1845」</h3>
             <p className="text-sm leading-relaxed text-stone-700">
-              先月（2025年10月）におばあちゃん（柊紗枝）が亡くなってから、部屋が急に広くなった気がします。遺品の中にあった古いノートの表紙には『APC-1845』と書かれていました。小さい頃に読んでくれた『マッチ売りの少女』が発表された年。私も来週から、おばあちゃんがかつて関わっていた共同研究の治療プログラムに参加してみようと思います。
+              先月（2025年10月）におばあちゃん（柊紗枝）が亡くなってから、部屋が急に広くなった気がします。遺品の中にあった研究ノートの表紙には『APC-1845』と書かれていました。小さい頃に読んでくれた『マッチ売りの少女』が発表された年。私も来週から、おばあちゃんがかつて関わっていた共同研究の治療プログラムに参加してみようと思います。
             </p>
           </article>
         </section>
@@ -428,7 +428,7 @@ export function PhosphorBlogSite({
                 </div>
                 <pre className="p-3 bg-stone-900 text-stone-100 text-xs font-mono-tabular leading-relaxed overflow-x-auto">
 {`[AUTH_MEMO_02]
-Keep warm inside the cellar asleep
+Keep warm inside the winter room asleep
 Cold winds blow across the hearth
 Where the forgotten footprints go
 Through all these endless nights

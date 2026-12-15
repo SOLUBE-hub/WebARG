@@ -32,8 +32,10 @@ import {
   countUnlockedRaw,
   createInitialProgress,
   getSiteUrlHash,
-  mapLegacyDoseCode,
+  parseSavedProgressJson,
   resolveSiteFromLocation,
+  SAVE_STORAGE_KEY,
+  SAVE_STORAGE_KEYS,
   SITE_PATHS,
   SITE_TITLES,
   verifyBackdoorKey,
@@ -49,106 +51,15 @@ import type {
 } from './game/types';
 import { soundEngine } from './utils/sound';
 
-const SAVE_STORAGE_KEY = 'match_webarg_save_v4';
-
 function loadSavedProgress(): { progress: GameProgressState; hasSave: boolean } {
   try {
-    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
-    if (!raw) return { progress: createInitialProgress(), hasSave: false };
-    const parsed = JSON.parse(raw) as Partial<GameProgressState>;
-    const base = createInitialProgress();
-
-    const rawEnding = parsed.ending as string | null | undefined;
-    let ending: EndingType | null = null;
-    if (rawEnding === 'BAD' || rawEnding === 'NORMAL' || rawEnding === 'TRUE') {
-      ending = rawEnding;
-    } else if (rawEnding === 'CONTINUE') {
-      ending = 'TRUE';
+    for (const key of SAVE_STORAGE_KEYS) {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        return parseSavedProgressJson(raw);
+      }
     }
-
-    const rawCleared = parsed.clearedEnding as string | null | undefined;
-    const clearedEnding: 'NORMAL' | 'TRUE' | null =
-      rawCleared === 'TRUE' || rawCleared === 'CONTINUE'
-        ? 'TRUE'
-        : rawCleared === 'NORMAL'
-        ? 'NORMAL'
-        : null;
-
-    const currentSite: SiteId =
-      typeof parsed.currentSite === 'string' && parsed.currentSite in SITE_PATHS
-        ? (parsed.currentSite as SiteId)
-        : base.currentSite;
-
-    const monitorPhase: MonitorPhase =
-      parsed.monitorPhase === 'login' ||
-      parsed.monitorPhase === 'illusion' ||
-      parsed.monitorPhase === 'blackout' ||
-      parsed.monitorPhase === 'reality'
-        ? parsed.monitorPhase
-        : base.monitorPhase;
-
-    const activeDose: DoseCode | null =
-      typeof parsed.activeDose === 'string' ? mapLegacyDoseCode(parsed.activeDose) : null;
-
-    const lastRealityDose: DoseCode | null =
-      typeof parsed.lastRealityDose === 'string'
-        ? mapLegacyDoseCode(parsed.lastRealityDose)
-        : null;
-
-    const unlockedTriggers = Array.isArray(parsed.unlockedTriggers)
-      ? parsed.unlockedTriggers
-          .map((c) => (typeof c === 'string' ? mapLegacyDoseCode(c) : null))
-          .filter((c): c is DoseCode => c !== null)
-      : [];
-
-    const rawUnlocked = {
-      raw1: Boolean(parsed.rawUnlocked?.raw1),
-      raw2: Boolean(parsed.rawUnlocked?.raw2),
-      raw3: Boolean(parsed.rawUnlocked?.raw3),
-      raw4: Boolean(parsed.rawUnlocked?.raw4),
-    };
-
-    const aiChat = Array.isArray(parsed.aiChat)
-      ? parsed.aiChat.filter(
-          (m): m is ChatMessage =>
-            Boolean(m) &&
-            typeof m.id === 'string' &&
-            typeof m.text === 'string' &&
-            (m.sender === 'ai' || m.sender === 'user' || m.sender === 'system'),
-        )
-      : [];
-
-    return {
-      progress: {
-        ...base,
-        currentSite,
-        searchStarted: Boolean(parsed.searchStarted) || currentSite !== 'search',
-        blogUnlocked: Boolean(parsed.blogUnlocked),
-        shelfMethodSolved: Boolean(parsed.shelfMethodSolved),
-        shelfMathSolved: Boolean(parsed.shelfMathSolved),
-        terminalLoggedIn: Boolean(parsed.terminalLoggedIn),
-        monitorPhase,
-        activeDose,
-        lastRealityDose,
-        unlockedTriggers,
-        rawUnlocked,
-        strikeCount:
-          typeof parsed.strikeCount === 'number' && Number.isFinite(parsed.strikeCount)
-            ? Math.max(0, parsed.strikeCount)
-            : 0,
-        aiPhase:
-          typeof parsed.aiPhase === 'number' && Number.isFinite(parsed.aiPhase)
-            ? Math.max(0, Math.min(3, parsed.aiPhase))
-            : 0,
-        aiBroken: Boolean(parsed.aiBroken),
-        aiChat,
-        vaultUnlocked: Boolean(parsed.vaultUnlocked),
-        bundleMerged: Boolean(parsed.bundleMerged),
-        ending,
-        clearedEnding,
-      },
-      hasSave: true,
-    };
+    return { progress: createInitialProgress(), hasSave: false };
   } catch {
     return { progress: createInitialProgress(), hasSave: false };
   }

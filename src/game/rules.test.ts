@@ -9,7 +9,9 @@ import {
   evaluateSearchQuery,
   getSiteUrlHash,
   mapLegacyDoseCode,
+  MATCH_THEMES,
   parseDoseTrigger,
+  parseSavedProgressJson,
   resolveSiteFromLocation,
   resolveSiteFromPathOrUrl,
   resolveVaultExecution,
@@ -249,4 +251,64 @@ test('Intro route and X share helpers generate valid GitHub Pages URLs and tweet
   });
   const parsedTrue = new URL(trueIntent);
   assert.ok((parsedTrue.searchParams.get('text') ?? '').includes('TRUE END：THE FOURTH MATCH'));
+});
+
+test('Legacy save migration normalizes CONTINUE ending and legacy dose trigger codes', () => {
+  const empty = parseSavedProgressJson(null);
+  assert.equal(empty.hasSave, false);
+
+  const corrupt = parseSavedProgressJson('{not-json');
+  assert.equal(corrupt.hasSave, false);
+
+  const legacy = parseSavedProgressJson(
+    JSON.stringify({
+      currentSite: 'phosphor',
+      ending: 'CONTINUE',
+      clearedEnding: 'CONTINUE',
+      activeDose: 'ROAST-B2-42',
+      lastRealityDose: 'TREE-STAR-019',
+      unlockedTriggers: ['1845-STOVE-04', 'ROAST-B2-42', 'ROAST-B2-774', 'TREE-STAR-019'],
+      rawUnlocked: { raw1: true, raw2: true, raw3: false, raw4: false },
+      strikeCount: 3,
+      aiPhase: 2,
+    }),
+  );
+  assert.equal(legacy.hasSave, true);
+  assert.equal(legacy.progress.ending, 'TRUE');
+  assert.equal(legacy.progress.clearedEnding, 'TRUE');
+  assert.equal(legacy.progress.activeDose, 'ROAST-MP03-02');
+  assert.equal(legacy.progress.lastRealityDose, 'TREE-MP03-019');
+  assert.deepEqual(legacy.progress.unlockedTriggers, [
+    '1845-STOVE-04',
+    'ROAST-MP03-02',
+    'TREE-MP03-019',
+  ]);
+});
+
+test('Canonical §7 match themes/questions and §4 Sae AI boundary ambiguity match finalized spec', () => {
+  assert.equal(MATCH_THEMES['1845-STOVE-04'].symbolTag, 'テーマ：温もりと安全');
+  assert.equal(
+    MATCH_THEMES['1845-STOVE-04'].themeQuestion,
+    '「苦痛が存在しないことは、救いなのか。」',
+  );
+  assert.equal(MATCH_THEMES['ROAST-MP03-02'].symbolTag, 'テーマ：欲望と充足');
+  assert.equal(
+    MATCH_THEMES['ROAST-MP03-02'].themeQuestion,
+    '「満たされたと感じることと、実際に満たされていることは同じなのか。」',
+  );
+  assert.equal(MATCH_THEMES['TREE-MP03-019'].symbolTag, 'テーマ：希望と記憶');
+  assert.equal(
+    MATCH_THEMES['TREE-MP03-019'].themeQuestion,
+    '「実際には起きなかった出来事でも、幸せな記憶と呼べるのか。」',
+  );
+  assert.equal(MATCH_THEMES['GRANDMA-SAE-004'].symbolTag, 'テーマ：愛と喪失');
+  assert.equal(
+    MATCH_THEMES['GRANDMA-SAE-004'].themeQuestion,
+    '「再構成された人間は、元の人間と同じ存在なのか。」',
+  );
+
+  const p2 = evaluateAiChoice(2, 'p2-d');
+  assert.equal(p2.broken, true);
+  assert.ok(p2.aiReply.includes('意識そのものではありません'));
+  assert.ok(p2.aiReply.includes('誰にも切り分けられない'));
 });

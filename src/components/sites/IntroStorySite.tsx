@@ -289,7 +289,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 className="font-serif-editorial text-xl sm:text-2xl font-bold text-amber-50 leading-relaxed"
                 style={{ textWrap: 'balance' }}
               >
-                「正しいことと人を救うことは、必ずしも同じではない」
+                正しいだけでは「救い」にはなれない。
               </p>
               <p className="text-xs font-mono-tabular text-slate-400">
                 2026年12月 検索結果『星灯製薬 治験』へ接続
@@ -458,10 +458,10 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
         >
           <div className="space-y-2">
             <div className="text-xs font-mono-tabular opacity-65">
-              1本目の炎 · MATCH 01 — STOVE（暖かさ・安心）
+              1本目の炎 · MATCH 01 — STOVE（温もりと安全）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              「苦痛を感じないことは、救われたことと同じなのか。」
+              「苦痛が存在しないことは、救いなのか。」
             </h2>
           </div>
 
@@ -522,7 +522,7 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 struckLevel >= 2 ? 'text-amber-400' : 'text-amber-800'
               }`}
             >
-              2本目の炎 · MATCH 02 — ROAST GOOSE（豊かさ・欲望）
+              2本目の炎 · MATCH 02 — ROAST GOOSE（欲望と充足）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
               「満たされたと感じることと、実際に満たされていることは同じなのか。」
@@ -578,10 +578,10 @@ export function IntroStorySite({ onNavigate }: IntroStorySiteProps) {
                 struckLevel >= 2 ? 'text-red-400' : 'text-red-800'
               }`}
             >
-              3本目の炎 · MATCH 03 — CHRISTMAS TREE（希望・記憶）
+              3本目の炎 · MATCH 03 — CHRISTMAS TREE（希望と記憶）
             </div>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold">
-              「実際には存在しなかった出来事でも、幸福な記憶になり得るのか。」
+              「実際には起きなかった出来事でも、幸せな記憶と呼べるのか。」
             </h2>
           </div>
 

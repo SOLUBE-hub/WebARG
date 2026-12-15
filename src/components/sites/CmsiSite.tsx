@@ -43,7 +43,7 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
             </li>
             <li className="py-2 flex flex-wrap justify-between gap-2">
               <span>令和8年度冬季 インフルエンザ予防接種副反応疑い報告集計</span>
-              <span className="font-mono-tabular text-slate-500">2026/12/15</span>
+              <span className="font-mono-tabular text-slate-500">2026/12/11</span>
             </li>
           </ul>
         </section>
@@ -99,9 +99,9 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
               <div className="text-[11px] text-slate-500 mt-0.5">MP-01〜MP-38</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">自発的離脱・辞退</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">1名</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">MP-03（2026年4月）</div>
+              <div className="text-xs text-slate-500 font-sans">離脱・辞退確認記録</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1">MP-03</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">2026年4月自発離脱（総内訳は精査中）</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
               <div className="text-xs text-slate-500 font-sans">重点経過観察症例</div>
@@ -109,18 +109,18 @@ export function CmsiSite({ onNavigate }: CmsiSiteProps) {
               <div className="text-[11px] text-slate-500 mt-0.5">3月復学・7月以降再確認中</div>
             </div>
             <div className="border border-slate-200 bg-slate-50 p-3">
-              <div className="text-xs text-slate-500 font-sans">症例内訳公開</div>
-              <div className="text-2xl font-bold text-slate-900 mt-1">精査中</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">2026年9月報告保留</div>
+              <div className="text-xs text-slate-500 font-sans">症例内訳（38名）</div>
+              <div className="text-2xl font-bold text-slate-900 mt-1">未確定</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">成功・継続・離脱人数は最終評価待ち</div>
             </div>
           </div>
 
           <div className="text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-4 space-y-2">
             <p>
-              <strong>CMSI審査メモ（独立視点）：</strong> APC-1845は単体で記憶を改変する薬剤ではなく、心理的介入の補助薬として届け出られています。38名の参加者は同一の治療経過をたどったわけではなく、詳細な症例内訳（薬剤群・比較対象群等）は2026年末の最終評価後に確定提出される予定です。
+              <strong>CMSI審査メモ（独立視点）：</strong> APC-1845は単体で記憶を改変する薬剤ではなく、心理的介入の補助薬として届け出られています。38名の参加者は同一の治療経過をたどったわけではなく、成功・継続・離脱の詳細な症例内訳は現時点で確定していません。
             </p>
             <p className="text-xs text-slate-600">
-              ただし、2026年9月の定期資料確認において「日常生活へ復帰し成功症例とされた被験者（MP-04を含む）の主観記憶と客観記録との整合性」および「4月に自発的に治療環境を離れたMP-03の経緯」について、当センターからも追加説明を求めています。
+              実施機関側の広報では「日常復帰した好事例」として案内されていますが、2026年9月の定期資料確認において当センターは「MP-04を含む成功症例の主観記憶と客観記録との整合性」および「4月に自発的に治療環境を離れたMP-03の経緯」について追加説明を求めています。
             </p>
           </div>
         </section>

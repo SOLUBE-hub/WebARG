@@ -211,9 +211,9 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 M.A.T.C.H.における成功評価基準（3項目）
               </h2>
               <ol className="list-decimal list-inside space-y-1">
-                <li>患者の記憶の再構成が成立していること。</li>
+                <li>再構成された記憶が安定して定着していること。</li>
                 <li>患者本人が再構成された記憶を受け入れていること。</li>
-                <li>再構成された記憶を持つ患者が、日常生活に支障なく復帰できること。</li>
+                <li>日常生活に復帰し、重大な支障なく生活できていること。</li>
               </ol>
               <div className="bg-slate-100 border border-slate-200 p-4 text-xs text-slate-600 font-mono-tabular space-y-1 mt-3">
                 <div>経過観察端末接続規定：被験者識別コード（MP-01〜MP-38）および照合トリガー入力が必要</div>
@@ -263,7 +263,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                   共同臨床試験 一部参加者の自己都合による参加辞退・離脱について
                 </h2>
                 <p className="text-slate-600">
-                  2026年1月より参加していた被験者1名（MP-03）が、本人の意思により治験環境から離脱いたしました。強制的な処置等は一切なく、本人の意思を尊重し離脱手続きを行っております。
+                  2026年1月より参加していた被験者（MP-03）が、本人の意思により治験環境から離脱いたしました。強制的な処置等は一切なく、本人の意思を尊重し離脱手続きを行っております。
                 </p>
               </article>
               <article className="py-4 space-y-1">
