@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Home, Sun } from 'lucide-react';
 import { FictionNotice } from './FictionNotice';
 
@@ -56,19 +56,36 @@ const PAPER_SCRAPS = [
 
 export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
   const [phase, setPhase] = useState<'entering' | 'calm' | 'chewing' | 'fade'>('entering');
+  const timersRef = useRef<number[]>([]);
+  const completedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+
+  const clearTeaserTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const handleFinish = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    clearTeaserTimers();
+    onCompleteRef.current();
+  }, [clearTeaserTimers]);
 
   useEffect(() => {
-    const t0 = window.setTimeout(() => setPhase('calm'), 450);
-    const t1 = window.setTimeout(() => setPhase('chewing'), 2400);
-    const t2 = window.setTimeout(() => setPhase('fade'), 4900);
-    const t3 = window.setTimeout(() => onComplete(), 5800);
-    return () => {
-      window.clearTimeout(t0);
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
-  }, [onComplete]);
+    completedRef.current = false;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const t0 = window.setTimeout(() => setPhase('calm'), prefersReducedMotion ? 180 : 450);
+    const t1 = window.setTimeout(() => setPhase('chewing'), prefersReducedMotion ? 1100 : 2400);
+    const t2 = window.setTimeout(() => setPhase('fade'), prefersReducedMotion ? 2200 : 4900);
+    const t3 = window.setTimeout(handleFinish, prefersReducedMotion ? 2600 : 5800);
+    timersRef.current = [t0, t1, t2, t3];
+    return clearTeaserTimers;
+  }, [clearTeaserTimers, handleFinish]);
 
   const isDarkPhase = phase === 'entering' || phase === 'fade';
 
@@ -89,7 +106,7 @@ export function NextCaseBlogTeaser({ onComplete }: NextCaseBlogTeaserProps) {
         </div>
         <button
           type="button"
-          onClick={onComplete}
+          onClick={handleFinish}
           className={`text-xs hover:underline cursor-pointer whitespace-nowrap transition-opacity duration-500 ${
             isDarkPhase ? 'text-neutral-600' : 'text-stone-500 hover:text-stone-900'
           }`}

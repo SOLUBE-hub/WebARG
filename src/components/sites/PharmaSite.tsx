@@ -211,7 +211,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                 研究方針の歩みと成功評価基準（3項目）
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
-                2024年12月の発足時は苦痛を伴う記憶と向き合う受容支援として始まりましたが、初期段階で生活復帰が困難な患者様が多く見られたことを受け、2025年5月に「記憶に対する認知の再構成と情動安定の支援」へと研究方針を拡張いたしました。
+                2024年12月の発足時は記憶を消去するのではなく、苦痛を伴う記憶と向き合い日常生活を取り戻す支援として始まりましたが、臨床研究の過程で「記憶に対する認知の再構成と情動安定の支援」へと技術・アプローチを発展させました。
               </p>
               <ol className="list-decimal list-inside space-y-1">
                 <li>再構成された記憶が安定して定着していること。</li>
@@ -275,16 +275,7 @@ export function PharmaSite({ onNavigate }: PharmaSiteProps) {
                   元・研究企画主任 柊 紗枝氏（ID: HS-004）逝去のお知らせ
                 </h2>
                 <p className="text-slate-600">
-                  M.A.T.C.H.初期構想の立ち上げに尽力し、研究方針に関する議論を経て2025年9月に第一線を退いていた柊紗枝氏が、2025年10月に逝去いたしました。心より哀悼の意を表します。
-                </p>
-              </article>
-              <article className="py-4 space-y-1">
-                <div className="text-xs text-slate-500 font-mono-tabular">2025年05月 · 研究方針拡張</div>
-                <h2 className="font-semibold text-slate-900">
-                  『M.A.T.C.H.』心理的介入プロトコル拡張および記憶再構成アプローチ導入のお知らせ
-                </h2>
-                <p className="text-slate-600">
-                  2024年12月の研究開始以降、苦痛な記憶と向き合うだけでは日常復帰に至らない症例が見られたため、患者様の生活安定を最優先とする立場から、心理的介入とAPC-1845の併用による記憶再構成支援へ対象領域を拡張いたしました。
+                  M.A.T.C.H.初期構想の立ち上げに尽力し、2025年9月に第一線を退いていた柊紗枝氏が、2025年10月に逝去いたしました。心より哀悼の意を表します。
                 </p>
               </article>
             </div>

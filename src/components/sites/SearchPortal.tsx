@@ -88,7 +88,7 @@ const PUBLIC_RESULTS: SearchResultEntry[] = [
     title: '星灯製薬×聖和医大『M.A.T.C.H. / APC-1845』の治験スレッド Part.4',
     displayUrl: 'https://yodaka-bbs.net/thread/1845',
     snippet:
-      '11: Matchbox_03 2026/05/18(月) 02:14:09 1月にM.A.T.C.H.へ参加した弟（佐伯陽翔・MP-03）が4月に治験環境から自発的に逃亡したらしい。残されたメモの意味を探している。',
+      '11: Matchbox_03 2026/05/18(月) 02:14:09 1月にM.A.T.C.H.へ参加した弟（佐伯陽翔・MP-03）が2026年4月、自らの意思で治験環境を離れたらしい。その後、所在は確認されていない。',
     targetSite: 'yodaka',
   },
 ];

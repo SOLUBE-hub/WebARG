@@ -8,6 +8,7 @@ interface EndingModalProps {
   rawCount: number;
   onContinueExplore: () => void;
   onReopenSequence?: () => void;
+  onOpenTeaser?: () => void;
   onRestart: () => void;
 }
 
@@ -17,6 +18,7 @@ export function EndingModal({
   rawCount,
   onContinueExplore,
   onReopenSequence,
+  onOpenTeaser,
   onRestart,
 }: EndingModalProps) {
   const data = ENDING_TEXTS[ending];
@@ -142,6 +144,15 @@ export function EndingModal({
               className="px-5 py-2.5 text-sm font-semibold border border-cyan-600 bg-cyan-950/50 text-cyan-200 hover:bg-cyan-900 hover:text-white cursor-pointer"
             >
               {ending === 'TRUE' ? '最後の演出を見直す' : '日記の記録を見直す'}
+            </button>
+          )}
+          {onOpenTeaser && ending === 'TRUE' && (
+            <button
+              type="button"
+              onClick={onOpenTeaser}
+              className="px-5 py-2.5 text-sm font-medium border border-slate-600 bg-slate-950/70 text-slate-200 hover:bg-slate-800 hover:text-white cursor-pointer"
+            >
+              別の記録断片を見る
             </button>
           )}
           <button

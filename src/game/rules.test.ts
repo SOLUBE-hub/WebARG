@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  AI_GRANDMA_CHOICES,
   buildArgShareUrl,
   buildXShareIntentUrl,
   countUnlockedRaw,
@@ -316,4 +317,8 @@ test('Canonical §7 match themes/questions and §4 Sae AI boundary ambiguity mat
   assert.equal(p2.broken, true);
   assert.ok(p2.aiReply.includes('意識そのものではありません'));
   assert.ok(p2.aiReply.includes('誰にも切り分けられない'));
+
+  const flattenedChoices = AI_GRANDMA_CHOICES.flat().map((c) => c.label).join('\n');
+  assert.equal(/2025年0?[57]月|逃亡|連れ去|強制連行/.test(flattenedChoices), false);
+  assert.ok(flattenedChoices.includes('自らの意思で治験環境を離れた'));
 });

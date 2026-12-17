@@ -39,7 +39,7 @@ export function SaekiSearchSite({ onNavigate }: SaekiSearchSiteProps) {
               対象者情報・離脱状況
             </h2>
             <span className="text-xs font-mono-tabular text-amber-300">
-              2026年4月 自発的離脱以降、所在不明
+              2026年4月 自発的離脱 · 所在未確認
             </span>
           </div>
 
@@ -90,7 +90,7 @@ export function SaekiSearchSite({ onNavigate }: SaekiSearchSiteProps) {
             <li className="border-l-2 border-amber-500 pl-4">
               <div className="text-xs font-mono-tabular text-amber-400">2026年04月</div>
               <p>
-                研究への不信感を募らせた陽翔が、誰かに連れ去られたのではなく<strong>自らの意思で治療環境から逃亡</strong>。俺の元にも「自分の記憶を信じられなくなりそうだ。あの優しい記憶を受け入れるくらいなら、痛みを抱えたまま自分で確かめたい」と短いメモを残して姿を消した。
+                <strong>2026年4月、佐伯陽翔は自らの意思で治験環境を離れた。その後、所在は確認されていない。</strong>俺の元にも「自分の記憶を信じられなくなりそうだ。あの優しい記憶を受け入れるくらいなら、痛みを抱えたまま自分で確かめたい」と短いメモを残して連絡が途絶えている。
               </p>
             </li>
             <li className="border-l-2 border-stone-600 pl-4">
@@ -106,7 +106,7 @@ export function SaekiSearchSite({ onNavigate }: SaekiSearchSiteProps) {
           <div className="flex items-center gap-2 text-amber-400">
             <Radio className="w-4 h-4 shrink-0" aria-hidden="true" />
             <h2 className="text-base font-bold text-amber-100">
-              陽翔が逃亡直前に残していたノート断片
+              陽翔が離脱前に残していたノート断片
             </h2>
           </div>
 

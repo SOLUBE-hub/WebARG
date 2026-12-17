@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FictionNotice } from './FictionNotice';
 
 interface BadEndWarmthSequenceProps {
@@ -41,25 +41,43 @@ const LOOP_ENTRIES: DiaryLoopEntry[] = [
 
 export function BadEndWarmthSequence({ onProceedToEnding }: BadEndWarmthSequenceProps) {
   const [visibleCount, setVisibleCount] = useState(1);
+  const timersRef = useRef<number[]>([]);
+  const completedRef = useRef(false);
+  const onProceedRef = useRef(onProceedToEnding);
+  onProceedRef.current = onProceedToEnding;
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const handleFinish = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    clearTimers();
+    onProceedRef.current();
+  }, [clearTimers]);
 
   useEffect(() => {
+    completedRef.current = false;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const stepMs = prefersReducedMotion ? 450 : 1050;
+    const endMs = prefersReducedMotion ? 2400 : 6200;
+
     const timers: number[] = [];
     for (let i = 2; i <= LOOP_ENTRIES.length; i += 1) {
       timers.push(
         window.setTimeout(() => {
           setVisibleCount(i);
-        }, (i - 1) * 1050),
+        }, (i - 1) * stepMs),
       );
     }
-    timers.push(
-      window.setTimeout(() => {
-        onProceedToEnding();
-      }, 6200),
-    );
-    return () => {
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [onProceedToEnding]);
+    timers.push(window.setTimeout(handleFinish, endMs));
+    timersRef.current = timers;
+    return clearTimers;
+  }, [clearTimers, handleFinish]);
 
   return (
     <div
@@ -73,7 +91,7 @@ export function BadEndWarmthSequence({ onProceedToEnding }: BadEndWarmthSequence
           </div>
           <button
             type="button"
-            onClick={onProceedToEnding}
+            onClick={handleFinish}
             className="text-xs font-sans text-stone-600 hover:text-stone-900 hover:underline cursor-pointer whitespace-nowrap"
           >
             スキップ

@@ -24,6 +24,7 @@ export type AppScreenState =
   | 'paused'
   | 'bad_sequence'
   | 'true_sequence'
+  | 'teaser_sequence'
   | 'gameover';
 
 export type MonitorPhase = 'login' | 'reality' | 'illusion' | 'blackout';

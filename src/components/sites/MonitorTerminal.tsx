@@ -555,7 +555,7 @@ export function MonitorTerminal({
         </div>
 
         <div className="border border-slate-800 bg-[#0b121c] p-4 text-xs font-mono-tabular text-slate-400 flex flex-wrap justify-between gap-3">
-          <span>COHORT: MP-01〜MP-38 (計38名) · 比較参照: MP-03 [2026-04 自発的逃亡] · 主対象: MP-04 [継続経過観察]</span>
+          <span>COHORT: MP-01〜MP-38 (計38名) · 比較参照: MP-03 [2026-04 自発的離脱（所在未確認）] · 主対象: MP-04 [継続経過観察]</span>
           <span>共同研究：星灯製薬 × 聖和医科大学（2024年12月開始）</span>
         </div>
 

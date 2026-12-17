@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FictionNotice } from './FictionNotice';
 import { NextCaseBlogTeaser } from './NextCaseBlogTeaser';
 
@@ -6,28 +6,54 @@ interface TrueEndFourthMatchSequenceProps {
   onProceedToEnding: () => void;
 }
 
+type TrueSequenceStage = 'letter' | 'question' | 'blackout' | 'aftermath' | 'teaser';
+
 export function TrueEndFourthMatchSequence({
   onProceedToEnding,
 }: TrueEndFourthMatchSequenceProps) {
-  const [stage, setStage] = useState<'letter' | 'question' | 'blackout' | 'teaser'>('letter');
+  const [stage, setStage] = useState<TrueSequenceStage>('letter');
+  const timersRef = useRef<number[]>([]);
+  const completedRef = useRef(false);
+  const onProceedRef = useRef(onProceedToEnding);
+  onProceedRef.current = onProceedToEnding;
+
+  const clearSequenceTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  const finishToEnding = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    clearSequenceTimers();
+    onProceedRef.current();
+  }, [clearSequenceTimers]);
 
   useEffect(() => {
+    completedRef.current = false;
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const t1 = window.setTimeout(() => setStage('question'), prefersReducedMotion ? 1400 : 2800);
-    const t2 = window.setTimeout(() => setStage('blackout'), prefersReducedMotion ? 3200 : 6200);
-    const t3 = window.setTimeout(() => setStage('teaser'), prefersReducedMotion ? 4400 : 8800);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
-  }, []);
+    const questionDelay = prefersReducedMotion ? 2200 : 4500;
+    const blackoutDelay = prefersReducedMotion ? 5200 : 11000;
+    const aftermathDelay = prefersReducedMotion ? 7000 : 15500;
+
+    const t1 = window.setTimeout(() => setStage('question'), questionDelay);
+    const t2 = window.setTimeout(() => setStage('blackout'), blackoutDelay);
+    const t3 = window.setTimeout(() => setStage('aftermath'), aftermathDelay);
+    timersRef.current = [t1, t2, t3];
+
+    return clearSequenceTimers;
+  }, [clearSequenceTimers]);
+
+  const handleOpenOptionalTeaser = () => {
+    clearSequenceTimers();
+    setStage('teaser');
+  };
 
   if (stage === 'teaser') {
-    return <NextCaseBlogTeaser onComplete={onProceedToEnding} />;
+    return <NextCaseBlogTeaser onComplete={finishToEnding} />;
   }
 
   return (
@@ -36,7 +62,7 @@ export function TrueEndFourthMatchSequence({
       className={`min-h-screen transition-colors duration-1000 ease-out flex flex-col justify-between px-6 py-10 ${
         stage === 'blackout'
           ? 'bg-black text-black'
-          : stage === 'question'
+          : stage === 'question' || stage === 'aftermath'
           ? 'bg-[#06090e] text-slate-100'
           : 'bg-[#100c08] text-amber-50'
       }`}
@@ -44,7 +70,7 @@ export function TrueEndFourthMatchSequence({
       <div className="max-w-3xl w-full mx-auto flex justify-end">
         <button
           type="button"
-          onClick={onProceedToEnding}
+          onClick={finishToEnding}
           className={`text-xs hover:underline cursor-pointer whitespace-nowrap transition-opacity duration-700 ${
             stage === 'blackout' ? 'text-neutral-700 opacity-50' : 'text-slate-400 hover:text-white'
           }`}
@@ -83,6 +109,42 @@ export function TrueEndFourthMatchSequence({
 
         {stage === 'blackout' && (
           <div aria-label="画面暗転" className="py-12" />
+        )}
+
+        {stage === 'aftermath' && (
+          <div className="space-y-8">
+            <div className="space-y-3">
+              <div className="text-xs font-mono-tabular tracking-widest text-cyan-300/70">
+                THE FOURTH MATCH // SILENCE
+              </div>
+              <p
+                className="font-serif-editorial text-xl sm:text-3xl font-bold text-white leading-relaxed"
+                style={{ textWrap: 'balance' }}
+              >
+                「あなたは、私が本物だと思いますか？」
+              </p>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-lg mx-auto">
+                四本目の燐寸が燃え尽きたあとも、その問いかけだけは静かな暗闇の中に残っている。
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={finishToEnding}
+                className="w-full sm:w-auto px-6 py-3 text-sm font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                調査報告・アンケートへ進む
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenOptionalTeaser}
+                className="w-full sm:w-auto px-5 py-3 text-xs sm:text-sm font-medium border border-slate-700 bg-[#0b111b] text-slate-300 hover:border-slate-500 hover:text-white transition-colors cursor-pointer"
+              >
+                別の記録断片（white-house-diary.jp）を数秒間見る
+              </button>
+            </div>
+          </div>
         )}
       </main>
 

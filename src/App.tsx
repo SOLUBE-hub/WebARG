@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BadEndWarmthSequence } from './components/BadEndWarmthSequence';
 import { EndingModal } from './components/EndingModal';
 import { FictionNotice } from './components/FictionNotice';
+import { NextCaseBlogTeaser } from './components/NextCaseBlogTeaser';
 import { PauseModal } from './components/PauseModal';
 import { TitleScreen } from './components/TitleScreen';
 import { TrueEndFourthMatchSequence } from './components/TrueEndFourthMatchSequence';
@@ -156,6 +157,8 @@ export default function App() {
 
   useEffect(() => {
     const onLocationChange = () => {
+      clearTransitionTimers();
+      setScreenTransition('none');
       const site = resolveSiteFromLocation(window.location.hash, window.location.pathname);
       if (site) {
         setProgress((prev) => ({
@@ -165,8 +168,10 @@ export default function App() {
         }));
         setScreenState((prev) =>
           prev === 'title' ||
+          prev === 'paused' ||
           prev === 'gameover' ||
           prev === 'true_sequence' ||
+          prev === 'teaser_sequence' ||
           prev === 'bad_sequence'
             ? 'playing'
             : prev,
@@ -185,7 +190,7 @@ export default function App() {
       window.removeEventListener('popstate', onLocationChange);
       window.removeEventListener('hashchange', onLocationChange);
     };
-  }, []);
+  }, [clearTransitionTimers]);
 
   const toggleMute = useCallback(() => {
     setMuted((prev) => {
@@ -462,6 +467,17 @@ export default function App() {
     );
   }
 
+  if (screenState === 'teaser_sequence') {
+    return (
+      <NextCaseBlogTeaser
+        onComplete={() => {
+          window.scrollTo({ top: 0 });
+          setScreenState('gameover');
+        }}
+      />
+    );
+  }
+
   if (screenState === 'bad_sequence') {
     return (
       <BadEndWarmthSequence
@@ -644,6 +660,14 @@ export default function App() {
               ? () => {
                   window.scrollTo({ top: 0 });
                   setScreenState('bad_sequence');
+                }
+              : undefined
+          }
+          onOpenTeaser={
+            progress.ending === 'TRUE'
+              ? () => {
+                  window.scrollTo({ top: 0 });
+                  setScreenState('teaser_sequence');
                 }
               : undefined
           }
